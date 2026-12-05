@@ -14,9 +14,15 @@ Menu Maker by Qwenta est un projet d'application destiné aux restaurateurs. Il 
 
 Ce dépôt sert actuellement à préparer le projet : les besoins, les choix techniques et l'organisation du futur développement. L'application n'est pas encore développée.
 
+## Liens du projet
+
+- [Tableau Trello](https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta)
+- [User Stories sur Notion](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link)
+- [Veille Feedly](https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d)
+
 ## Technologies envisagées
 
-- Vue.js 3
+- HTML et CSS pour structurer et mettre en forme l'interface, avec Vue.js 3 pour construire l'interface interactive
 - Node.js et Express
 - PostgreSQL
 
@@ -24,7 +30,10 @@ Ces choix seront détaillés et justifiés dans les spécifications techniques.
 
 ## Document de travail
 
-- [Modèle de spécifications techniques](specifications-techniques-modele.md)
+- [Kanban](kanban.md)
+- [Brouillon des spécifications techniques](specifications-techniques-modele.md)
+- [Questions pour le PO](questions-po.md)
+- [Sources](sources.md)
 
 ## Avancement
 
