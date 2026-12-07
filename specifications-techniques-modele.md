@@ -8,7 +8,7 @@
 
 | Version | Statut | Auteur | Date | Approbation |
 |---|---|---|---|---|
-| 0.3 | Brouillon — proposition technique à valider | Jérémy Roussel | 2026-12-07 | Souphiane |
+| 0.4 | Brouillon — proposition technique à valider | Jérémy Roussel | 2026-12-07 | Souphiane |
 
 ## Sommaire
 
@@ -55,11 +55,14 @@ Le restaurateur se connecte par e-mail, crée des catégories et des plats, pers
 
 | Besoin | Contraintes | Solution proposée | Description de la solution | Justification |
 |---|---|---|---|---|
+| Structurer l'application | Séparer l'interface, les appels réseau et la logique serveur. | Architecture Vue.js 3 et Express en couches simples | Côté client, organiser les vues, composants réutilisables, services HTTP et composables d'état réactif. Côté serveur, séparer les routes, les contrôleurs, la logique métier et l'accès aux collections MongoDB. | Cette séparation facilite la réutilisation, les tests et la maintenance sans introduire de dépendances d'architecture non nécessaires au prototype. |
 | Créer et personnaliser un menu, puis visualiser le rendu | L'interface doit guider le restaurateur et afficher le résultat de ses choix. | Vue.js 3, HTML, CSS et Vite | Construire l'interface de création et de personnalisation du menu avec Vue.js 3 ; utiliser Vite comme serveur de développement et outil de build. | La réactivité de Vue met à jour l'aperçu lorsque les données changent. La documentation Vue recommande Vite pour les nouveaux projets et précise que Vue CLI est en maintenance. Vite fournit un retour rapide pendant le développement grâce au rechargement à chaud. Voir les [fondamentaux de la réactivité](https://fr.vuejs.org/guide/essentials/reactivity-fundamentals.html), les [composants](https://fr.vuejs.org/guide/essentials/component-basics.html), les [composables](https://fr.vuejs.org/guide/reusability/composables.html), les [recommandations d'outillage Vue](https://vuejs.org/guide/scaling-up/tooling.html) et [Pourquoi Vite](https://vite.dev/guide/why). |
 | Enregistrer, retrouver et modifier les menus | Les menus doivent être associés au restaurateur et permettre l'affichage de leur date, leur modification et leur suppression. | API REST Node.js / Express et MongoDB | Le front-end échange avec une API Express ; celle-ci contrôle les accès et assure le CRUD des menus dans MongoDB. | Le [cours OpenClassrooms](https://openclassrooms.com/fr/courses/6390246-passez-au-full-stack-avec-node-js-express-et-mongodb/6521356-tirez-le-maximum-de-ce-cours) couvre une API REST avec Express, le CRUD, MongoDB et l'authentification. Le [modèle documentaire MongoDB](https://www.mongodb.com/docs/manual/data-modeling/) permet de représenter les menus et leurs éléments dans des documents, avec validation de schéma. |
+| Modéliser les comptes et les menus | Les données doivent être validées et cloisonnées par propriétaire. | Collections MongoDB `users` et `menus` | Le compte conserve l'adresse e-mail normalisée ; le menu référence son propriétaire, ses dates, ses catégories, ses plats et ses réglages de présentation. Le modèle proposé est détaillé en section II. | Le document imbriqué correspond aux usages où catégories et plats sont généralement chargés et modifiés avec leur menu ; le choix sera confirmé lors de K04. |
 | Stocker et préparer les images des menus | Chaque plat peut avoir une photo ; le logo du restaurant est prévu dans la story P3. Les limites de fichiers restent à confirmer. | Cloudinary ; MongoDB conserve les références | Les images sont hébergées sur Cloudinary. MongoDB conserve leur identifiant et leur URL avec les données du menu. Les transformations Cloudinary pourront servir au redimensionnement et au recadrage carré. | Cloudinary fournit une API d'[import d'images](https://cloudinary.com/documentation/upload_images) et des [transformations à la demande](https://cloudinary.com/documentation/image_transformations), adaptées aux variantes d'affichage. |
-| Télécharger le menu au format PDF | L'US exige un téléchargement en un clic ; les contraintes d'impression ne sont pas précisées. | Piste à prototyper : html-to-image et jsPDF | Générer un rendu du menu puis l'intégrer à un PDF côté client. Vérifier le format de page, les polices, les coupures et la résolution avant de confirmer ce choix. | [jsPDF](https://github.com/parallax/jsPDF) permet de générer des PDF côté client et [html-to-image](https://github.com/bubkoo/html-to-image) convertit un élément HTML en image. Cette approche peut rasteriser le texte ; la qualité d'impression doit donc être validée par un prototype. |
-| Commander l'impression d'un menu | La story précise un lien ouvert dans un nouvel onglet vers le back-office de Qwenta. | Lien externe vers le back-office | Ouvrir la page de commande du back-office ; l'URL exacte reste à fournir. Aucun échange API n'est demandé par la story actuelle. | Ce parcours suit les critères d'acceptation de l'US « Commander l'impression d'un menu ». |
+| Télécharger le menu au format PDF | L'US exige un téléchargement en un clic ; les contraintes d'impression ne sont pas précisées. | Prototype client : html-to-image et jsPDF, à confirmer | K28 génère un objet PDF depuis l'aperçu ; K29 déclenche séparément le téléchargement côté navigateur. Tester polices, images, pagination, résolution et coupures avant de retenir cette approche. | [jsPDF](https://github.com/parallax/jsPDF) permet de générer des PDF côté client et [html-to-image](https://github.com/bubkoo/html-to-image) convertit un élément HTML en image. Cette approche peut rasteriser le texte et produire des fichiers volumineux ; la qualité d'impression doit donc être validée par un prototype. |
+| Commander l'impression d'un menu | La story précise un lien ouvert dans un nouvel onglet vers le back-office de Qwenta. | Lien externe configuré vers le back-office | Ouvrir la page de commande du back-office ; l'URL exacte reste à fournir. Aucun échange API n'est demandé par la story actuelle. | Ce parcours suit les critères d'acceptation de l'US « Commander l'impression d'un menu ». |
+| Accéder aux services externes | Les stories demandent des redirections, mais pas toutes une intégration de données ; plusieurs URL officielles restent à fournir. | Liens configurables ; intégrations à confirmer séparément | Le back-office Qwenta, la page des tarifs, Instagram et Deliveroo sont des liens externes configurés, non des API intégrées. Instagram prévoit aussi la génération d'images carrées ; le partage et la source des articles du blog restent à préciser. | Ne pas déduire une intégration API d'une simple demande de redirection. Voir les [questions pour le PO](questions-po.md). |
 | Préparer le partage du menu sur Instagram | L'US demande de générer des images carrées puis de rediriger le restaurateur vers Instagram ; le mode de partage et le nombre d'images restent à préciser. | Génération d'images ; parcours de partage à confirmer | La conversion HTML/CSS vers image est une piste à évaluer avec `html-to-image`. Cloudinary pourra héberger et optimiser les fichiers. | L'US confirme la forme carrée et la redirection, mais sa remarque demande de préciser la connexion avec Instagram. Voir les [questions pour le PO](questions-po.md). |
 | Diffuser le menu sur Deliveroo | L'US prévoit une redirection vers l'application Deliveroo ; sa remarque demande de préciser la connexion. | Redirection vers l'application Deliveroo | Ouvrir l'application ; confirmer si le menu doit aussi être transmis à un compte Deliveroo. Ne pas présumer d'une intégration API. | Le parcours de redirection est indiqué dans l'US. La nature du transfert reste à confirmer avec le PO. |
 | Afficher les articles récents du blog Qwenta | Le dashboard doit présenter les trois derniers articles avec leur titre, leur image de couverture et leur lien ; la source des données n'est pas précisée. | Source d'articles Qwenta à confirmer | Déterminer si les articles seront fournis par une API, un flux ou un autre mécanisme avant de définir l'intégration. | La story Dashboard précise les informations à afficher, mais pas comment les récupérer. Voir les [questions pour le PO](questions-po.md). |
@@ -74,20 +77,72 @@ Le restaurateur se connecte par e-mail, crée des catégories et des plats, pers
 
 ## II. Liens avec le back-end
 
-- **Langage :** JavaScript côté front-end et back-end.
-- **Interface :** Vue.js 3, avec HTML et CSS.
-- **Outil front-end :** Vite pour le serveur de développement et le build de production.
-- **Environnement back-end :** Node.js avec Express.
-- **API :** API REST Express pour les échanges entre l'interface et le serveur ; les routes et données seront précisées à partir des User Stories.
-- **Base de données :** MongoDB, cohérent avec le cours OpenClassrooms retenu et son modèle documentaire. Ce choix correspond à la structure hiérarchique d'un menu : un menu regroupe des catégories, qui contiennent elles-mêmes des plats. Comme ces données sont généralement consultées et modifiées ensemble, le modèle documentaire permet de les représenter dans un même document et de récupérer le menu sans multiplier les jointures. Cela ne signifie pas que SQL serait incapable de représenter ces données ; MongoDB est retenu ici pour l'adéquation de son modèle aux usages prévus. Les documents, leurs relations et les règles de validation devront tout de même être définis. Voir les sources « NoSQL vs SQL » et « Data Modeling in MongoDB » dans [sources.md](./sources.md).
-- **Images :** Cloudinary pour les fichiers et leurs transformations ; MongoDB conserve les identifiants et URLs associés. Les identifiants secrets Cloudinary restent côté serveur.
-- **Authentification :** l'US prévoit une connexion et une création de compte par e-mail, avec envoi d'un e-mail pour s'authentifier ou confirmer une première connexion. L'US « Infos utilisateur » prévoit aussi plusieurs adresses associées et la modification de l'adresse principale (P2).
+La stack proposée utilise JavaScript, Vue.js 3 et Vite côté client, puis Node.js, Express et MongoDB côté serveur. Les choix détaillés ci-dessous traduisent les tickets K01 à K30 ; les points indiqués comme à confirmer ne constituent pas encore un contrat d'implémentation validé.
+
+### Organisation de l'application
+
+| Partie | Organisation proposée | Responsabilité |
+|---|---|---|
+| Client Vue | `src/views/` pour les pages (accueil, connexion, éditeur, menus précédents) ; `src/components/` pour les éléments d'interface réutilisables ; `src/services/` pour les appels HTTP ; `src/composables/` pour la logique réactive partagée. | Les vues composent l'interface ; les composants affichent et émettent des actions ; les services centralisent les requêtes à l'API ; l'état réactif contient le menu courant, son style et les états de chargement/erreur. |
+| Serveur Express | Routes et middlewares pour le routage, contrôleurs pour les entrées/sorties HTTP, services pour les règles métier et accès aux collections via une couche de données. | Valider chaque requête, authentifier l'utilisateur, appliquer les règles de propriété, orchestrer MongoDB et Cloudinary et renvoyer des réponses JSON. |
+| Configuration | Variables d'environnement distinctes pour le serveur et variables publiques Vite pour les seules valeurs nécessaires au navigateur. | Ne jamais exposer au client les identifiants MongoDB, Cloudinary ou du fournisseur d'e-mails. |
+
+Cette organisation est une proposition légère, pas une obligation d'adopter une bibliothèque de gestion d'état ou une architecture complexe. L'état du menu peut rester géré par les mécanismes réactifs Vue et des composables tant que le besoin ne justifie pas un outil supplémentaire.
+
+### Modèle de données MongoDB proposé
+
+Le modèle ci-dessous est à valider et à mettre en œuvre dans K04. Les catégories et les plats sont proposés comme sous-documents du menu, car l'éditeur et l'aperçu manipulent habituellement ces données ensemble.
+
+| Entité / emplacement | Champs principaux proposés | Relations et règles |
+|---|---|---|
+| Compte — collection `users` | `_id`, `email`, `createdAt`, `emailVerifiedAt` | `email` est normalisé et unique. Le compte est créé après validation d'un lien de confirmation. Les jetons d'authentification temporaires ne sont pas conservés en clair dans ce document. |
+| Jeton temporaire — collection auxiliaire, par exemple `authTokens` | `email`, `tokenHash`, `purpose`, `expiresAt`, `usedAt` | Conserver uniquement l'empreinte du jeton ; vérifier côté serveur son expiration et son usage unique. Durée de validité prévue : 15 minutes (K06). |
+| Menu — collection `menus` | `_id`, `ownerId`, `createdAt`, `updatedAt`, `categories[]`, `style` | `ownerId` référence `users._id` ; les lectures et écritures sont filtrées par ce propriétaire. Index recommandé sur `ownerId` et `createdAt`. |
+| Catégorie — sous-document `categories[]` | `_id`, `name`, `dishes[]` | Le nom est obligatoire après suppression des espaces superflus. L'identifiant de catégorie est stable et distinct des autres identifiants du menu. |
+| Plat — sous-document `dishes[]` | `_id`, `name`, `price`, `description`, `image` | Le nom et le champ description sont requis ; le prix est numérique et non négatif. La règle autorisant ou non une description vide reste à confirmer. `image` est optionnel et contient `{ cloudinaryPublicId, url }`, jamais le fichier binaire. |
+| Style — sous-document `style` du menu | `typography`, `textColor` | Les valeurs sont validées contre les polices et couleurs proposées par l'application ; leur mise à jour ne modifie pas le contenu des catégories et plats. |
+
+Les règles définitives (champs obligatoires, limites de longueur, précision monétaire, format de couleur et liste de polices) sont à fixer en K04. La validation doit être appliquée côté API et renforcée par les validateurs MongoDB. Les collections `users` et `menus` restent séparées ; catégories et plats sont imbriqués dans le menu selon le modèle proposé.
+
+### API REST et contrats fonctionnels
+
+Les routes de menus ci-dessous sont définies par les tickets. Les chemins de catégories, de plats et de téléversement sont des exemples REST à finaliser avec K10, K15 et K16. Le contrat commun est JSON, sauf le fichier image envoyé en multipart.
+
+| Méthode et route | Fonction | Authentification et règles principales |
+|---|---|---|
+| `POST /api/auth/request` | Demander un lien de connexion ou de confirmation par e-mail. | Réponse générique ne révélant pas si un compte existe ; limitation et gestion des erreurs d'envoi à prévoir. |
+| `POST /api/auth/verify` | Valider le jeton à usage unique et ouvrir une session ou créer puis authentifier le compte. | Refuser un jeton invalide, expiré ou déjà utilisé. |
+| `POST /api/auth/logout` | Fermer la session courante. | Route à confirmer avec le mécanisme de session retenu. |
+| `POST /api/menus`, `GET /api/menus` | Créer un menu ou lister ceux du compte connecté. | `ownerId` est attribué côté serveur ; la liste est filtrée par propriétaire. |
+| `GET /api/menus/:menuId` | Lire un menu précis. | Filtrer en une même requête par identifiant et propriétaire ; répondre 404 si absent ou non accessible. |
+| `PATCH /api/menus/:menuId` | Mettre à jour un menu existant. | Contrôle propriétaire, validation des champs modifiables et aucun upsert. |
+| `DELETE /api/menus/:menuId` | Supprimer un menu existant. | Contrôle propriétaire ; répondre 204 après suppression, 404 si absent ou inaccessible. |
+| `POST`, `GET`, `PATCH` sous `/api/menus/:menuId/categories` | Créer, lister et modifier les catégories du menu. | Chemins précis à fixer ; vérifier l'accès au menu et l'appartenance de la catégorie. |
+| `POST`, `GET` sous `/api/menus/:menuId/categories/:categoryId/dishes` | Créer un ou plusieurs plats et lister ceux de la catégorie. | Chemins précis à fixer ; contrôler le propriétaire, le menu et l'appartenance de la catégorie. |
+| `POST` sur une route dédiée au plat, par exemple `/api/menus/:menuId/categories/:categoryId/dishes/:dishId/image` | Recevoir le fichier image avant enregistrement de sa référence. | Multipart ; valider type réel et taille ; secrets Cloudinary uniquement côté serveur ; persister la référence après succès du téléversement. |
+
+Chaque réponse d'erreur doit avoir un statut HTTP cohérent et un corps JSON explicite sans détail interne sensible. Les cas principaux sont : données invalides (`400`), absence d'authentification (`401`), ressource absente ou non autorisée (`404` pour les menus), fichier trop volumineux ou type refusé (`413`/`415`, à confirmer selon le middleware) et erreur serveur ou fournisseur (`5xx`). L'interface distingue toujours chargement, réussite, liste vide et erreur ; elle ne présente pas comme enregistrée une opération refusée ou interrompue.
+
+### Authentification et contrôle d'accès
+
+1. Le client envoie l'adresse à `POST /api/auth/request`. Le serveur normalise l'adresse, prépare un lien de connexion pour un compte existant ou un lien de confirmation pour une nouvelle adresse, puis envoie l'e-mail.
+2. Le lien contient un jeton aléatoire, à usage unique et valide 15 minutes. Seule son empreinte est conservée ; le jeton brut ne doit pas être écrit dans les logs.
+3. Le client transmet le jeton à `POST /api/auth/verify`. Après validation, le serveur crée le compte si nécessaire et établit une session authentifiée. Le mécanisme exact de session reste à choisir ; un cookie `HttpOnly`, `Secure` en production et `SameSite` adapté est à privilégier si cette option est retenue.
+4. Chaque route privée vérifie l'identité authentifiée côté serveur. Le serveur dérive `ownerId` de cette identité et vérifie aussi l'appartenance du menu, de la catégorie et du plat visés ; le client ne peut pas déclarer son propriétaire.
+
+Le parcours d'ajout ou de modification d'adresses e-mail du compte relève de la story P2 « Infos utilisateur » et n'est pas détaillé par les routes P1 ci-dessus.
+
+### Téléversement des images
+
+Le formulaire Vue sélectionne un fichier local, puis le client l'envoie à Express dans une requête multipart. Express vérifie côté serveur le type réel et la taille selon des limites configurées, ainsi que l'autorisation sur le menu et le plat. Le serveur utilise ensuite les identifiants Cloudinary, téléverse l'image et n'enregistre dans MongoDB que l'identifiant public et l'URL retournés après réussite. Le navigateur n'obtient aucun secret Cloudinary. En cas d'échec de validation ou de téléversement, l'API retourne une erreur explicite et ne persiste aucune référence invalide.
 
 ## III. Préconisations concernant le domaine et l'hébergement
 
 - **Nom de domaine :** à définir avec le PO.
 - **Hébergement du front-end, de l'API et de MongoDB :** à choisir selon le budget, les besoins de déploiement et les offres disponibles.
 - **Adresses e-mail :** choisir un service d'envoi pour les e-mails d'authentification, de confirmation et de contact prévus par les US. L'URL du back-office de Qwenta et celle de sa page tarifs sont à confirmer.
+- **Configuration des services externes :** garder les URL hors des composants Vue. Prévoir des variables publiques Vite, par exemple `VITE_QWENTA_PRINT_URL`, `VITE_QWENTA_PRICING_URL`, `VITE_INSTAGRAM_URL` et `VITE_DELIVEROO_URL`, puis les documenter dans un fichier d'exemple sans identifiants ni secrets. Ces variables sont intégrées au client et visibles dans le navigateur : elles ne doivent contenir aucun secret. Confirmer les destinations avec le PO ; l'URL du service de commande d'impression doit être fournie par Qwenta.
+- **Nature des parcours :** la commande d'impression, les tarifs et les accès Instagram/Deliveroo sont des liens ou redirections, pas des intégrations API selon les critères connus. Instagram nécessite en plus de générer des images carrées ; le mode de transfert vers Instagram et l'éventuel échange de données avec Deliveroo restent à clarifier avec le PO. La source et le mode de récupération des trois derniers articles du blog Qwenta sont également à définir.
 
 ## IV. Accessibilité
 
@@ -98,9 +153,12 @@ Le restaurateur se connecte par e-mail, crée des catégories et des plats, pers
 ## V. Recommandations en termes de sécurité
 
 - **Transport :** utiliser HTTPS en production.
-- **Comptes et menus :** suivre le parcours d'authentification par e-mail défini dans l'US ; protéger les routes et vérifier côté API que l'utilisateur connecté peut accéder au menu demandé.
-- **Secrets :** conserver les clés et identifiants de services dans la configuration serveur, jamais dans le code front-end ou le dépôt.
-- **Images :** appliquer des limites de taille et de formats acceptés ; effectuer les téléversements via un flux contrôlé par le serveur et vérifier les droits avant toute modification ou suppression.
+- **Authentification :** utiliser des jetons de lien aléatoires, temporaires et à usage unique ; ne conserver que leur empreinte et ne jamais les journaliser. Les réponses à la demande de lien ne doivent pas révéler si un compte existe. Protéger la session selon le mécanisme serveur retenu ; si elle repose sur un cookie, définir ses attributs de sécurité et la protection CSRF adaptée.
+- **Autorisation :** effectuer les contrôles côté serveur sur toutes les routes privées. Déduire le propriétaire de l'identité authentifiée, filtrer les lectures et mutations par propriétaire, et vérifier que catégories et plats appartiennent bien au menu visé. Renvoyer 404 pour un menu absent ou non accessible afin de ne pas révéler l'existence d'un menu tiers.
+- **Validation :** valider côté serveur les paramètres, types, champs et valeurs reçus, même si le navigateur les a déjà vérifiés. Ne pas accepter les mises à jour de `ownerId`, `_id` ou `createdAt` fournies par le client.
+- **Secrets et configuration :** conserver les identifiants MongoDB, Cloudinary et du fournisseur d'e-mails uniquement dans la configuration serveur ; ne pas les écrire dans le dépôt, le bundle client ou les logs. Les URL publiques Vite ne sont pas des secrets.
+- **Images :** appliquer les limites configurées de taille et de types réels acceptés ; effectuer les téléversements via un flux contrôlé par le serveur et vérifier les droits avant toute modification. N'enregistrer la référence Cloudinary qu'après un téléversement réussi.
+- **Liens externes :** pour les liens ouverts dans un nouvel onglet, utiliser `target="_blank"` avec `rel="noopener noreferrer"` et charger uniquement les destinations HTTPS configurées et confirmées.
 - **Références :** recommandations de sécurité de [Express](https://expressjs.com/en/advanced/best-practice-security/), notamment l'usage de TLS en production.
 
 ## VI. Maintenance du site et futures mises à jour
@@ -108,3 +166,8 @@ Le restaurateur se connecte par e-mail, crée des catégories et des plats, pers
 - **Mises à jour :** suivre les correctifs de sécurité des dépendances et maintenir des versions prises en charge.
 - **Sauvegardes et restauration :** définir une politique de sauvegarde MongoDB et tester périodiquement la restauration.
 - **Suivi :** documenter les déploiements, surveiller les erreurs de l'API et préciser les responsabilités et délais de correction avec Qwenta.
+- **Erreurs visibles :** distinguer les erreurs de validation, d'authentification, d'autorisation, de réseau, de base de données, de téléversement Cloudinary et de génération PDF. L'interface affiche un message compréhensible, conserve les données locales utiles lors d'un échec et permet une nouvelle tentative lorsque c'est pertinent ; elle ne doit pas présenter une opération échouée comme réussie.
+- **Logs :** journaliser côté serveur le contexte technique nécessaire au diagnostic, sans adresse e-mail complète si elle n'est pas nécessaire, jeton d'authentification, contenu sensible, fichier téléversé ou secret de configuration.
+- **Vérifications essentielles :** tester les formulaires et validations ; les parcours d'inscription, connexion, jeton expiré/réutilisé et déconnexion ; les refus d'accès entre deux comptes ; la création, lecture, mise à jour et suppression des menus ; la validation et l'échec d'upload ; les états de chargement, vide et erreur côté client.
+- **Vérifications du PDF et des liens :** tester un menu court et long, avec et sans images, les polices et couleurs sélectionnées, les coupures de page et l'ouverture du fichier dans un lecteur PDF. Vérifier séparément que les liens ouvrent les destinations configurées sans casser la page courante ; les URL officielles et le partage Instagram/Deliveroo restent à valider avec le PO.
+- **Niveaux de test :** utiliser des tests unitaires pour les validations et règles métier, des tests d'intégration pour les routes et l'accès MongoDB/Cloudinary mocké ou de test, puis des vérifications de bout en bout des parcours prioritaires dans le navigateur. Les choix d'outillage de test restent à confirmer lors de l'initialisation du projet.

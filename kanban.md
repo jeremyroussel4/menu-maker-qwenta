@@ -848,131 +848,464 @@ Présenter un contrôle permettant de choisir une couleur de texte parmi les opt
 
 - **Développeur :** Jérémy Roussel — Front-end
 - **Story Points :** 3
-- **Priorité :** P1 — le menu visualisé doit refléter ses réglages.
+- **Priorité :** P1 — l'aperçu doit refléter les réglages de style sélectionnés.
 - **Dépendances :** K18, K19.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
-- **User story d'origine :** [Style de menu](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=9c86d4372130822487648197cc0e04cc).
-- **Description :** Relier les contrôles de style à l'aperçu du menu.
-- **Critères d'acceptation :** typographie et couleur choisies apparaissent dans le menu visualisé.
-- **Sous-tâches :** relier les valeurs au modèle du menu ; vérifier les changements des deux réglages.
-- **Spécifications techniques :** état réactif Vue 3 ; voir [les spécifications techniques](specifications-techniques-modele.md).
+
+### User story
+
+En tant que restaurateur, je veux voir les choix de typographie et de couleur appliqués ensemble à l'aperçu du menu, afin de vérifier le résultat de mes réglages de style.
+
+**User Story d'origine :** [Style de menu](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=9c86d4372130822487648197cc0e04cc).
+
+### Description
+
+Relier les valeurs sélectionnées dans K18 et K19 au rendu du composant d'aperçu K17. L'aperçu applique simultanément la typographie et la couleur du texte sélectionnées, et se met à jour automatiquement lorsqu'un réglage change, sans réinitialiser l'autre ni modifier les données du menu.
+
+### Critères d'acceptation
+
+- [ ] La typographie sélectionnée dans K18 est appliquée au texte de l'aperçu.
+- [ ] La couleur sélectionnée dans K19 est appliquée au texte de l'aperçu.
+- [ ] Toute modification de la typographie ou de la couleur actualise automatiquement l'aperçu.
+- [ ] Les deux réglages peuvent être appliqués simultanément au même aperçu.
+- [ ] La modification de la typographie ne réinitialise pas la couleur sélectionnée, et la modification de la couleur ne réinitialise pas la typographie sélectionnée.
+- [ ] Les catégories, les plats et leurs informations restent inchangés après une modification de style.
+
+### Sous-tâches
+
+- [ ] Relier la valeur de typographie de l'état Vue 3 au style du composant d'aperçu.
+- [ ] Relier la valeur de couleur de texte de l'état Vue 3 au style du composant d'aperçu.
+- [ ] Vérifier que l'aperçu se met à jour après la modification de chaque réglage.
+- [ ] Vérifier que la typographie et la couleur s'appliquent ensemble sans se réinitialiser mutuellement.
+- [ ] Vérifier que les catégories, les plats et leurs informations restent inchangés après les modifications de style.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, JavaScript, HTML et CSS.
+- **Composant, endpoint API ou données :** composant d'aperçu K17 lié aux propriétés réactives de typographie et de couleur définies dans K18 et K19.
+- **Contraintes :** conserver les deux choix dans l'état réactif sans écrasement mutuel ; limiter les changements au style de rendu ; ne pas modifier le contenu métier du menu ni enregistrer les réglages en base dans ce ticket.
+- **Référence visuelle :** [Maquette Figma — Desktop](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 
 ### K21 — Enregistrer et récupérer un menu
 
 - **Développeur :** Jérémy Roussel — Back-end
 - **Story Points :** 5
-- **Priorité :** P1 — nécessaire aux menus précédents.
+- **Priorité :** P1 — le restaurateur doit pouvoir sauvegarder ses menus et les retrouver.
 - **Dépendances :** K04, K06.
 - **Maquette :** Sans objet — API.
-- **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Créer les opérations serveur de création et de lecture des menus d'un restaurateur.
-- **Critères d'acceptation :** un menu enregistré peut être récupéré par son propriétaire.
-- **Sous-tâches :** créer les routes ; associer les menus au compte connecté.
-- **Spécifications techniques :** API REST Express et MongoDB ; vérifier le propriétaire côté serveur.
+
+### User story
+
+En tant que restaurateur connecté, je veux enregistrer un menu et récupérer mes menus, afin de les conserver et de les retrouver ultérieurement.
+
+**User Story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
+
+### Description
+
+Créer les opérations de l'API REST Express permettant d'enregistrer un menu dans MongoDB et de récupérer les menus appartenant au restaurateur authentifié. L'API établit le propriétaire à partir de l'identité authentifiée et non d'une valeur fournie par le client.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un restaurateur authentifié et des données de menu valides, lorsque l'API reçoit une demande de création, alors le menu est enregistré dans MongoDB et renvoyé en JSON.
+- [ ] Chaque menu créé est associé au compte du restaurateur authentifié.
+- [ ] Étant donné un restaurateur authentifié, lorsque celui-ci demande ses menus, alors l'API renvoie uniquement les menus dont il est propriétaire.
+- [ ] Étant donné un restaurateur authentifié, lorsque celui-ci demande un menu par son identifiant, alors l'API renvoie ce menu uniquement s'il lui appartient.
+- [ ] Une demande de récupération effectuée par un restaurateur ne renvoie jamais les menus d'un autre compte.
+- [ ] Un menu inexistant ou appartenant à un autre compte n'est pas renvoyé ; l'API répond avec un statut HTTP 404 sans révéler l'existence d'un menu tiers.
+- [ ] Étant donné une requête sans authentification valide, lorsque l'API reçoit une demande de création ou de récupération, alors elle la refuse avec un statut HTTP 401.
+- [ ] Étant donné des données de menu invalides, lorsque l'API reçoit une demande de création, alors elle refuse la demande avec un statut HTTP d'erreur client et une réponse JSON explicite.
+- [ ] Les données du menu renvoyé après création ou récupération correspondent aux données enregistrées dans MongoDB, conformément au modèle K04.
+- [ ] Le propriétaire du menu est déterminé côté serveur ; une valeur de propriétaire envoyée par le client ne peut pas attribuer un menu au compte d'un autre utilisateur.
+
+### Sous-tâches
+
+- [ ] Définir les routes REST authentifiées pour créer un menu et récupérer les menus du compte connecté.
+- [ ] Définir une route authentifiée pour récupérer un menu par son identifiant, en limitant la recherche au propriétaire connecté.
+- [ ] Valider les données de création selon le modèle et les règles définis dans K04.
+- [ ] Créer le document du menu dans MongoDB et définir son propriétaire depuis l'identité authentifiée.
+- [ ] Récupérer dans MongoDB les menus appartenant uniquement au compte connecté.
+- [ ] Récupérer un menu par identifiant avec une requête MongoDB qui filtre simultanément par identifiant et propriétaire.
+- [ ] Refuser les demandes non authentifiées et empêcher l'accès aux menus d'un autre compte.
+- [ ] Tester la création, la récupération de la liste et d'un menu par son propriétaire, l'isolation entre deux utilisateurs, les menus absents ou non autorisés et les données invalides.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Node.js, Express et MongoDB selon la configuration établie dans K02 et K03.
+- **Composant, endpoint API ou données :** route `POST /api/menus` pour créer un menu, `GET /api/menus` pour récupérer la liste du compte authentifié et `GET /api/menus/:menuId` pour récupérer un menu précis ; document conforme au modèle défini dans K04.
+- **Contraintes :** protéger les routes par l'authentification de K06 ; déterminer côté serveur le propriétaire depuis l'identité authentifiée ; filtrer la lecture individuelle par identifiant de menu et propriétaire dans la même requête ; ne jamais faire confiance à un identifiant propriétaire fourni par le client ; répondre 404 si le menu est absent ou n'appartient pas au compte ; valider les données et renvoyer du JSON avec des statuts HTTP cohérents.
+- **Référence technique :** modèle de menu défini dans K04 et documentation [Express — Routing](https://expressjs.com/en/guide/routing.html).
 
 ### K22 — Relier l'éditeur à la sauvegarde des menus
 
 - **Développeur :** Jérémy Roussel — Full-stack
 - **Story Points :** 5
 - **Priorité :** P1 — rend les menus persistants.
-- **Dépendances :** K17, K20, K21.
+- **Dépendances :** K17 — Afficher l'aperçu du menu courant ; K20 — Actualiser l'aperçu après un choix de style ; K21 — Enregistrer et récupérer un menu.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 - **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Envoyer le menu et ses réglages à l'API pour les conserver.
-- **Critères d'acceptation :** le menu créé est sauvegardé et peut être rechargé.
-- **Sous-tâches :** connecter l'action de sauvegarde ; afficher les états de réussite et d'erreur.
-- **Spécifications techniques :** client Vue 3, API Express et document MongoDB.
+
+### User Story
+
+En tant que restaurateur connecté, je veux sauvegarder le menu que je compose et pouvoir le recharger, afin de conserver son contenu et sa présentation.
+
+### Description
+
+Relier l'éditeur Vue.js à l'API Express de K21 afin de transmettre les catégories, les plats et leurs informations, ainsi que les réglages de présentation sélectionnés. L'API enregistre le menu dans MongoDB en l'associant au compte authentifié. L'éditeur peut récupérer les menus enregistrés par ce compte et réinjecter le menu choisi dans son état courant.
+
+Cette tâche intègre les opérations déjà définies dans K21 ; elle ne redéfinit pas les routes de persistance ni ne couvre la mise à jour d'un menu existant, traitée en K25.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un restaurateur connecté et un menu valide, lorsque celui-ci déclenche l'action de sauvegarde, alors l'éditeur envoie le contenu courant à l'API de K21.
+- [ ] Les catégories, les plats et leurs informations (nom, prix, description et référence de photo éventuelle) sont transmis et enregistrés conformément au modèle de menu défini dans K04.
+- [ ] Les réglages de présentation courant — typographie et couleur du texte — sont inclus dans le menu enregistré et conservés lors de sa récupération.
+- [ ] Le menu est associé au compte authentifié ; le client ne peut pas choisir ou modifier son propriétaire en envoyant un identifiant dans les données du menu.
+- [ ] Pendant la requête de sauvegarde, l'éditeur indique le chargement et empêche les soumissions multiples.
+- [ ] Après une sauvegarde réussie, un message de confirmation informe le restaurateur et l'éditeur utilise les données confirmées par l'API.
+- [ ] En cas d'échec de sauvegarde ou de récupération, un message explicite est affiché et les données déjà présentes dans l'éditeur ne sont pas effacées.
+- [ ] Après rechargement, l'éditeur peut récupérer les menus du compte connecté via l'API de K21 et rétablir dans son état les catégories, plats et réglages du menu choisi.
+- [ ] Une requête sans authentification valide est refusée par l'API conformément à K21, et l'interface présente l'échec sans afficher un succès trompeur.
+
+### Sous-tâches
+
+- [ ] Relier l'action de sauvegarde de l'éditeur à la route `POST /api/menus` définie dans K21.
+- [ ] Construire le corps de la requête à partir de l'état courant du menu : catégories, plats, références de photos et réglages de typographie et de couleur.
+- [ ] Inclure les informations d'authentification attendues par le client API de l'application ; ne pas envoyer de secret serveur ni imposer un propriétaire depuis le navigateur.
+- [ ] Gérer les états de chargement, de réussite et d'erreur de la sauvegarde, en empêchant les soumissions concurrentes.
+- [ ] Récupérer les menus du restaurateur via `GET /api/menus` et permettre à l'éditeur de réhydrater les données d'un menu choisi.
+- [ ] Vérifier que les catégories, les plats, les références de photos et les deux réglages de style sont restaurés sans perte ni modification.
+- [ ] Tester la sauvegarde, la récupération après rechargement, les erreurs réseau ou API et le refus d'une session non authentifiée.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet, API REST Express et MongoDB.
+- **Composant, endpoint API ou données :** état réactif du menu utilisé par K17 et K20 ; `POST /api/menus` pour enregistrer et `GET /api/menus` pour récupérer les menus du compte connecté, selon K21.
+- **Données transmises :** catégories et plats avec leurs métadonnées et références de photo (K15–K16), et réglages de typographie et couleur (K18–K20). Le fichier image lui-même n'est pas retransmis lors de la sauvegarde du menu.
+- **Contraintes :** protéger les appels par l'authentification de K06 ; l'API établit le propriétaire à partir de l'identité authentifiée ; ne pas effacer l'état courant sur une réponse en erreur ; ne pas confondre création (K21/K22) et mise à jour d'un menu existant (K25).
+- **Référence technique :** contrats API de K21 et modèle de menu de K04.
 
 ### K23 — Afficher les menus précédents et leur date
 
 - **Développeur :** Jérémy Roussel — Full-stack
 - **Story Points :** 3
 - **Priorité :** P1 — critères explicites de la story.
-- **Dépendances :** K21.
+- **Dépendances :** K21 — Enregistrer et récupérer un menu.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 - **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Charger et présenter les menus créés par le restaurateur.
-- **Critères d'acceptation :** chaque menu précédent apparaît avec sa date de création.
-- **Sous-tâches :** récupérer les menus ; afficher la liste et les dates.
-- **Spécifications techniques :** endpoint de lecture Express et vue Vue 3.
+
+### User Story
+
+En tant que restaurateur connecté, je veux consulter la liste de mes menus précédents et leur date de création, afin de retrouver facilement un menu enregistré.
+
+### Description
+
+Récupérer auprès de l'API Express de K21 les menus appartenant au restaurateur connecté et les présenter dans une liste Vue.js. Chaque entrée affiche les informations permettant d'identifier le menu et sa date de création, formatée pour une lecture claire en français.
+
+L'API K21 reste responsable de l'authentification et du filtrage par propriétaire. Cette tâche couvre l'affichage de la liste et de ses états (chargement, vide et erreur) ; l'ouverture d'un menu choisi dans l'éditeur relève de K24.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un restaurateur connecté, lorsque la vue des menus précédents est chargée, alors l'application récupère sa liste depuis `GET /api/menus`.
+- [ ] Chaque menu renvoyé par l'API apparaît une seule fois dans la liste.
+- [ ] Chaque entrée présente la date de création enregistrée avec le menu (`createdAt` selon K04), formatée selon les conventions françaises à partir de la date fournie par l'API.
+- [ ] La liste ne contient que les menus autorisés pour le restaurateur connecté ; l'interface ne filtre pas en remplacement du contrôle de propriété côté API.
+- [ ] Pendant la récupération, un état de chargement est visible.
+- [ ] Lorsque l'API renvoie une liste vide, un message indique qu'aucun menu précédent n'est encore enregistré.
+- [ ] En cas d'échec de la requête, un message d'erreur explicite est affiché et aucun état de liste vide ou de réussite n'est présenté à tort.
+- [ ] Une réponse non authentifiée ou refusée par l'API est traitée comme un échec d'accès et ne révèle aucun menu.
+
+### Sous-tâches
+
+- [ ] Appeler `GET /api/menus` avec le mécanisme d'authentification du client API de l'application.
+- [ ] Stocker la réponse dans l'état réactif Vue.js et distinguer les états de chargement, de liste disponible, de liste vide et d'erreur.
+- [ ] Afficher les menus récupérés dans la liste sans exposer de menus appartenant à un autre compte.
+- [ ] Formater la date `createdAt` à l'affichage en français, sans remplacer la date persistée par la date locale courante.
+- [ ] Présenter un message adapté pour une liste vide et un message explicite en cas d'erreur API ou réseau.
+- [ ] Vérifier le rendu avec plusieurs menus, une liste vide, une erreur de récupération et une session non authentifiée.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet et API REST Express de K21.
+- **Composant, endpoint API ou données :** composant Vue de la liste des menus précédents ; `GET /api/menus` renvoie les menus du compte authentifié ; le champ `createdAt` provient du modèle défini dans K04.
+- **Affichage :** formater la valeur de création fournie par l'API selon la locale française ; conserver l'instant d'origine et ne pas générer une date de substitution.
+- **Contraintes :** l'API authentifiée assure le filtrage par propriétaire ; ne pas accepter d'identifiant utilisateur fourni par le client pour choisir les menus ; séparer les états de chargement, vide et erreur.
+- **Référence technique :** contrats de lecture de K21 et modèle de menu de K04.
 
 ### K24 — Ouvrir un menu précédent dans l'éditeur
 
 - **Développeur :** Jérémy Roussel — Front-end
 - **Story Points :** 3
 - **Priorité :** P1 — la modification des menus précédents est requise.
-- **Dépendances :** K17, K23.
+- **Dépendances :** K17 — Afficher l'aperçu du menu courant ; K23 — Afficher les menus précédents et leur date.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 - **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Charger le menu choisi avec son contenu et ses réglages.
-- **Critères d'acceptation :** l'éditeur affiche les données du menu sélectionné.
-- **Sous-tâches :** déclencher la lecture ; hydrater l'état de l'éditeur.
-- **Spécifications techniques :** endpoint de lecture et état Vue 3.
+
+### User Story
+
+En tant que restaurateur, je veux ouvrir un menu précédent dans l'éditeur, afin de retrouver son contenu et poursuivre son édition.
+
+### Description
+
+Permettre au restaurateur de sélectionner un menu de sa liste de menus précédents et de le charger dans l'éditeur Vue.js. À la sélection, récupérer le document correspondant auprès de l'API authentifiée, puis remplacer de manière cohérente l'état courant de l'éditeur par les catégories, les plats, les références de photos et les réglages de présentation du menu choisi.
+
+### Critères d'acceptation
+
+- [ ] Chaque menu de la liste des menus précédents dispose d'une action permettant de le sélectionner et de l'ouvrir dans l'éditeur.
+- [ ] La sélection déclenche une requête vers `GET /api/menus/:menuId` en utilisant l'identifiant du menu choisi.
+- [ ] La requête de lecture utilise l'authentification courante ; l'API ne renvoie que le menu appartenant au restaurateur connecté.
+- [ ] Pendant le chargement, l'interface indique l'opération en cours et évite les sélections concurrentes ou affiche clairement quel menu est en cours de chargement.
+- [ ] Après une réponse valide, l'état de l'éditeur est remplacé avec les catégories, les plats et leurs informations, y compris les références de photos éventuelles.
+- [ ] Les réglages de présentation enregistrés — typographie et couleur du texte — sont restaurés avec le contenu du menu.
+- [ ] L'aperçu K17 reflète le menu sélectionné et ses réglages après la mise à jour de l'état.
+- [ ] Le menu précédemment affiché n'est pas conservé comme s'il s'agissait du menu sélectionné ; l'identifiant courant de l'éditeur correspond au menu effectivement chargé.
+- [ ] En cas d'échec de chargement, un message explicite est affiché et l'état courant n'est pas remplacé par des données partielles ; l'interface ne présente pas le menu précédent comme le menu demandé.
+- [ ] Si le menu n'existe pas ou n'appartient pas au restaurateur, l'API refuse la lecture et l'interface affiche un retour adapté sans révéler de données non autorisées.
+
+### Sous-tâches
+
+- [ ] Ajouter à chaque entrée de la liste K23 une action pour demander l'ouverture du menu correspondant.
+- [ ] Appeler `GET /api/menus/:menuId` avec l'identifiant sélectionné et l'authentification du client API.
+- [ ] Gérer les états de chargement et d'erreur, ainsi que l'identité du menu actuellement chargé.
+- [ ] À réception d'une réponse valide, remplacer l'état de l'éditeur en une seule mise à jour cohérente : contenu, références de photos et réglages de style.
+- [ ] Vérifier que l'aperçu K17 affiche le menu et le style restaurés sans valeurs résiduelles du menu précédent.
+- [ ] Tester le chargement de plusieurs menus, l'erreur réseau/API, un identifiant inconnu et un menu appartenant à un autre compte.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet et API REST Express.
+- **Composant, endpoint API ou données :** action depuis la liste K23 ; `GET /api/menus/:menuId` défini dans K21 ; réponse du modèle menu K04 comprenant les catégories, les plats, les références de photos, les réglages de typographie et de couleur.
+- **État Vue.js :** remplacer ensemble le contenu, les réglages et l'identifiant du menu courant après validation de la réponse ; ne pas muter l'état à partir d'une réponse incomplète ou en erreur.
+- **Contraintes :** l'API authentifie le restaurateur et vérifie la propriété du menu ; aucune donnée propriétaire n'est fournie par le client ; le chargement d'un menu existant ne déclenche pas sa sauvegarde ni sa mise à jour.
+- **Référence technique :** contrats de lecture définis en K21, liste des menus de K23 et aperçu K17.
 
 ### K25 — Mettre à jour un menu existant
 
 - **Développeur :** Jérémy Roussel — Back-end
 - **Story Points :** 3
 - **Priorité :** P1 — la story permet de modifier un menu précédent.
-- **Dépendances :** K21, K24.
+- **Dépendances :** K21 — Enregistrer et récupérer un menu ; K24 — Ouvrir un menu précédent dans l'éditeur.
 - **Maquette :** Sans objet — API.
 - **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Enregistrer les modifications apportées à un menu existant.
-- **Critères d'acceptation :** après sauvegarde, le menu rechargé contient les dernières modifications.
-- **Sous-tâches :** créer la route de mise à jour ; vérifier le propriétaire du menu.
-- **Spécifications techniques :** endpoint REST Express et mise à jour du document MongoDB.
+
+### User Story
+
+En tant que restaurateur connecté, je veux enregistrer les modifications apportées à un menu précédent, afin de retrouver mes changements lors d'une prochaine consultation.
+
+### Description
+
+Développer une route API Express permettant de mettre à jour un menu existant. L'API identifie le menu par son identifiant, vérifie que le compte authentifié en est propriétaire, valide les champs modifiables, puis met à jour le document correspondant dans MongoDB sans créer un nouveau menu.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un restaurateur authentifié propriétaire d'un menu et des données valides, lorsque l'API reçoit une demande de mise à jour, alors elle modifie le document MongoDB correspondant et renvoie le menu mis à jour en JSON.
+- [ ] La demande identifie le menu par son identifiant et ne crée jamais de document si aucun menu correspondant n'existe.
+- [ ] Le serveur vérifie l'authentification et filtre la mise à jour par l'identifiant du menu et l'identité du propriétaire dans la même opération.
+- [ ] Un restaurateur ne peut ni modifier ni déduire l'existence d'un menu appartenant à un autre compte ; un menu absent ou non accessible reçoit une réponse HTTP 404.
+- [ ] Une demande sans authentification valide est refusée avec un statut HTTP 401.
+- [ ] Les données invalides ou les champs non modifiables fournis par le client sont refusés avec une réponse JSON explicite et un statut HTTP 400 ; le propriétaire, l'identifiant et la date de création ne sont pas modifiables par le client.
+- [ ] Les catégories, les plats, leurs métadonnées et références de photos, ainsi que les réglages de typographie et de couleur transmis selon le modèle K04 sont conservés dans le menu après mise à jour.
+- [ ] Après relecture via l'API, le menu contient les dernières valeurs enregistrées et aucune nouvelle entrée n'a été créée.
+
+### Sous-tâches
+
+- [ ] Définir la route authentifiée `PATCH /api/menus/:menuId` pour mettre à jour un menu existant.
+- [ ] Valider le format de l'identifiant et les champs modifiables selon le modèle K04.
+- [ ] Vérifier l'authentification et charger/modifier le menu avec un filtre combinant son identifiant et le propriétaire authentifié.
+- [ ] Mettre à jour uniquement les champs autorisés du document MongoDB, sans accepter de modification du propriétaire ou de la date de création et sans option d'upsert.
+- [ ] Renvoyer le document mis à jour en JSON et des statuts explicites pour les cas non authentifié, invalide ou inaccessible.
+- [ ] Tester la mise à jour par le propriétaire, la relecture des changements, l'absence de création à la place d'un menu manquant, l'isolation entre propriétaires et les données invalides.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Node.js, Express et MongoDB selon la configuration définie en K02 et K03.
+- **Composant, endpoint API ou données :** `PATCH /api/menus/:menuId` ; champs modifiables conformes au modèle de menu K04, y compris catégories, plats, références de photos et réglages de style.
+- **Contraintes :** protéger la route avec l'authentification de K06 ; prendre le propriétaire depuis l'identité authentifiée et non depuis le corps de la requête ; appliquer le filtre propriétaire et identifiant dans l'opération MongoDB ; n'utiliser aucun upsert ; préserver les champs système et renvoyer du JSON avec des statuts HTTP cohérents.
+- **Référence technique :** contrats de lecture de K21 et modèle de menu défini dans K04.
 
 ### K26 — Supprimer un menu précédent
 
 - **Développeur :** Jérémy Roussel — Full-stack
 - **Story Points :** 3
 - **Priorité :** P1 — la suppression est un critère d'acceptation.
-- **Dépendances :** K21, K23.
+- **Dépendances :** K21 — Enregistrer et récupérer un menu ; K23 — Afficher les menus précédents et leur date.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 - **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Permettre de supprimer un menu depuis la liste et traiter la demande côté API.
-- **Critères d'acceptation :** le menu supprimé ne figure plus dans la liste et ne peut plus être chargé.
-- **Sous-tâches :** ajouter l'action de suppression ; vérifier l'accès et le résultat serveur.
-- **Spécifications techniques :** route REST Express, contrôle du propriétaire et mise à jour de la liste Vue 3.
+
+### User Story
+
+En tant que restaurateur connecté, je veux supprimer un menu précédent qui ne m'est plus utile, afin qu'il ne figure plus dans ma liste et ne puisse plus être chargé.
+
+### Description
+
+Permettre au restaurateur de demander la suppression d'un menu depuis la liste K23. Après confirmation explicite, l'interface appelle une route API Express qui authentifie le restaurateur et supprime le document MongoDB uniquement si le menu appartient à ce compte. La liste Vue.js est actualisée après confirmation de réussite de l'API ; en cas d'échec, le menu reste affiché et un message explicite est présenté.
+
+### Critères d'acceptation
+
+- [ ] Chaque menu de la liste des menus précédents présente une action de suppression distincte.
+- [ ] Avant d'envoyer la demande de suppression, l'interface demande une confirmation explicite ; l'annulation ne déclenche aucun appel API.
+- [ ] La confirmation déclenche une requête authentifiée `DELETE /api/menus/:menuId` vers l'API Express.
+- [ ] L'API vérifie que le menu identifié appartient au restaurateur authentifié et supprime le document dans MongoDB sans affecter les menus d'autres comptes.
+- [ ] Une requête non authentifiée est refusée avec un statut HTTP 401 ; un menu inexistant ou non accessible reçoit un statut HTTP 404 sans révéler l'existence d'un menu tiers.
+- [ ] Une demande autorisée supprime le document et renvoie un succès HTTP 204 sans corps de réponse.
+- [ ] La liste ne retire le menu qu'après confirmation de réussite par l'API ; après ce succès, le menu supprimé n'apparaît plus.
+- [ ] Après suppression, la lecture de la liste ne renvoie plus le menu et une tentative de lecture individuelle ou de chargement dans l'éditeur ne peut plus récupérer ce document.
+- [ ] En cas d'échec de l'API ou du réseau, le menu reste dans la liste et un message explicite informe le restaurateur que la suppression n'a pas abouti.
+- [ ] La suppression ne déclenche pas la mise à jour ou la création d'un autre menu.
+
+### Sous-tâches
+
+- [ ] Ajouter à chaque entrée de la liste K23 une action de suppression et une confirmation explicite avant l'appel réseau.
+- [ ] Créer la route REST authentifiée `DELETE /api/menus/:menuId`.
+- [ ] Vérifier l'authentification puis supprimer le document MongoDB en filtrant simultanément par identifiant de menu et propriétaire authentifié.
+- [ ] Distinguer une suppression effective d'un menu inexistant ou non accessible, sans révéler les données d'un autre compte.
+- [ ] Retirer le menu de l'état réactif de la liste uniquement après réception du succès de l'API.
+- [ ] Gérer l'état de chargement de la suppression, empêcher les déclenchements multiples et afficher un retour de succès ou d'erreur adapté.
+- [ ] Tester l'annulation de confirmation, la suppression par le propriétaire, l'isolation entre propriétaires, les menus absents, le refus d'une session non authentifiée et l'actualisation de la liste.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet, API REST Express et MongoDB.
+- **Composant, endpoint API ou données :** action de suppression dans la liste K23 ; `DELETE /api/menus/:menuId` ; identifiant du document menu défini par le modèle K04.
+- **Contraintes :** protéger la route par l'authentification de K06 ; déterminer le propriétaire depuis l'identité authentifiée, jamais depuis le corps de la requête ; effectuer la suppression avec un filtre combinant identifiant et propriétaire ; renvoyer 404 si aucun document autorisé ne correspond ; n'actualiser la liste qu'après un succès HTTP 204.
+- **Référence technique :** modèle de menu K04, authentification K06 et opérations de lecture de K21.
 
 ### K27 — Créer un nouveau menu depuis la liste
 
 - **Développeur :** Jérémy Roussel — Front-end
 - **Story Points :** 2
 - **Priorité :** P1 — action explicitement demandée dans la vue des menus précédents.
-- **Dépendances :** K23.
+- **Dépendances :** K23 — Afficher les menus précédents et leur date.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 - **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Ajouter l'action qui démarre la création d'un nouveau menu depuis cette vue.
-- **Critères d'acceptation :** l'action ouvre un éditeur vierge sans modifier les menus existants.
-- **Sous-tâches :** ajouter le bouton ; initialiser l'état d'un nouveau menu.
-- **Spécifications techniques :** navigation Vue 3 et état initial de menu.
+
+### User Story
+
+En tant que restaurateur, je veux démarrer un nouveau menu depuis la liste de mes menus précédents, afin de commencer une création indépendante de mes menus enregistrés.
+
+### Description
+
+Ajouter une action dans la vue des menus précédents qui navigue vers l'éditeur Vue.js avec l'état initial prévu pour un nouveau menu. L'éditeur ne reprend ni le contenu ni l'identifiant d'un menu déjà ouvert ; ses réglages de typographie et de couleur utilisent les valeurs par défaut de l'application. Cette initialisation ne modifie aucun menu enregistré.
+
+### Critères d'acceptation
+
+- [ ] Une action clairement identifiable permet de démarrer la création d'un menu depuis la vue des menus précédents, y compris lorsque la liste est vide.
+- [ ] Lorsque le restaurateur déclenche cette action, Vue Router ouvre la vue de création de menu.
+- [ ] L'éditeur s'initialise sans catégorie ni plat, avec les collections prévues pour un nouveau menu vides.
+- [ ] L'état initial n'inclut pas l'identifiant d'un menu existant et ne réutilise aucune catégorie, aucun plat ou aucune référence de photo d'un menu précédemment affiché.
+- [ ] La typographie et la couleur du texte prennent les valeurs par défaut définies par l'application.
+- [ ] Les menus précédemment enregistrés restent inchangés et demeurent disponibles dans la liste.
+- [ ] L'éditeur vierge permet de commencer la saisie d'un nouveau menu sans action de sauvegarde déclenchée automatiquement.
+
+### Sous-tâches
+
+- [ ] Ajouter à la vue K23 une action de création visible et accessible.
+- [ ] Relier l'action à la route Vue Router de création/édition d'un nouveau menu.
+- [ ] Initialiser l'état réactif avec les valeurs d'un nouveau menu : identifiant absent, catégories et plats vides, réglages par défaut de l'application.
+- [ ] Éviter la réutilisation ou la mutation de l'état d'un menu existant lors de cette initialisation.
+- [ ] Vérifier que la navigation ouvre un éditeur vierge, que la saisie peut commencer et que les menus existants restent inchangés.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3 et Vue Router selon la configuration de l'application.
+- **Composant, endpoint API ou données :** action depuis la liste des menus K23 ; route Vue Router vers la vue d'édition en mode création ; état réactif distinct pour le nouveau menu.
+- **État initial :** aucun identifiant de menu existant, catégories et plats vides, références de photos absentes, typographie et couleur initialisées selon les valeurs par défaut déjà définies dans l'application.
+- **Contraintes :** ne pas charger de menu par identifiant lors de cette navigation ; ne pas muter les documents ou l'état des menus précédents ; ne pas envoyer de requête de création avant la validation explicite de l'utilisateur.
+- **Référence technique :** liste des menus précédents définie en K23 et états de style définis en K18–K20.
 
 ### K28 — Générer un PDF à partir du menu
 
 - **Développeur :** Jérémy Roussel — Full-stack
 - **Story Points :** 5
 - **Priorité :** P1 — le téléchargement PDF est demandé en un clic.
-- **Dépendances :** K17, K20.
+- **Dépendances :** K17 — Afficher l'aperçu du menu courant ; K20 — Actualiser l'aperçu après un choix de style.
 - **Maquette :** Sans objet — export.
 - **User story d'origine :** [Exportation PDF](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=b1b6d4372130824f812481218c5649e5).
-- **Description :** Prototyper la génération d'un PDF reprenant le menu affiché.
-- **Critères d'acceptation :** le fichier produit contient le menu courant et s'ouvre comme PDF.
-- **Sous-tâches :** convertir le rendu ; vérifier les polices, la mise en page et la qualité.
-- **Spécifications techniques :** piste actuelle `html-to-image` et jsPDF ; choix à confirmer après essai, voir [les spécifications techniques](specifications-techniques-modele.md).
+
+### User Story
+
+En tant que restaurateur, je veux générer un PDF fidèle au menu affiché, afin de disposer d'un document lisible à partager ou à imprimer.
+
+### Description
+
+Prototyper la génération côté client d'un fichier PDF à partir de l'aperçu courant du menu. Le document reprend le contenu et le style visibles : catégories, plats, informations, images, typographie et couleur du texte. Évaluer le rendu, la pagination, la fidélité visuelle et la qualité du fichier avant de confirmer l'approche technique.
+
+`html-to-image` pour capturer le rendu et jsPDF pour composer le PDF sont des pistes à tester, pas des choix définitifs. Cette tâche fournit un résultat PDF exploitable par K29 ; l'action de téléchargement en un clic relève de K29.
+
+### Critères d'acceptation
+
+- [ ] Le prototype génère un fichier PDF à partir de l'aperçu du menu courant, sans capturer les contrôles de l'éditeur ni les éléments d'interface hors menu.
+- [ ] Le PDF restitue toutes les catégories et tous les plats affichés dans l'aperçu, avec leur nom, prix, description et image éventuelle.
+- [ ] La typographie et la couleur sélectionnées dans K18–K20 sont représentées dans le document.
+- [ ] Les polices et images sont chargées avant la capture ; si une ressource requise échoue, l'erreur est signalée et aucun PDF incomplet n'est présenté comme réussi.
+- [ ] Le document conserve des proportions, une résolution et une mise en page permettant une lecture confortable ; le contenu ne présente pas de déformation, de chevauchement ni de coupure gênante.
+- [ ] Lorsque le contenu dépasse une page, la pagination répartit le menu sans perdre ni couper les informations d'une catégorie ou d'un plat.
+- [ ] Le PDF généré s'ouvre avec un lecteur PDF courant et contient un document non vide.
+- [ ] Le prototype est testé avec un menu court et un menu long, avec et sans images, et avec les réglages de style disponibles.
+- [ ] Les résultats et limites du prototype sont documentés afin de confirmer ou de réévaluer les bibliothèques et les paramètres de page avant de figer la solution.
+
+### Sous-tâches
+
+- [ ] Identifier et isoler la zone de l'aperçu K17 à convertir, en excluant les contrôles de l'éditeur.
+- [ ] Prototyper la capture HTML/CSS du menu et attendre le chargement effectif des polices et des images.
+- [ ] Intégrer la capture dans un PDF et tester une stratégie de pagination adaptée aux menus longs.
+- [ ] Vérifier les dimensions, l'échelle, la résolution, les marges, les coupures de page et la fidélité des styles.
+- [ ] Tester le PDF dans un lecteur courant et sur des menus de tailles et de contenus variés.
+- [ ] Traiter explicitement les erreurs de capture ou de composition sans produire de résultat PDF incomplet présenté comme réussi.
+- [ ] Documenter les résultats et confirmer ou réévaluer `html-to-image`, jsPDF et les paramètres de page.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3 ; `html-to-image` et jsPDF sont des candidats à évaluer pendant le prototype.
+- **Composant, endpoint API ou données :** élément DOM de l'aperçu courant K17, avec les styles réactifs de K20 ; la génération s'effectue côté client et ne requiert pas de route API.
+- **Résultat attendu :** produire un objet fichier PDF exploitable par K29 ; la génération ne déclenche pas elle-même le téléchargement.
+- **Contraintes :** capturer uniquement le contenu du menu ; prendre en compte le chargement des polices et des images ; vérifier la pagination et la qualité sans supposer qu'une capture unique convient aux menus longs ; conserver les valeurs de style du menu courant.
+- **Référence technique :** états de l'aperçu K17 et réglages de style K18–K20 ; exigences de téléchargement définies en K29.
 
 ### K29 — Déclencher le téléchargement PDF en un clic
 
 - **Développeur :** Jérémy Roussel — Front-end
 - **Story Points :** 2
 - **Priorité :** P1 — critère explicite de la story PDF.
-- **Dépendances :** K28.
+- **Dépendances :** K28 — Générer un PDF à partir du menu.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 - **User story d'origine :** [Exportation PDF](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=b1b6d4372130824f812481218c5649e5).
-- **Description :** Ajouter l'action qui génère puis télécharge le PDF du menu courant.
-- **Critères d'acceptation :** un clic déclenche le téléchargement du PDF correspondant au menu affiché.
-- **Sous-tâches :** connecter le bouton au générateur ; vérifier le nom et le contenu du fichier.
-- **Spécifications techniques :** client Vue 3 et module d'export PDF du ticket K28.
+
+### User Story
+
+En tant que restaurateur, je veux télécharger en un clic un PDF du menu affiché, afin de le conserver ou de le partager.
+
+### Description
+
+Ajouter dans l'éditeur une action accessible permettant d'appeler le générateur PDF de K28 et de proposer immédiatement au navigateur le fichier obtenu. Le téléchargement doit correspondre au contenu et aux réglages de présentation courants, utiliser un nom de fichier explicite et présenter un retour si la génération ou le déclenchement du téléchargement échoue.
+
+### Critères d'acceptation
+
+- [ ] Une action clairement libellée et accessible permet de télécharger le menu courant en PDF depuis l'éditeur.
+- [ ] Un clic appelle le générateur de K28 une seule fois et le navigateur reçoit le fichier PDF généré sans étape supplémentaire demandée au restaurateur.
+- [ ] Le PDF téléchargé correspond au contenu et aux réglages de présentation courants au moment où l'action est déclenchée.
+- [ ] Le fichier porte un nom explicite et sûr pour le système de fichiers, par exemple `menu-qwenta-AAAA-MM-JJ.pdf`.
+- [ ] Pendant la génération, l'interface indique le chargement et empêche les déclenchements multiples.
+- [ ] Une fois le téléchargement déclenché, l'état de chargement prend fin sans annoncer une réussite si la génération a échoué.
+- [ ] Si la génération ou l'initialisation du téléchargement échoue, un message explicite informe le restaurateur et aucun fichier vide ou incomplet n'est proposé comme résultat réussi.
+- [ ] Le déclenchement n'altère ni l'état du menu dans l'éditeur ni les menus précédemment enregistrés.
+
+### Sous-tâches
+
+- [ ] Ajouter à l'éditeur un bouton de téléchargement PDF avec un libellé et un nom accessibles.
+- [ ] Connecter le bouton au générateur de K28 et récupérer son résultat PDF.
+- [ ] Attendre la fin de la génération avant d'initialiser le téléchargement côté navigateur.
+- [ ] Définir un nom de fichier explicite et stable, avec une date au format `AAAA-MM-JJ`.
+- [ ] Gérer les états de chargement, l'anti-double-déclenchement et les erreurs de génération ou d'initialisation du téléchargement.
+- [ ] Vérifier que le PDF téléchargé correspond au menu courant et s'ouvre dans un lecteur PDF.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3 et module d'export PDF défini en K28.
+- **Composant, endpoint API ou données :** action de téléchargement dans l'éditeur ; résultat PDF généré à partir de l'aperçu K17 et de ses réglages K20.
+- **Téléchargement :** déclencher le téléchargement côté client depuis le résultat de K28, par exemple via un Blob et une URL objet, puis libérer les ressources temporaires après usage.
+- **Nom de fichier :** `menu-qwenta-AAAA-MM-JJ.pdf`, avec date ISO et sans contenu fourni par l'utilisateur dans le chemin ou le nom.
+- **Contraintes :** générer le document avant de déclencher le téléchargement ; ne pas créer un fichier de substitution en cas d'erreur ; ne pas annoncer que l'enregistrement sur le disque est achevé, car le navigateur contrôle cette étape.
+- **Référence technique :** génération du document et gestion des erreurs définies en K28.
 
 ### K30 — Ajouter le lien vers la commande d'impression
 
@@ -982,10 +1315,39 @@ Présenter un contrôle permettant de choisir une couleur de texte parmi les opt
 - **Dépendances :** K01, K08.
 - **Maquette :** [Maquette Figma](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 - **User story d'origine :** [Commander l'impression d'un menu](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=0ad6d43721308360a87601e617b4fa8f).
-- **Description :** Ajouter l'encart d'impression qui ouvre le back-office de Qwenta dans un nouvel onglet.
-- **Critères d'acceptation :** l'encart est visible sur l'accueil et ouvre la destination configurée dans un nouvel onglet.
-- **Sous-tâches :** ajouter l'encart ; lire l'URL depuis la configuration ; documenter la variable à configurer avec l'URL fournie par Qwenta.
-- **Spécifications techniques :** lien externe Vue 3 avec `target="_blank"` et `rel="noopener noreferrer"` ; l'URL de destination reste une valeur de configuration, pas une décision fonctionnelle.
+
+### User Story
+
+En tant que restaurateur, je veux accéder au service de commande d'impression de Qwenta depuis la page d'accueil, afin de commander l'impression de mon menu.
+
+### Description
+
+Ajouter sur la page d'accueil un encart permettant au restaurateur d'accéder au service de commande d'impression de Qwenta. Au clic, le back-office s'ouvre dans un nouvel onglet. L'adresse de destination est lue depuis la configuration de l'application et devra être renseignée lorsque Qwenta aura communiqué son URL officielle.
+
+### Critères d'acceptation
+
+- [ ] L'encart de commande d'impression est visible sur la page d'accueil et son libellé indique clairement sa destination.
+- [ ] Le clic ouvre le service configuré dans un nouvel onglet, sans remplacer la page de l'application.
+- [ ] L'adresse utilisée provient de la configuration de l'application et n'est pas inscrite directement dans le composant Vue.
+- [ ] Le lien externe utilise `rel="noopener noreferrer"` avec `target="_blank"`.
+- [ ] La variable de configuration et la procédure pour la renseigner sont documentées pour les environnements concernés.
+- [ ] L'adresse officielle communiquée par Qwenta est utilisée avant de considérer le lien prêt à être livré ; aucune URL fictive n'est utilisée.
+
+### Sous-tâches
+
+- [ ] Ajouter à la page d'accueil un encart ou lien de commande d'impression avec un libellé accessible.
+- [ ] Lire l'URL du service depuis la configuration exposée au client.
+- [ ] Configurer l'ouverture du lien externe dans un nouvel onglet avec les attributs de sécurité requis.
+- [ ] Documenter le nom de la variable de configuration et la manière de la renseigner.
+- [ ] Remplacer la valeur non renseignée par l'URL officielle fournie par Qwenta et vérifier le lien.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3 et Vite.
+- **Composant, endpoint API ou données :** encart ou lien externe intégré à la page d'accueil ; aucune API applicative n'est nécessaire pour cette redirection.
+- **Configuration :** utiliser une variable publique Vite, par exemple `VITE_QWENTA_PRINT_URL`, documentée pour le développement et le déploiement. La valeur définitive dépend de l'URL officielle communiquée par Qwenta.
+- **Sécurité :** utiliser `target="_blank"` et `rel="noopener noreferrer"` pour le lien externe.
+- **Contraintes :** ne pas coder en dur une URL provisoire dans le composant ni présumer de la destination du service ; une variable Vite est exposée au navigateur et ne doit contenir aucun secret.
 
 ## En cours
 
