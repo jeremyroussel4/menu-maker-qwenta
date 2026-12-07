@@ -5,6 +5,7 @@ Sources consultées pour le projet et les choix techniques.
 | Date de consultation | Catégorie | Titre | Lien |
 |---|---|---|---|
 | 2026-12-07 | Back-end / Node.js, Express et MongoDB | Passez au Full Stack avec Node.js, Express et MongoDB — Tirez le maximum de ce cours | [Consulter](https://openclassrooms.com/fr/courses/6390246-passez-au-full-stack-avec-node-js-express-et-mongodb/6521356-tirez-le-maximum-de-ce-cours) |
+| 2026-12-07 | Bases de données — comparaison SQL et NoSQL | NoSQL vs SQL Databases | [Consulter](https://www.mongodb.com/resources/basics/databases/nosql-explained/nosql-vs-sql) |
 | 2026-12-07 | MongoDB — modélisation des données | Data Modeling in MongoDB | [Consulter](https://www.mongodb.com/docs/manual/data-modeling/) |
 | 2026-12-07 | Images — téléversement et hébergement | Cloudinary — Upload images | [Consulter](https://cloudinary.com/documentation/upload_images) |
 | 2026-12-07 | Images — redimensionnement et transformations | Cloudinary — Image transformations | [Consulter](https://cloudinary.com/documentation/image_transformations) |
