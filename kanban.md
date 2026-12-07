@@ -13,11 +13,36 @@ Les 30 tickets ci-dessous découlent des critères d'acceptation P1 consultés. 
 - **Priorité :** P1 — socle des interfaces P1.
 - **Dépendances :** Aucune.
 - **Maquette :** Sans objet — initialisation.
-- **User story d'origine :** [Landing non connectée](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=e7d6d437213082a38b9a8172a484b341).
-- **Description :** Créer le client Vue 3 et vérifier qu'il démarre.
-- **Critères d'acceptation :** l'application se lance et affiche une page de base sans erreur.
-- **Sous-tâches :** initialiser le projet ; ajouter le point d'entrée de l'application.
-- **Spécifications techniques :** Vue 3, HTML et CSS ; suivre les choix décrits dans [les spécifications techniques](specifications-techniques-modele.md).
+
+### User story
+
+En tant qu'internaute qui ne connaît pas forcément Menu Maker, je veux comprendre l'utilité de l'application, afin de savoir si elle répond à mon besoin.
+
+**User Story d'origine :** [Landing non connectée](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=e7d6d437213082a38b9a8172a484b341).
+
+### Description
+
+Initialiser le projet front-end avec Vue.js 3 et Vite afin de disposer d'une base fonctionnelle pour développer les interfaces de Qwenta. Ce ticket prépare le socle technique ; la réalisation de la landing page est traitée dans K08.
+
+### Critères d'acceptation
+
+- [ ] Étant donné le projet front-end initialisé, lorsque la commande `npm run dev` est lancée, alors le serveur de développement Vite démarre sans erreur.
+- [ ] Étant donné le serveur de développement démarré, lorsque son URL est ouverte dans un navigateur, alors le composant racine `App.vue` s'affiche sans erreur JavaScript dans la console.
+- [ ] Le fichier `package.json` déclare Vue.js 3 et Vite comme dépendances et contient le script de démarrage `dev`.
+
+### Sous-tâches
+
+- [ ] Initialiser le projet Vue.js 3 avec Vite et installer les dépendances.
+- [ ] Vérifier le point d'entrée `src/main.js` et le composant racine `src/App.vue`.
+- [ ] Créer les dossiers `components/`, `views/` et `assets/` dans `src/`.
+- [ ] Lancer `npm run dev` et vérifier l'affichage dans un navigateur.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, Vite, JavaScript, HTML et CSS.
+- **Composant, endpoint API ou données :** `src/main.js` initialise l'application Vue et monte `src/App.vue`.
+- **Contraintes :** aucune maquette ni fonctionnalité métier à développer dans ce ticket.
+- **Document technique :** [Choix technologiques](specifications-techniques-modele.md#i-choix-technologiques).
 
 ### K02 — Initialiser l'API REST Express
 
@@ -26,37 +51,124 @@ Les 30 tickets ci-dessous découlent des critères d'acceptation P1 consultés. 
 - **Priorité :** P1 — socle des fonctionnalités serveur.
 - **Dépendances :** Aucune.
 - **Maquette :** Sans objet — API.
-- **User story d'origine :** [Page login](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=cf16d43721308212b1a381b49fc7d5d3).
-- **Description :** Créer le serveur Express qui recevra les requêtes du client.
-- **Critères d'acceptation :** le serveur démarre et répond à une requête de santé.
-- **Sous-tâches :** créer le point d'entrée serveur ; exposer une route de santé.
-- **Spécifications techniques :** Node.js et Express ; API REST, selon [les spécifications techniques](specifications-techniques-modele.md).
+
+### User story
+
+En tant qu'utilisateur de Menu Maker, je veux que l'application puisse communiquer avec un serveur, afin que mes demandes puissent être traitées.
+
+**User Story d'origine :** [Page login](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=cf16d43721308212b1a381b49fc7d5d3).
+
+### Description
+
+Mettre en place un serveur avec Node.js et Express afin de fournir une API REST qui recevra les requêtes du front-end Vue.js et préparera les futurs échanges avec la base de données. Ce ticket couvre le démarrage du serveur et sa route de santé ; le parcours de connexion sera traité séparément.
+
+### Critères d'acceptation
+
+- [ ] Étant donné le projet back-end configuré, lorsque la commande `npm start` est lancée, alors le serveur Express démarre sans erreur.
+- [ ] Étant donné une variable d'environnement `PORT` définie, lorsque le serveur démarre, alors il écoute sur ce port ; si elle est absente, le port local `3000` est utilisé.
+- [ ] Étant donné le serveur démarré, lorsque `GET /api/health` est appelée, alors l'API renvoie le statut HTTP `200` et le JSON `{"status":"ok"}`.
+- [ ] Étant donné le serveur arrêté, lorsque la commande de démarrage est relancée, alors le serveur redémarre et la route de santé répond à nouveau.
+
+### Sous-tâches
+
+- [ ] Initialiser le projet back-end Node.js et installer Express.
+- [ ] Créer le point d'entrée de l'application et le démarrage du serveur.
+- [ ] Configurer le script `npm start` et l'écoute sur `process.env.PORT` avec le port local `3000` par défaut.
+- [ ] Créer la route `GET /api/health` avec une réponse JSON.
+- [ ] Tester le démarrage, la réponse de la route et le redémarrage du serveur.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Node.js et Express.
+- **Composant, endpoint API ou données :** application Express et endpoint `GET /api/health`.
+- **Contraintes :** API REST sur HTTP ; réponses au format JSON ; port configurable par variable d'environnement, avec `3000` comme valeur locale par défaut.
+- **Document technique :** [Liens avec le back-end](specifications-techniques-modele.md#ii-liens-avec-le-back-end).
+- **Documentation de référence :** [Express — Installing](https://expressjs.com/en/starter/installing.html).
 
 ### K03 — Connecter l'API à MongoDB
 
 - **Développeur :** Jérémy Roussel — Back-end
 - **Story Points :** 2
-- **Priorité :** P1 — nécessaire à la sauvegarde des comptes et menus.
-- **Dépendances :** K02.
+- **Priorité :** P1 — nécessaire à la sauvegarde et à la récupération des comptes et des menus.
+- **Dépendances :** K02 — Initialiser l'API REST Express.
 - **Maquette :** Sans objet — base de données.
-- **User story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Configurer la connexion de l'API à MongoDB.
-- **Critères d'acceptation :** l'API peut établir une connexion et signale explicitement un échec de connexion.
-- **Sous-tâches :** lire la configuration depuis l'environnement ; vérifier la connexion au démarrage.
-- **Spécifications techniques :** MongoDB ; ne pas versionner les identifiants de connexion ; voir [les spécifications techniques](specifications-techniques-modele.md).
+
+### User story
+
+En tant que restaurateur, je veux que les données de mon compte et de mes menus puissent être enregistrées dans MongoDB, afin de les retrouver lors de mes prochaines utilisations.
+
+**User Story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
+
+### Description
+
+Configurer la connexion entre le serveur Express et MongoDB afin que l'API puisse accéder aux données de l'application. Le serveur ne commencera à écouter les requêtes qu'après une connexion réussie ; la modélisation des données et les opérations sur les comptes et les menus seront traitées dans des tickets distincts.
+
+### Critères d'acceptation
+
+- [ ] Étant donné une variable d'environnement `MONGODB_URI` valide, lorsque le serveur démarre, alors il établit la connexion à MongoDB et inscrit un message de succès explicite dans les logs.
+- [ ] L'URI de connexion et ses identifiants sont lus depuis l'environnement et ne sont ni inscrits dans le code source ni versionnés dans Git.
+- [ ] Étant donné une URI invalide ou une base de données inaccessible, lorsque le serveur démarre, alors l'erreur est signalée clairement, le processus se termine avec un code d'échec et le serveur HTTP ne commence pas à écouter.
+- [ ] Un fichier `.env.example` documente la variable attendue sans contenir d'identifiant réel, et le fichier `.env` local est ignoré par Git.
+
+### Sous-tâches
+
+- [ ] Installer le pilote officiel MongoDB pour Node.js (`mongodb`) et `dotenv`.
+- [ ] Ajouter la configuration `MONGODB_URI` et un fichier `.env.example` avec une valeur fictive.
+- [ ] Vérifier que `.env` est exclu du contrôle de version dans le `.gitignore` du back-end.
+- [ ] Établir la connexion MongoDB avant de démarrer l'écoute HTTP du serveur Express.
+- [ ] Signaler explicitement l'échec de connexion et empêcher le serveur de démarrer sans base de données.
+- [ ] Tester le démarrage avec une URI valide puis une URI invalide ou une base indisponible.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Node.js, Express, pilote officiel `mongodb` et `dotenv`.
+- **Composant, endpoint API ou données :** configuration de connexion MongoDB lue via `process.env.MONGODB_URI`.
+- **Contraintes :** ne pas versionner `.env` ni exposer d'identifiants ; le serveur n'écoute qu'après une connexion réussie.
+- **Document technique :** [Liens avec le back-end](specifications-techniques-modele.md#ii-liens-avec-le-back-end).
+- **Documentation de référence :** [MongoDB Node.js Driver — Connect to MongoDB](https://www.mongodb.com/docs/drivers/node/current/connect/).
 
 ### K04 — Définir les données des comptes et des menus
 
 - **Développeur :** Jérémy Roussel — Back-end
 - **Story Points :** 5
-- **Priorité :** P1 — structure les données à créer et retrouver.
-- **Dépendances :** K03.
+- **Priorité :** P1 — définit les données nécessaires à la création et à la récupération des menus.
+- **Dépendances :** K03 — Connecter l'API à MongoDB.
 - **Maquette :** Sans objet — données.
-- **User story d'origine :** [Création de plat](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=0786d437213083f9ba3d011ee2802885) et [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
-- **Description :** Définir les documents nécessaires aux comptes, menus, catégories et plats.
-- **Critères d'acceptation :** un menu peut représenter ses catégories, ses plats, la date de création et son propriétaire.
-- **Sous-tâches :** définir les champs requis ; documenter les relations et validations.
-- **Spécifications techniques :** collections MongoDB et validation des données ; champs de plat : nom, prix, description et référence de photo.
+
+### User story
+
+En tant que restaurateur, je veux organiser les plats de mes menus en catégories et retrouver mes menus associés à mon compte, afin de construire et gérer mes menus.
+
+**User Stories d'origine :** [Création de plat](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=0786d437213083f9ba3d011ee2802885) et [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
+
+### Description
+
+Définir et mettre en place le modèle MongoDB nécessaire aux comptes, menus, catégories et plats. Associer chaque menu à son propriétaire, représenter ses catégories et ses plats, puis documenter et appliquer les règles de validation. Les endpoints de création et de récupération seront réalisés dans des tickets distincts.
+
+### Critères d'acceptation
+
+- [ ] Les collections `users` et `menus` ainsi que leurs champs et types BSON sont définis et documentés.
+- [ ] Chaque document de menu possède un identifiant de propriétaire (`ownerId`) et une date de création ; un index permet de retrouver les menus d'un propriétaire.
+- [ ] Un menu peut contenir plusieurs catégories, et chaque catégorie plusieurs plats, selon le choix de modélisation documenté.
+- [ ] Chaque plat contient les champs `name`, `price`, `description` et une référence à sa photo hébergée sur Cloudinary.
+- [ ] Les champs obligatoires, types et règles de validation sont documentés et appliqués aux collections.
+- [ ] Un exemple de menu valide passe la validation ; un document incomplet ou dont le prix est invalide est refusé.
+
+### Sous-tâches
+
+- [ ] Identifier les champs et types nécessaires aux comptes, menus, catégories et plats à partir des User Stories.
+- [ ] Définir les collections `users` et `menus` et leurs relations.
+- [ ] Choisir et justifier l'intégration ou la référence des catégories et des plats dans le modèle MongoDB.
+- [ ] Définir les champs obligatoires et les règles de validation, notamment pour le nom, le prix et la référence de photo.
+- [ ] Configurer les validateurs MongoDB et l'index nécessaire pour retrouver les menus par propriétaire.
+- [ ] Vérifier le modèle avec un document de menu valide et des données invalides.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** MongoDB et le pilote officiel `mongodb` pour Node.js.
+- **Composant, endpoint API ou données :** collections `users` et `menus` ; `menus.ownerId` référence le propriétaire du menu.
+- **Contraintes :** stocker une référence Cloudinary pour la photo, pas le fichier image ; documenter le choix entre documents imbriqués et références pour les catégories et les plats.
+- **Document technique :** [MongoDB — modélisation des données](https://www.mongodb.com/docs/manual/data-modeling/).
 
 ### K05 — Créer le formulaire de connexion par e-mail
 

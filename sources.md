@@ -13,6 +13,8 @@ Sources consultées pour le projet et les choix techniques.
 | 2026-12-07 | Accessibilité — recommandations | Web Content Accessibility Guidelines (WCAG) 2.2 | [Consulter](https://www.w3.org/TR/WCAG22/) |
 | 2026-12-05 | Agilité | Principes sous-jacents au manifeste | [Consulter](https://agilemanifesto.org/iso/fr/principles.html) |
 | 2026-12-05 | Front-end / Vue.js | Créer une application Vue | [Consulter](https://fr.vuejs.org/guide/essentials/application.html) |
+| 2026-12-07 | Front-end / outillage Vue.js | Tooling — recommandation de Vite pour les nouveaux projets Vue et statut de maintenance de Vue CLI | [Consulter](https://vuejs.org/guide/scaling-up/tooling.html) |
+| 2026-12-07 | Front-end / Vite | Why Vite — serveur de développement, modules ES natifs et rechargement à chaud | [Consulter](https://vite.dev/guide/why) |
 | 2026-12-05 | Vue.js — réactivité | Fondamentaux de la réactivité | [Consulter](https://fr.vuejs.org/guide/essentials/reactivity-fundamentals.html) |
 | 2026-12-05 | Vue.js — réactivité approfondie | Reactivity in Depth | [Consulter](https://vuejs.org/guide/extras/reactivity-in-depth) |
 | 2026-12-05 | Vue.js — valeurs calculées | Propriétés calculées | [Consulter](https://fr.vuejs.org/guide/essentials/computed.html) |

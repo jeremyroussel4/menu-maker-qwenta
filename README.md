@@ -1,6 +1,7 @@
 # Menu Maker by Qwenta
 
 [![Vue.js](https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)](https://vuejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-Build-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express.js-API-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
@@ -20,14 +21,15 @@ Ce dépôt sert actuellement à préparer le projet : les besoins, les choix tec
 - [User Stories sur Notion](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link)
 - [Veille Feedly](https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d)
 
-## Technologies envisagées
+## Stack technique retenue
 
-- HTML et CSS pour structurer et mettre en forme l'interface, avec Vue.js 3 pour construire l'interface interactive
-- Node.js et Express pour le back-end et l'API REST
-- MongoDB pour les données des comptes et des menus
-- Cloudinary pour l'hébergement et les transformations des images (proposition retenue)
+- **Vue.js 3 + Vite** : interface front-end ; HTML et CSS pour sa structure et sa mise en forme.
+- **Node.js + Express** : serveur back-end et API REST.
+- **MongoDB** : stockage des données des comptes et des menus.
+- **Cloudinary** : stockage et transformations des images ; MongoDB conserve les références des images.
+- **html-to-image + jsPDF** : piste envisagée pour générer les PDF, à confirmer après prototypage.
 
-Ces choix seront détaillés et justifiés dans les spécifications techniques.
+Cette stack sert de base aux spécifications techniques, qui restent à valider.
 
 ## Document de travail
 
