@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Menu Maker by Qwenta — sources Feedly</title>
+    <dateCreated>Mon, 07 Dec 2026 14:29:00 +0100</dateCreated>
+  </head>
+  <body>
+    <outline text="Menu Maker — technologies" title="Menu Maker — technologies">
+      <outline type="rss" text="Vue.js — releases" title="Vue.js — releases" xmlUrl="https://github.com/vuejs/core/releases.atom" htmlUrl="https://github.com/vuejs/core/releases" />
+      <outline type="rss" text="Node.js Blog" title="Node.js Blog" xmlUrl="https://nodejs.org/en/feed/blog.xml" htmlUrl="https://nodejs.org/en/blog/" />
+      <outline type="rss" text="Express.js Blog" title="Express.js Blog" xmlUrl="https://expressjs.com/feed" htmlUrl="https://expressjs.com/en/blog/" />
+      <outline type="rss" text="MongoDB Blog" title="MongoDB Blog" xmlUrl="https://www.mongodb.com/company/blog/rss" htmlUrl="https://www.mongodb.com/company/blog" />
+      <outline type="rss" text="Cloudinary Blog" title="Cloudinary Blog" xmlUrl="https://cloudinary.com/blog/feed" htmlUrl="https://cloudinary.com/blog" />
+      <outline type="rss" text="jsPDF — releases" title="jsPDF — releases" xmlUrl="https://github.com/parallax/jsPDF/releases.atom" htmlUrl="https://github.com/parallax/jsPDF/releases" />
+      <outline type="rss" text="html-to-image — releases" title="html-to-image — releases" xmlUrl="https://github.com/bubkoo/html-to-image/releases.atom" htmlUrl="https://github.com/bubkoo/html-to-image/releases" />
+    </outline>
+    <outline text="Développement web — standards, accessibilité et sécurité" title="Développement web — standards, accessibilité et sécurité">
+      <outline type="rss" text="W3C News" title="W3C News" xmlUrl="https://www.w3.org/news/feed/" htmlUrl="https://www.w3.org/news/" />
+      <outline type="rss" text="MDN Blog" title="MDN Blog" xmlUrl="https://developer.mozilla.org/en-US/blog/rss.xml" htmlUrl="https://developer.mozilla.org/en-US/blog/" />
+      <outline type="rss" text="web.dev Blog" title="web.dev Blog" xmlUrl="https://web.dev/static/blog/feed.xml" htmlUrl="https://web.dev/blog/" />
+      <outline type="rss" text="Chrome for Developers Blog" title="Chrome for Developers Blog" xmlUrl="https://developer.chrome.com/static/blog/feed.xml" htmlUrl="https://developer.chrome.com/blog/" />
+      <outline type="rss" text="PortSwigger Blog" title="PortSwigger Blog" xmlUrl="https://portswigger.net/blog/rss" htmlUrl="https://portswigger.net/blog" />
+    </outline>
+  </body>
+</opml>

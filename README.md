@@ -3,7 +3,7 @@
 [![Vue.js](https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express.js-API-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 ![Statut](https://img.shields.io/badge/Statut-En_cours-orange?style=for-the-badge)
 
 Projet réalisé dans le cadre du projet 9 de la formation Développeur Web d'OpenClassrooms.
@@ -23,8 +23,9 @@ Ce dépôt sert actuellement à préparer le projet : les besoins, les choix tec
 ## Technologies envisagées
 
 - HTML et CSS pour structurer et mettre en forme l'interface, avec Vue.js 3 pour construire l'interface interactive
-- Node.js et Express
-- PostgreSQL
+- Node.js et Express pour le back-end et l'API REST
+- MongoDB pour les données des comptes et des menus
+- Cloudinary pour l'hébergement et les transformations des images (proposition retenue)
 
 Ces choix seront détaillés et justifiés dans les spécifications techniques.
 
@@ -34,6 +35,7 @@ Ces choix seront détaillés et justifiés dans les spécifications techniques.
 - [Brouillon des spécifications techniques](specifications-techniques-modele.md)
 - [Questions pour le PO](questions-po.md)
 - [Sources](sources.md)
+- [Sources Feedly à importer (OPML)](feedly-sources.opml)
 
 ## Avancement
 

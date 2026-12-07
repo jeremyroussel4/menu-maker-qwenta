@@ -4,6 +4,13 @@ Sources consultées pour le projet et les choix techniques.
 
 | Date de consultation | Catégorie | Titre | Lien |
 |---|---|---|---|
+| 2026-12-07 | Back-end / Node.js, Express et MongoDB | Passez au Full Stack avec Node.js, Express et MongoDB — Tirez le maximum de ce cours | [Consulter](https://openclassrooms.com/fr/courses/6390246-passez-au-full-stack-avec-node-js-express-et-mongodb/6521356-tirez-le-maximum-de-ce-cours) |
+| 2026-12-07 | MongoDB — modélisation des données | Data Modeling in MongoDB | [Consulter](https://www.mongodb.com/docs/manual/data-modeling/) |
+| 2026-12-07 | Images — téléversement et hébergement | Cloudinary — Upload images | [Consulter](https://cloudinary.com/documentation/upload_images) |
+| 2026-12-07 | Images — redimensionnement et transformations | Cloudinary — Image transformations | [Consulter](https://cloudinary.com/documentation/image_transformations) |
+| 2026-12-07 | PDF — génération côté client | jsPDF — dépôt et documentation | [Consulter](https://github.com/parallax/jsPDF) |
+| 2026-12-07 | Sécurité — Express | Production Best Practices: Security | [Consulter](https://expressjs.com/en/advanced/best-practice-security/) |
+| 2026-12-07 | Accessibilité — recommandations | Web Content Accessibility Guidelines (WCAG) 2.2 | [Consulter](https://www.w3.org/TR/WCAG22/) |
 | 2026-12-05 | Agilité | Principes sous-jacents au manifeste | [Consulter](https://agilemanifesto.org/iso/fr/principles.html) |
 | 2026-12-05 | Front-end / Vue.js | Créer une application Vue | [Consulter](https://fr.vuejs.org/guide/essentials/application.html) |
 | 2026-12-05 | Vue.js — réactivité | Fondamentaux de la réactivité | [Consulter](https://fr.vuejs.org/guide/essentials/reactivity-fundamentals.html) |
