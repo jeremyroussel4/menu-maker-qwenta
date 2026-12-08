@@ -9,7 +9,7 @@
       <outline type="rss" text="Vue.js — releases" title="Vue.js — releases" xmlUrl="https://github.com/vuejs/core/releases.atom" htmlUrl="https://github.com/vuejs/core/releases" />
       <outline type="rss" text="Node.js Blog" title="Node.js Blog" xmlUrl="https://nodejs.org/en/feed/blog.xml" htmlUrl="https://nodejs.org/en/blog/" />
       <outline type="rss" text="Express.js Blog" title="Express.js Blog" xmlUrl="https://expressjs.com/feed" htmlUrl="https://expressjs.com/en/blog/" />
-      <outline type="rss" text="MongoDB Blog" title="MongoDB Blog" xmlUrl="https://www.mongodb.com/company/blog/rss" htmlUrl="https://www.mongodb.com/company/blog" />
+      <outline type="rss" text="PostgreSQL News" title="PostgreSQL News" xmlUrl="https://www.postgresql.org/news.rss" htmlUrl="https://www.postgresql.org/news/" />
       <outline type="rss" text="Cloudinary Blog" title="Cloudinary Blog" xmlUrl="https://cloudinary.com/blog/feed" htmlUrl="https://cloudinary.com/blog" />
       <outline type="rss" text="jsPDF — releases" title="jsPDF — releases" xmlUrl="https://github.com/parallax/jsPDF/releases.atom" htmlUrl="https://github.com/parallax/jsPDF/releases" />
       <outline type="rss" text="html-to-image — releases" title="html-to-image — releases" xmlUrl="https://github.com/bubkoo/html-to-image/releases.atom" htmlUrl="https://github.com/bubkoo/html-to-image/releases" />

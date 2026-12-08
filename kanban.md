@@ -85,7 +85,7 @@ Mettre en place un serveur avec Node.js et Express afin de fournir une API REST 
 - **Document technique :** [Liens avec le back-end](specifications-techniques-modele.md#ii-liens-avec-le-back-end).
 - **Documentation de référence :** [Express — Installing](https://expressjs.com/en/starter/installing.html).
 
-### K03 — Connecter l'API à MongoDB
+### K03 — Connecter l'API à PostgreSQL
 
 - **Développeur :** Jérémy Roussel — Back-end
 - **Story Points :** 2
@@ -95,44 +95,44 @@ Mettre en place un serveur avec Node.js et Express afin de fournir une API REST 
 
 ### User story
 
-En tant que restaurateur, je veux que les données de mon compte et de mes menus puissent être enregistrées dans MongoDB, afin de les retrouver lors de mes prochaines utilisations.
+En tant que restaurateur, je veux que les données de mon compte et de mes menus puissent être enregistrées dans PostgreSQL, afin de les retrouver lors de mes prochaines utilisations.
 
 **User Story d'origine :** [Menus précédents](https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&p=a5b6d437213082b9b39d01a596d3a122).
 
 ### Description
 
-Configurer la connexion entre le serveur Express et MongoDB afin que l'API puisse accéder aux données de l'application. Le serveur ne commencera à écouter les requêtes qu'après une connexion réussie ; la modélisation des données et les opérations sur les comptes et les menus seront traitées dans des tickets distincts.
+Configurer la connexion entre le serveur Express et PostgreSQL afin que l'API puisse accéder aux données de l'application. Le serveur ne commencera à écouter les requêtes qu'après une connexion réussie ; la modélisation des données et les opérations sur les comptes et les menus seront traitées dans des tickets distincts.
 
 ### Critères d'acceptation
 
-- [ ] Étant donné une variable d'environnement `MONGODB_URI` valide, lorsque le serveur démarre, alors il établit la connexion à MongoDB et inscrit un message de succès explicite dans les logs.
+- [ ] Étant donné une variable d'environnement `DATABASE_URL` valide, lorsque le serveur démarre, alors il établit la connexion à PostgreSQL et inscrit un message de succès explicite dans les logs.
 - [ ] L'URI de connexion et ses identifiants sont lus depuis l'environnement et ne sont ni inscrits dans le code source ni versionnés dans Git.
 - [ ] Étant donné une URI invalide ou une base de données inaccessible, lorsque le serveur démarre, alors l'erreur est signalée clairement, le processus se termine avec un code d'échec et le serveur HTTP ne commence pas à écouter.
 - [ ] Un fichier `.env.example` documente la variable attendue sans contenir d'identifiant réel, et le fichier `.env` local est ignoré par Git.
 
 ### Sous-tâches
 
-- [ ] Installer le pilote officiel MongoDB pour Node.js (`mongodb`) et `dotenv`.
-- [ ] Ajouter la configuration `MONGODB_URI` et un fichier `.env.example` avec une valeur fictive.
+- [ ] Installer le pilote `pg` pour Node.js et `dotenv`.
+- [ ] Ajouter la configuration `DATABASE_URL` et un fichier `.env.example` avec une URL fictive, par exemple `postgresql://user:password@localhost:5432/menu_maker`.
 - [ ] Vérifier que `.env` est exclu du contrôle de version dans le `.gitignore` du back-end.
-- [ ] Établir la connexion MongoDB avant de démarrer l'écoute HTTP du serveur Express.
+- [ ] Configurer le pool de connexions PostgreSQL avec `DATABASE_URL` et établir la connexion avant de démarrer l'écoute HTTP du serveur Express.
 - [ ] Signaler explicitement l'échec de connexion et empêcher le serveur de démarrer sans base de données.
 - [ ] Tester le démarrage avec une URI valide puis une URI invalide ou une base indisponible.
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Node.js, Express, pilote officiel `mongodb` et `dotenv`.
-- **Composant, endpoint API ou données :** configuration de connexion MongoDB lue via `process.env.MONGODB_URI`.
+- **Outils ou librairies :** Node.js, Express, `pg` (node-postgres) et `dotenv`.
+- **Composant, endpoint API ou données :** pool de connexions PostgreSQL configuré avec `process.env.DATABASE_URL`.
 - **Contraintes :** ne pas versionner `.env` ni exposer d'identifiants ; le serveur n'écoute qu'après une connexion réussie.
 - **Document technique :** [Liens avec le back-end](specifications-techniques-modele.md#ii-liens-avec-le-back-end).
-- **Documentation de référence :** [MongoDB Node.js Driver — Connect to MongoDB](https://www.mongodb.com/docs/drivers/node/current/connect/).
+- **Documentation de référence :** [node-postgres — Connecting](https://node-postgres.com/features/connecting).
 
 ### K04 — Définir les données des comptes et des menus
 
 - **Développeur :** Jérémy Roussel — Back-end
 - **Story Points :** 5
 - **Priorité :** P1 — définit les données nécessaires à la création et à la récupération des menus.
-- **Dépendances :** K03 — Connecter l'API à MongoDB.
+- **Dépendances :** K03 — Connecter l'API à PostgreSQL.
 - **Maquette :** Sans objet — données.
 
 ### User story
@@ -143,32 +143,33 @@ En tant que restaurateur, je veux organiser les plats de mes menus en catégorie
 
 ### Description
 
-Définir et mettre en place le modèle MongoDB nécessaire aux comptes, menus, catégories et plats. Associer chaque menu à son propriétaire, représenter ses catégories et ses plats, puis documenter et appliquer les règles de validation. Les endpoints de création et de récupération seront réalisés dans des tickets distincts.
+Définir et mettre en place le schéma relationnel PostgreSQL pour les comptes, menus, catégories et plats. Relier les tables avec des clés étrangères, associer chaque menu à son propriétaire et documenter les règles de validation et d'intégrité. Les endpoints de création et de récupération seront réalisés dans des tickets distincts.
 
 ### Critères d'acceptation
 
-- [ ] Les collections `users` et `menus` ainsi que leurs champs et types BSON sont définis et documentés.
-- [ ] Chaque document de menu possède un identifiant de propriétaire (`ownerId`) et une date de création ; un index permet de retrouver les menus d'un propriétaire.
-- [ ] Un menu peut contenir plusieurs catégories, et chaque catégorie plusieurs plats, selon le choix de modélisation documenté.
+- [ ] Les tables `users`, `menus`, `categories` et `dishes` ainsi que leurs colonnes, types SQL et clés étrangères sont définis et documentés.
+- [ ] Chaque ligne de `menus` possède un identifiant de propriétaire (`owner_id`) référençant `users.id` et une date de création ; un index permet de retrouver les menus d'un propriétaire.
+- [ ] Un menu peut contenir plusieurs catégories, et chaque catégorie plusieurs plats, au moyen de relations par clés étrangères.
 - [ ] Chaque plat contient les champs `name`, `price`, `description` et une référence à sa photo hébergée sur Cloudinary.
-- [ ] Les champs obligatoires, types et règles de validation sont documentés et appliqués aux collections.
-- [ ] Un exemple de menu valide passe la validation ; un document incomplet ou dont le prix est invalide est refusé.
+- [ ] Les champs obligatoires, types, contraintes et règles de validation sont documentés et appliqués aux tables.
+- [ ] Les clés étrangères empêchent les catégories ou plats orphelins ; la suppression d'un menu entraîne celle de ses catégories et plats associés.
+- [ ] Un exemple de menu valide satisfait les contraintes ; un enregistrement incomplet ou dont le prix est invalide est refusé.
 
 ### Sous-tâches
 
 - [ ] Identifier les champs et types nécessaires aux comptes, menus, catégories et plats à partir des User Stories.
-- [ ] Définir les collections `users` et `menus` et leurs relations.
-- [ ] Choisir et justifier l'intégration ou la référence des catégories et des plats dans le modèle MongoDB.
+- [ ] Définir les tables `users`, `menus`, `categories` et `dishes`, leurs colonnes et leurs relations.
+- [ ] Définir les clés étrangères entre utilisateurs et menus, menus et catégories, catégories et plats.
 - [ ] Définir les champs obligatoires et les règles de validation, notamment pour le nom, le prix et la référence de photo.
-- [ ] Configurer les validateurs MongoDB et l'index nécessaire pour retrouver les menus par propriétaire.
-- [ ] Vérifier le modèle avec un document de menu valide et des données invalides.
+- [ ] Configurer les contraintes SQL et l'index nécessaire pour retrouver les menus par propriétaire.
+- [ ] Vérifier le schéma avec des enregistrements valides et des tentatives de données invalides ou orphelines.
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** MongoDB et le pilote officiel `mongodb` pour Node.js.
-- **Composant, endpoint API ou données :** collections `users` et `menus` ; `menus.ownerId` référence le propriétaire du menu.
-- **Contraintes :** stocker une référence Cloudinary pour la photo, pas le fichier image ; documenter le choix entre documents imbriqués et références pour les catégories et les plats.
-- **Document technique :** [MongoDB — modélisation des données](https://www.mongodb.com/docs/manual/data-modeling/).
+- **Outils ou librairies :** PostgreSQL et `pg` (node-postgres) pour Node.js.
+- **Composant, endpoint API ou données :** tables `users`, `menus`, `categories` et `dishes` ; `menus.owner_id` référence `users.id`, `categories.menu_id` référence `menus.id` et `dishes.category_id` référence `categories.id`.
+- **Contraintes :** utiliser des identifiants UUID, des clés étrangères et des contraintes adaptées ; supprimer en cascade les catégories d'un menu supprimé et les plats d'une catégorie supprimée ; stocker les références Cloudinary, pas les fichiers image ; exécuter dans une transaction les écritures portant sur plusieurs tables.
+- **Document technique :** [PostgreSQL — contraintes](https://www.postgresql.org/docs/current/ddl-constraints.html).
 
 ### K05 — Créer le formulaire de connexion par e-mail
 
@@ -218,7 +219,7 @@ Développer avec Vue.js la modale de connexion permettant au restaurateur de sai
 - **Développeur :** Jérémy Roussel — Back-end
 - **Story Points :** 5
 - **Priorité :** P1 — permet de se connecter et de créer un compte.
-- **Dépendances :** K02 — Initialiser l'API REST Express ; K03 — Connecter l'API à MongoDB ; K04 — Définir les données des comptes et des menus.
+- **Dépendances :** K02 — Initialiser l'API REST Express ; K03 — Connecter l'API à PostgreSQL ; K04 — Définir les données des comptes et des menus.
 - **Maquette :** Sans objet — API.
 
 ### User story
@@ -236,7 +237,7 @@ Développer le parcours d'authentification par lien envoyé par e-mail. L'API re
 - [ ] Étant donné une adresse e-mail valide, lorsque `POST /api/auth/request` est appelée, alors l'adresse est normalisée et l'API envoie un lien de connexion si le compte existe, ou un lien de confirmation si le compte n'existe pas.
 - [ ] La réponse de `POST /api/auth/request` ne révèle pas si l'adresse correspond à un compte ; l'échec du service d'envoi est signalé sans retourner une réponse de succès trompeuse.
 - [ ] Chaque lien contient un jeton généré de manière sécurisée, à usage unique et valide pendant 15 minutes ; seule son empreinte est conservée en base.
-- [ ] Étant donné un jeton de confirmation valide pour une nouvelle adresse, lorsque `POST /api/auth/verify` est appelée, alors le compte est créé dans MongoDB et une session authentifiée est établie.
+- [ ] Étant donné un jeton de confirmation valide pour une nouvelle adresse, lorsque `POST /api/auth/verify` est appelée, alors le compte est créé dans PostgreSQL et une session authentifiée est établie.
 - [ ] Étant donné un jeton de connexion valide pour un compte existant, lorsque `POST /api/auth/verify` est appelée, alors une session authentifiée est établie pour ce compte.
 - [ ] Étant donné un jeton inconnu, expiré ou déjà utilisé, lorsque `POST /api/auth/verify` est appelée, alors l'authentification est refusée et aucune session n'est établie.
 - [ ] Les identifiants du fournisseur d'e-mails et la durée de validité sont configurés par variables d'environnement ; changer de fournisseur ne nécessite pas de modifier la logique métier d'authentification.
@@ -245,9 +246,9 @@ Développer le parcours d'authentification par lien envoyé par e-mail. L'API re
 
 - [ ] Définir `POST /api/auth/request` pour recevoir et valider une adresse e-mail.
 - [ ] Rechercher le compte existant et choisir le modèle de courriel de connexion ou de confirmation.
-- [ ] Générer un jeton aléatoire sécurisé, enregistrer son empreinte et sa date d'expiration dans MongoDB.
+- [ ] Générer un jeton aléatoire sécurisé, enregistrer son empreinte et sa date d'expiration dans PostgreSQL.
 - [ ] Définir `POST /api/auth/verify` pour vérifier l'empreinte, l'expiration et l'usage unique du jeton.
-- [ ] Créer le compte dans MongoDB uniquement après validation d'un lien de confirmation valide.
+- [ ] Créer le compte dans PostgreSQL uniquement après validation d'un lien de confirmation valide.
 - [ ] Établir la session de l'utilisateur après validation d'un lien de connexion ou de confirmation.
 - [ ] Isoler l'envoi derrière un service configurable et charger ses identifiants depuis l'environnement.
 - [ ] Gérer explicitement les erreurs d'envoi et les jetons invalides, expirés ou déjà utilisés.
@@ -255,8 +256,8 @@ Développer le parcours d'authentification par lien envoyé par e-mail. L'API re
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Node.js, Express et pilote officiel MongoDB pour Node.js.
-- **Composant, endpoint API ou données :** `POST /api/auth/request` et `POST /api/auth/verify` ; comptes enregistrés dans MongoDB et jetons temporaires stockés sous forme d'empreinte.
+- **Outils ou librairies :** Node.js, Express et `pg` (node-postgres) pour Node.js.
+- **Composant, endpoint API ou données :** `POST /api/auth/request` et `POST /api/auth/verify` ; comptes enregistrés dans PostgreSQL et jetons temporaires stockés sous forme d'empreinte.
 - **Contraintes :** jetons à usage unique, durée de vie de 15 minutes, vérification côté serveur ; ne pas exposer les jetons ni les secrets du fournisseur dans les logs ou le dépôt.
 - **E-mails :** service d'envoi abstrait derrière une configuration de fournisseur ; identifiants conservés dans les variables d'environnement.
 - **Session :** établir la session authentifiée selon le mécanisme serveur sécurisé retenu par le projet.
@@ -414,7 +415,7 @@ Développer les routes de l'API REST permettant de créer, récupérer et modifi
 
 ### Critères d'acceptation
 
-- [ ] Étant donné un restaurateur autorisé sur un menu, lorsqu'il envoie une catégorie valide, alors l'API l'enregistre dans MongoDB et renvoie la catégorie créée.
+- [ ] Étant donné un restaurateur autorisé sur un menu, lorsqu'il envoie une catégorie valide, alors l'API l'enregistre dans PostgreSQL et renvoie la catégorie créée.
 - [ ] Étant donné un restaurateur autorisé sur un menu, lorsqu'il demande les catégories de ce menu, alors l'API ne renvoie que les catégories qui lui sont associées.
 - [ ] Étant donné une catégorie existante appartenant au menu, lorsqu'un restaurateur autorisé modifie ses données avec une requête valide, alors les changements sont enregistrés et renvoyés.
 - [ ] Étant donné des données absentes, mal formées ou non conformes aux règles de validation, lorsque l'API reçoit la requête, alors elle la refuse avec un statut HTTP d'erreur client et une réponse JSON explicite.
@@ -424,7 +425,7 @@ Développer les routes de l'API REST permettant de créer, récupérer et modifi
 ### Sous-tâches
 
 - [ ] Définir les routes REST de création, lecture et modification des catégories associées à un menu.
-- [ ] Implémenter l'enregistrement d'une catégorie dans MongoDB conformément au modèle de données K04.
+- [ ] Implémenter l'enregistrement d'une catégorie dans PostgreSQL conformément au modèle de données K04.
 - [ ] Implémenter la récupération des catégories du menu demandé.
 - [ ] Implémenter la modification d'une catégorie existante appartenant au menu.
 - [ ] Valider les paramètres de route et le corps des requêtes selon les champs et règles définis dans K04.
@@ -433,7 +434,7 @@ Développer les routes de l'API REST permettant de créer, récupérer et modifi
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Node.js, Express et MongoDB selon la configuration et le modèle établis dans K02, K03 et K04.
+- **Outils ou librairies :** Node.js, Express et PostgreSQL selon la configuration et le modèle établis dans K02, K03 et K04.
 - **Composant, endpoint API ou données :** routes REST pour créer une catégorie, lister celles d'un menu et modifier une catégorie par son identifiant ; associer chaque catégorie au menu correspondant.
 - **Contraintes :** valider les données côté serveur ; appliquer le contrôle d'accès à chaque route ; ne permettre la modification que d'une catégorie appartenant au menu visé ; renvoyer des réponses JSON et des statuts HTTP cohérents.
 - **Référence technique :** modèle des données défini dans K04 et documentation [Express — Routing](https://expressjs.com/en/guide/routing.html).
@@ -635,11 +636,11 @@ En tant que restaurateur, je veux enregistrer un ou plusieurs plats et les retro
 
 ### Description
 
-Développer les opérations de l'API REST qui valident, enregistrent et récupèrent un ou plusieurs plats dans MongoDB. Chaque plat doit conserver son nom, son prix, sa description et, lorsqu'elle existe, sa référence de photo, et être associé à la catégorie et au menu concernés. L'API doit vérifier que l'utilisateur authentifié est autorisé à accéder au menu et à la catégorie.
+Développer les opérations de l'API REST qui valident, enregistrent et récupèrent un ou plusieurs plats dans PostgreSQL. Chaque plat doit conserver son nom, son prix, sa description et, lorsqu'elle existe, sa référence de photo, et être associé à la catégorie et au menu concernés. L'API doit vérifier que l'utilisateur authentifié est autorisé à accéder au menu et à la catégorie.
 
 ### Critères d'acceptation
 
-- [ ] Étant donné un utilisateur autorisé sur le menu et la catégorie, lorsque l'API reçoit un ou plusieurs plats valides, alors elle les enregistre dans MongoDB et renvoie les plats créés.
+- [ ] Étant donné un utilisateur autorisé sur le menu et la catégorie, lorsque l'API reçoit un ou plusieurs plats valides, alors elle les enregistre dans PostgreSQL et renvoie les plats créés.
 - [ ] Chaque plat enregistré conserve son nom, son prix, sa description et, lorsqu'elle existe, sa référence de photo.
 - [ ] Chaque plat enregistré est associé à la catégorie demandée et au menu correspondant.
 - [ ] Étant donné une catégorie, lorsque l'utilisateur autorisé demande ses plats, alors l'API renvoie uniquement les plats associés à cette catégorie.
@@ -653,17 +654,17 @@ Développer les opérations de l'API REST qui valident, enregistrent et récupè
 - [ ] Valider les paramètres de route et les champs des plats conformément au modèle et aux règles définis dans K04.
 - [ ] Vérifier que l'utilisateur authentifié est propriétaire du menu visé.
 - [ ] Vérifier que la catégorie existe et appartient au menu concerné.
-- [ ] Enregistrer les plats dans MongoDB en les associant à la bonne catégorie et au bon menu.
+- [ ] Enregistrer les plats dans PostgreSQL en les associant à la bonne catégorie et au bon menu.
 - [ ] Récupérer les plats associés à une catégorie donnée.
 - [ ] Préserver la référence de photo lorsqu'elle est fournie sans téléverser le fichier dans ce ticket (voir K16).
 - [ ] Tester la création d'un plat et de plusieurs plats, leur récupération, les données invalides et les accès non autorisés.
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Node.js, Express et MongoDB selon la configuration et le modèle établis dans K02, K03 et K04.
-- **Composant, endpoint API ou données :** routes REST sous le menu et la catégorie pour créer un ou plusieurs plats et les récupérer ; documents structurés selon K04.
+- **Outils ou librairies :** Node.js, Express et PostgreSQL selon la configuration et le modèle établis dans K02, K03 et K04.
+- **Composant, endpoint API ou données :** routes REST sous le menu et la catégorie pour créer un ou plusieurs plats et les récupérer ; données structurées selon le schéma relationnel K04.
 - **Contraintes :** authentifier l'utilisateur et contrôler la propriété du menu et l'appartenance de la catégorie avant chaque opération ; valider les données côté serveur ; renvoyer du JSON avec des statuts HTTP cohérents ; enregistrer uniquement une référence de photo éventuelle, sans téléverser le fichier.
-- **Référence technique :** modèle MongoDB défini dans K04 et documentation [Express — Routing](https://expressjs.com/en/guide/routing.html).
+- **Référence technique :** modèle PostgreSQL défini dans K04 et documentation [Express — Routing](https://expressjs.com/en/guide/routing.html).
 
 ### K16 — Téléverser la photo d'un plat
 
@@ -681,7 +682,7 @@ En tant que restaurateur, je veux sélectionner et téléverser une photo pour u
 
 ### Description
 
-Permettre au restaurateur de sélectionner une image, de transmettre le fichier à l'API Express et de le téléverser vers Cloudinary côté serveur. Après la réussite du téléversement, enregistrer l'identifiant et l'URL de l'image avec le plat dans MongoDB afin que l'interface puisse afficher la photo associée.
+Permettre au restaurateur de sélectionner une image, de transmettre le fichier à l'API Express et de le téléverser vers Cloudinary côté serveur. Après la réussite du téléversement, enregistrer l'identifiant et l'URL de l'image avec le plat dans PostgreSQL afin que l'interface puisse afficher la photo associée.
 
 ### Critères d'acceptation
 
@@ -689,7 +690,7 @@ Permettre au restaurateur de sélectionner une image, de transmettre le fichier 
 - [ ] Le client transmet le fichier sélectionné à l'API Express dans une requête de téléversement.
 - [ ] Avant tout téléversement, le serveur vérifie le type réel du fichier et sa taille selon les limites configurées.
 - [ ] L'API utilise les identifiants Cloudinary côté serveur ; aucun secret Cloudinary n'est envoyé au navigateur ni exposé dans la réponse.
-- [ ] Étant donné un fichier valide et un plat accessible à l'utilisateur, lorsque le téléversement réussit, alors l'identifiant et l'URL de l'image sont enregistrés avec ce plat dans MongoDB.
+- [ ] Étant donné un fichier valide et un plat accessible à l'utilisateur, lorsque le téléversement réussit, alors l'identifiant et l'URL de l'image sont enregistrés avec ce plat dans PostgreSQL.
 - [ ] Après l'enregistrement réussi, l'interface peut afficher la photo associée au plat à partir de son URL.
 - [ ] Étant donné un fichier invalide, trop volumineux ou un échec du téléversement, alors l'API renvoie une erreur explicite et aucune référence d'image invalide n'est enregistrée avec le plat.
 - [ ] L'accès au téléversement et à la modification du plat est limité à un utilisateur autorisé sur le menu concerné.
@@ -701,7 +702,7 @@ Permettre au restaurateur de sélectionner une image, de transmettre le fichier 
 - [ ] Valider côté serveur le type réel et la taille du fichier à partir des limites configurées.
 - [ ] Configurer le client Cloudinary côté serveur sans exposer ses identifiants au front-end.
 - [ ] Téléverser le fichier valide vers Cloudinary.
-- [ ] Enregistrer l'identifiant et l'URL renvoyés par Cloudinary sur le plat correspondant dans MongoDB.
+- [ ] Enregistrer l'identifiant et l'URL renvoyés par Cloudinary sur le plat correspondant dans PostgreSQL.
 - [ ] Vérifier que l'utilisateur est autorisé à modifier le plat, sa catégorie et son menu.
 - [ ] Retourner une erreur explicite en cas de validation ou de téléversement échoué et ne pas enregistrer de référence invalide.
 - [ ] Afficher la photo associée dans l'interface après confirmation de l'API.
@@ -709,7 +710,7 @@ Permettre au restaurateur de sélectionner une image, de transmettre le fichier 
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Vue.js 3, Node.js, Express, MongoDB et Cloudinary.
+- **Outils ou librairies :** Vue.js 3, Node.js, Express, PostgreSQL et Cloudinary.
 - **Composant, endpoint API ou données :** sélecteur de fichier du formulaire K13 ; route Express authentifiée pour téléverser l'image d'un plat ; enregistrer l'identifiant Cloudinary et l'URL sur le document du plat défini dans K04/K15.
 - **Contraintes :** transmettre le fichier au serveur via une requête multipart ; vérifier côté serveur le contenu et la taille selon des limites configurées ; conserver les secrets Cloudinary dans les variables d'environnement du serveur ; ne mettre à jour le plat qu'après un téléversement réussi ; renvoyer du JSON et des erreurs explicites.
 - **Référence technique :** [Cloudinary — Upload API](https://cloudinary.com/documentation/upload_images).
@@ -902,11 +903,11 @@ En tant que restaurateur connecté, je veux enregistrer un menu et récupérer m
 
 ### Description
 
-Créer les opérations de l'API REST Express permettant d'enregistrer un menu dans MongoDB et de récupérer les menus appartenant au restaurateur authentifié. L'API établit le propriétaire à partir de l'identité authentifiée et non d'une valeur fournie par le client.
+Créer les opérations de l'API REST Express permettant d'enregistrer un menu dans PostgreSQL et de récupérer les menus appartenant au restaurateur authentifié. L'API établit le propriétaire à partir de l'identité authentifiée et non d'une valeur fournie par le client.
 
 ### Critères d'acceptation
 
-- [ ] Étant donné un restaurateur authentifié et des données de menu valides, lorsque l'API reçoit une demande de création, alors le menu est enregistré dans MongoDB et renvoyé en JSON.
+- [ ] Étant donné un restaurateur authentifié et des données de menu valides, lorsque l'API reçoit une demande de création, alors le menu est enregistré dans PostgreSQL et renvoyé en JSON.
 - [ ] Chaque menu créé est associé au compte du restaurateur authentifié.
 - [ ] Étant donné un restaurateur authentifié, lorsque celui-ci demande ses menus, alors l'API renvoie uniquement les menus dont il est propriétaire.
 - [ ] Étant donné un restaurateur authentifié, lorsque celui-ci demande un menu par son identifiant, alors l'API renvoie ce menu uniquement s'il lui appartient.
@@ -914,7 +915,7 @@ Créer les opérations de l'API REST Express permettant d'enregistrer un menu da
 - [ ] Un menu inexistant ou appartenant à un autre compte n'est pas renvoyé ; l'API répond avec un statut HTTP 404 sans révéler l'existence d'un menu tiers.
 - [ ] Étant donné une requête sans authentification valide, lorsque l'API reçoit une demande de création ou de récupération, alors elle la refuse avec un statut HTTP 401.
 - [ ] Étant donné des données de menu invalides, lorsque l'API reçoit une demande de création, alors elle refuse la demande avec un statut HTTP d'erreur client et une réponse JSON explicite.
-- [ ] Les données du menu renvoyé après création ou récupération correspondent aux données enregistrées dans MongoDB, conformément au modèle K04.
+- [ ] Les données du menu renvoyé après création ou récupération correspondent aux données enregistrées dans PostgreSQL, conformément au modèle K04.
 - [ ] Le propriétaire du menu est déterminé côté serveur ; une valeur de propriétaire envoyée par le client ne peut pas attribuer un menu au compte d'un autre utilisateur.
 
 ### Sous-tâches
@@ -922,16 +923,16 @@ Créer les opérations de l'API REST Express permettant d'enregistrer un menu da
 - [ ] Définir les routes REST authentifiées pour créer un menu et récupérer les menus du compte connecté.
 - [ ] Définir une route authentifiée pour récupérer un menu par son identifiant, en limitant la recherche au propriétaire connecté.
 - [ ] Valider les données de création selon le modèle et les règles définis dans K04.
-- [ ] Créer le document du menu dans MongoDB et définir son propriétaire depuis l'identité authentifiée.
-- [ ] Récupérer dans MongoDB les menus appartenant uniquement au compte connecté.
-- [ ] Récupérer un menu par identifiant avec une requête MongoDB qui filtre simultanément par identifiant et propriétaire.
+- [ ] Créer la ligne du menu dans PostgreSQL et définir son propriétaire depuis l'identité authentifiée.
+- [ ] Récupérer dans PostgreSQL les menus appartenant uniquement au compte connecté.
+- [ ] Récupérer un menu par identifiant avec une requête SQL qui filtre simultanément par identifiant et propriétaire.
 - [ ] Refuser les demandes non authentifiées et empêcher l'accès aux menus d'un autre compte.
 - [ ] Tester la création, la récupération de la liste et d'un menu par son propriétaire, l'isolation entre deux utilisateurs, les menus absents ou non autorisés et les données invalides.
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Node.js, Express et MongoDB selon la configuration établie dans K02 et K03.
-- **Composant, endpoint API ou données :** route `POST /api/menus` pour créer un menu, `GET /api/menus` pour récupérer la liste du compte authentifié et `GET /api/menus/:menuId` pour récupérer un menu précis ; document conforme au modèle défini dans K04.
+- **Outils ou librairies :** Node.js, Express et PostgreSQL selon la configuration établie dans K02 et K03.
+- **Composant, endpoint API ou données :** route `POST /api/menus` pour créer un menu, `GET /api/menus` pour récupérer la liste du compte authentifié et `GET /api/menus/:menuId` pour récupérer un menu précis ; données conformes au schéma relationnel défini dans K04.
 - **Contraintes :** protéger les routes par l'authentification de K06 ; déterminer côté serveur le propriétaire depuis l'identité authentifiée ; filtrer la lecture individuelle par identifiant de menu et propriétaire dans la même requête ; ne jamais faire confiance à un identifiant propriétaire fourni par le client ; répondre 404 si le menu est absent ou n'appartient pas au compte ; valider les données et renvoyer du JSON avec des statuts HTTP cohérents.
 - **Référence technique :** modèle de menu défini dans K04 et documentation [Express — Routing](https://expressjs.com/en/guide/routing.html).
 
@@ -950,7 +951,7 @@ En tant que restaurateur connecté, je veux sauvegarder le menu que je compose e
 
 ### Description
 
-Relier l'éditeur Vue.js à l'API Express de K21 afin de transmettre les catégories, les plats et leurs informations, ainsi que les réglages de présentation sélectionnés. L'API enregistre le menu dans MongoDB en l'associant au compte authentifié. L'éditeur peut récupérer les menus enregistrés par ce compte et réinjecter le menu choisi dans son état courant.
+Relier l'éditeur Vue.js à l'API Express de K21 afin de transmettre les catégories, les plats et leurs informations, ainsi que les réglages de présentation sélectionnés. L'API enregistre les données du menu dans les tables PostgreSQL liées, en l'associant au compte authentifié. L'éditeur peut récupérer les menus enregistrés par ce compte et réinjecter le menu choisi dans son état courant.
 
 Cette tâche intègre les opérations déjà définies dans K21 ; elle ne redéfinit pas les routes de persistance ni ne couvre la mise à jour d'un menu existant, traitée en K25.
 
@@ -978,10 +979,10 @@ Cette tâche intègre les opérations déjà définies dans K21 ; elle ne redéf
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet, API REST Express et MongoDB.
+- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet, API REST Express et PostgreSQL via `pg`.
 - **Composant, endpoint API ou données :** état réactif du menu utilisé par K17 et K20 ; `POST /api/menus` pour enregistrer et `GET /api/menus` pour récupérer les menus du compte connecté, selon K21.
 - **Données transmises :** catégories et plats avec leurs métadonnées et références de photo (K15–K16), et réglages de typographie et couleur (K18–K20). Le fichier image lui-même n'est pas retransmis lors de la sauvegarde du menu.
-- **Contraintes :** protéger les appels par l'authentification de K06 ; l'API établit le propriétaire à partir de l'identité authentifiée ; ne pas effacer l'état courant sur une réponse en erreur ; ne pas confondre création (K21/K22) et mise à jour d'un menu existant (K25).
+- **Contraintes :** protéger les appels par l'authentification de K06 ; l'API établit le propriétaire à partir de l'identité authentifiée ; enregistrer dans une transaction les données du menu réparties sur plusieurs tables ; ne pas effacer l'état courant sur une réponse en erreur ; ne pas confondre création (K21/K22) et mise à jour d'un menu existant (K25).
 - **Référence technique :** contrats API de K21 et modèle de menu de K04.
 
 ### K23 — Afficher les menus précédents et leur date
@@ -1093,11 +1094,11 @@ En tant que restaurateur connecté, je veux enregistrer les modifications apport
 
 ### Description
 
-Développer une route API Express permettant de mettre à jour un menu existant. L'API identifie le menu par son identifiant, vérifie que le compte authentifié en est propriétaire, valide les champs modifiables, puis met à jour le document correspondant dans MongoDB sans créer un nouveau menu.
+Développer une route API Express permettant de mettre à jour un menu existant. L'API identifie le menu par son identifiant, vérifie que le compte authentifié en est propriétaire, valide les champs modifiables, puis met à jour les lignes correspondantes dans les tables PostgreSQL sans créer un nouveau menu.
 
 ### Critères d'acceptation
 
-- [ ] Étant donné un restaurateur authentifié propriétaire d'un menu et des données valides, lorsque l'API reçoit une demande de mise à jour, alors elle modifie le document MongoDB correspondant et renvoie le menu mis à jour en JSON.
+- [ ] Étant donné un restaurateur authentifié propriétaire d'un menu et des données valides, lorsque l'API reçoit une demande de mise à jour, alors elle modifie les lignes concernées dans PostgreSQL et renvoie le menu mis à jour en JSON.
 - [ ] La demande identifie le menu par son identifiant et ne crée jamais de document si aucun menu correspondant n'existe.
 - [ ] Le serveur vérifie l'authentification et filtre la mise à jour par l'identifiant du menu et l'identité du propriétaire dans la même opération.
 - [ ] Un restaurateur ne peut ni modifier ni déduire l'existence d'un menu appartenant à un autre compte ; un menu absent ou non accessible reçoit une réponse HTTP 404.
@@ -1111,15 +1112,15 @@ Développer une route API Express permettant de mettre à jour un menu existant.
 - [ ] Définir la route authentifiée `PATCH /api/menus/:menuId` pour mettre à jour un menu existant.
 - [ ] Valider le format de l'identifiant et les champs modifiables selon le modèle K04.
 - [ ] Vérifier l'authentification et charger/modifier le menu avec un filtre combinant son identifiant et le propriétaire authentifié.
-- [ ] Mettre à jour uniquement les champs autorisés du document MongoDB, sans accepter de modification du propriétaire ou de la date de création et sans option d'upsert.
+- [ ] Mettre à jour uniquement les champs autorisés dans les tables concernées, sans accepter de modification du propriétaire ou de la date de création et sans créer de menu si l'identifiant n'existe pas.
 - [ ] Renvoyer le document mis à jour en JSON et des statuts explicites pour les cas non authentifié, invalide ou inaccessible.
 - [ ] Tester la mise à jour par le propriétaire, la relecture des changements, l'absence de création à la place d'un menu manquant, l'isolation entre propriétaires et les données invalides.
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Node.js, Express et MongoDB selon la configuration définie en K02 et K03.
+- **Outils ou librairies :** Node.js, Express et PostgreSQL selon la configuration définie en K02 et K03.
 - **Composant, endpoint API ou données :** `PATCH /api/menus/:menuId` ; champs modifiables conformes au modèle de menu K04, y compris catégories, plats, références de photos et réglages de style.
-- **Contraintes :** protéger la route avec l'authentification de K06 ; prendre le propriétaire depuis l'identité authentifiée et non depuis le corps de la requête ; appliquer le filtre propriétaire et identifiant dans l'opération MongoDB ; n'utiliser aucun upsert ; préserver les champs système et renvoyer du JSON avec des statuts HTTP cohérents.
+- **Contraintes :** protéger la route avec l'authentification de K06 ; prendre le propriétaire depuis l'identité authentifiée et non depuis le corps de la requête ; appliquer les filtres par propriétaire et identifiant dans les requêtes SQL ; exécuter dans une transaction les mises à jour touchant plusieurs tables ; ne pas créer de menu si l'identifiant n'existe pas ; préserver les champs système et renvoyer du JSON avec des statuts HTTP cohérents.
 - **Référence technique :** contrats de lecture de K21 et modèle de menu défini dans K04.
 
 ### K26 — Supprimer un menu précédent
@@ -1137,16 +1138,16 @@ En tant que restaurateur connecté, je veux supprimer un menu précédent qui ne
 
 ### Description
 
-Permettre au restaurateur de demander la suppression d'un menu depuis la liste K23. Après confirmation explicite, l'interface appelle une route API Express qui authentifie le restaurateur et supprime le document MongoDB uniquement si le menu appartient à ce compte. La liste Vue.js est actualisée après confirmation de réussite de l'API ; en cas d'échec, le menu reste affiché et un message explicite est présenté.
+Permettre au restaurateur de demander la suppression d'un menu depuis la liste K23. Après confirmation explicite, l'interface appelle une route API Express qui authentifie le restaurateur et supprime la ligne du menu PostgreSQL uniquement si le menu appartient à ce compte. La suppression en cascade enlève également ses catégories et ses plats associés. La liste Vue.js est actualisée après confirmation de réussite de l'API ; en cas d'échec, le menu reste affiché et un message explicite est présenté.
 
 ### Critères d'acceptation
 
 - [ ] Chaque menu de la liste des menus précédents présente une action de suppression distincte.
 - [ ] Avant d'envoyer la demande de suppression, l'interface demande une confirmation explicite ; l'annulation ne déclenche aucun appel API.
 - [ ] La confirmation déclenche une requête authentifiée `DELETE /api/menus/:menuId` vers l'API Express.
-- [ ] L'API vérifie que le menu identifié appartient au restaurateur authentifié et supprime le document dans MongoDB sans affecter les menus d'autres comptes.
+- [ ] L'API vérifie que le menu identifié appartient au restaurateur authentifié et supprime sa ligne sans affecter les menus d'autres comptes ; les catégories et plats associés sont supprimés conformément aux clés étrangères définies en K04.
 - [ ] Une requête non authentifiée est refusée avec un statut HTTP 401 ; un menu inexistant ou non accessible reçoit un statut HTTP 404 sans révéler l'existence d'un menu tiers.
-- [ ] Une demande autorisée supprime le document et renvoie un succès HTTP 204 sans corps de réponse.
+- [ ] Une demande autorisée supprime le menu et renvoie un succès HTTP 204 sans corps de réponse.
 - [ ] La liste ne retire le menu qu'après confirmation de réussite par l'API ; après ce succès, le menu supprimé n'apparaît plus.
 - [ ] Après suppression, la lecture de la liste ne renvoie plus le menu et une tentative de lecture individuelle ou de chargement dans l'éditeur ne peut plus récupérer ce document.
 - [ ] En cas d'échec de l'API ou du réseau, le menu reste dans la liste et un message explicite informe le restaurateur que la suppression n'a pas abouti.
@@ -1156,7 +1157,7 @@ Permettre au restaurateur de demander la suppression d'un menu depuis la liste K
 
 - [ ] Ajouter à chaque entrée de la liste K23 une action de suppression et une confirmation explicite avant l'appel réseau.
 - [ ] Créer la route REST authentifiée `DELETE /api/menus/:menuId`.
-- [ ] Vérifier l'authentification puis supprimer le document MongoDB en filtrant simultanément par identifiant de menu et propriétaire authentifié.
+- [ ] Vérifier l'authentification puis supprimer la ligne du menu en filtrant simultanément par identifiant et propriétaire authentifié.
 - [ ] Distinguer une suppression effective d'un menu inexistant ou non accessible, sans révéler les données d'un autre compte.
 - [ ] Retirer le menu de l'état réactif de la liste uniquement après réception du succès de l'API.
 - [ ] Gérer l'état de chargement de la suppression, empêcher les déclenchements multiples et afficher un retour de succès ou d'erreur adapté.
@@ -1164,8 +1165,8 @@ Permettre au restaurateur de demander la suppression d'un menu depuis la liste K
 
 ### Spécifications techniques
 
-- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet, API REST Express et MongoDB.
-- **Composant, endpoint API ou données :** action de suppression dans la liste K23 ; `DELETE /api/menus/:menuId` ; identifiant du document menu défini par le modèle K04.
+- **Outils ou librairies :** Vue.js 3, client HTTP déjà utilisé par le projet, API REST Express et PostgreSQL.
+- **Composant, endpoint API ou données :** action de suppression dans la liste K23 ; `DELETE /api/menus/:menuId` ; identifiant du menu défini par le schéma relationnel K04.
 - **Contraintes :** protéger la route par l'authentification de K06 ; déterminer le propriétaire depuis l'identité authentifiée, jamais depuis le corps de la requête ; effectuer la suppression avec un filtre combinant identifiant et propriétaire ; renvoyer 404 si aucun document autorisé ne correspond ; n'actualiser la liste qu'après un succès HTTP 204.
 - **Référence technique :** modèle de menu K04, authentification K06 et opérations de lecture de K21.
 
