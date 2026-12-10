@@ -103,7 +103,7 @@ Le recours à PostgreSQL est proposé car les données de Qwenta sont relationne
 | Catégorie — table `categories` | `id` (UUID), `menu_id`, `name`, `position` | `menu_id` est une clé étrangère vers `menus.id` avec suppression en cascade. Le nom est obligatoire après suppression des espaces superflus ; `position` permet de conserver l'ordre d'affichage. |
 | Plat — table `dishes` | `id` (UUID), `category_id`, `name`, `price`, `description`, `cloudinary_public_id`, `image_url`, `position` | `category_id` est une clé étrangère vers `categories.id` avec suppression en cascade. Le nom et le champ description sont requis ; le prix est de type `NUMERIC` et non négatif. La règle autorisant ou non une description vide reste à confirmer. Les références d'image sont optionnelles ; aucun fichier binaire n'est stocké dans la base. |
 
-Les règles définitives (champs obligatoires, limites de longueur, précision monétaire, format de couleur et liste de polices) sont à fixer en K04. La validation doit être appliquée côté API et renforcée par les contraintes, types et index PostgreSQL. Les tables `users`, `menus`, `categories` et `dishes` restent séparées et reliées par des clés étrangères.
+Les règles définitives (champs obligatoires, limites de longueur, précision monétaire, format de couleur et liste de polices) sont à fixer en K04. La validation doit être appliquée côté API et renforcée par les contraintes, types et index PostgreSQL. Les tables `users`, `auth_tokens`, `menus`, `categories` et `dishes` restent séparées et reliées par des clés étrangères lorsque pertinent.
 
 ### API REST et contrats fonctionnels
 
@@ -114,7 +114,7 @@ Les routes de menus ci-dessous sont définies par les tickets. Les chemins de ca
 | `POST /api/auth/request` | Demander un lien de connexion ou de confirmation par e-mail. | Réponse générique ne révélant pas si un compte existe ; limitation et gestion des erreurs d'envoi à prévoir. |
 | `POST /api/auth/verify` | Valider le jeton à usage unique et ouvrir une session ou créer puis authentifier le compte. | Refuser un jeton invalide, expiré ou déjà utilisé. |
 | `POST /api/auth/logout` | Fermer la session courante. | Route à confirmer avec le mécanisme de session retenu. |
-| `POST /api/menus`, `GET /api/menus` | Créer un menu ou lister ceux du compte connecté. | `ownerId` est attribué côté serveur ; la liste est filtrée par propriétaire. |
+| `POST /api/menus`, `GET /api/menus` | Créer un menu ou lister ceux du compte connecté. | `owner_id` est attribué côté serveur ; la liste est filtrée par propriétaire. |
 | `GET /api/menus/:menuId` | Lire un menu précis. | Filtrer en une même requête par identifiant et propriétaire ; répondre 404 si absent ou non accessible. |
 | `PATCH /api/menus/:menuId` | Mettre à jour un menu existant. | Contrôle propriétaire, validation des champs modifiables et aucun upsert. |
 | `DELETE /api/menus/:menuId` | Supprimer un menu existant. | Contrôle propriétaire ; répondre 204 après suppression, 404 si absent ou inaccessible. |
@@ -129,7 +129,7 @@ Chaque réponse d'erreur doit avoir un statut HTTP cohérent et un corps JSON ex
 1. Le client envoie l'adresse à `POST /api/auth/request`. Le serveur normalise l'adresse, prépare un lien de connexion pour un compte existant ou un lien de confirmation pour une nouvelle adresse, puis envoie l'e-mail.
 2. Le lien contient un jeton aléatoire, à usage unique et valide 15 minutes. Seule son empreinte est conservée ; le jeton brut ne doit pas être écrit dans les logs.
 3. Le client transmet le jeton à `POST /api/auth/verify`. Après validation, le serveur crée le compte si nécessaire et établit une session authentifiée. Le mécanisme exact de session reste à choisir ; un cookie `HttpOnly`, `Secure` en production et `SameSite` adapté est à privilégier si cette option est retenue.
-4. Chaque route privée vérifie l'identité authentifiée côté serveur. Le serveur dérive `ownerId` de cette identité et vérifie aussi l'appartenance du menu, de la catégorie et du plat visés ; le client ne peut pas déclarer son propriétaire.
+4. Chaque route privée vérifie l'identité authentifiée côté serveur. Le serveur dérive `owner_id` de cette identité et vérifie aussi l'appartenance du menu, de la catégorie et du plat visés ; le client ne peut pas déclarer son propriétaire.
 
 Le parcours d'ajout ou de modification d'adresses e-mail du compte relève de la story P2 « Infos utilisateur » et n'est pas détaillé par les routes P1 ci-dessus.
 
@@ -156,7 +156,7 @@ Le formulaire Vue sélectionne un fichier local, puis le client l'envoie à Expr
 - **Transport :** utiliser HTTPS en production.
 - **Authentification :** utiliser des jetons de lien aléatoires, temporaires et à usage unique ; ne conserver que leur empreinte et ne jamais les journaliser. Les réponses à la demande de lien ne doivent pas révéler si un compte existe. Protéger la session selon le mécanisme serveur retenu ; si elle repose sur un cookie, définir ses attributs de sécurité et la protection CSRF adaptée.
 - **Autorisation :** effectuer les contrôles côté serveur sur toutes les routes privées. Déduire le propriétaire de l'identité authentifiée, filtrer les lectures et mutations par propriétaire, et vérifier que catégories et plats appartiennent bien au menu visé. Renvoyer 404 pour un menu absent ou non accessible afin de ne pas révéler l'existence d'un menu tiers.
-- **Validation :** valider côté serveur les paramètres, types, champs et valeurs reçus, même si le navigateur les a déjà vérifiés. Ne pas accepter les mises à jour de `ownerId`, `_id` ou `createdAt` fournies par le client.
+- **Validation :** valider côté serveur les paramètres, types, champs et valeurs reçus, même si le navigateur les a déjà vérifiés. Utiliser `id` comme identifiant SQL et `owner_id` comme clé étrangère ; ne pas accepter les mises à jour de `id`, `owner_id` ou `created_at` fournies par le client.
 - **Secrets et configuration :** conserver les identifiants PostgreSQL, Cloudinary et du fournisseur d'e-mails uniquement dans la configuration serveur ; ne pas les écrire dans le dépôt, le bundle client ou les logs. Les URL publiques Vite ne sont pas des secrets.
 - **Images :** appliquer les limites configurées de taille et de types réels acceptés ; effectuer les téléversements via un flux contrôlé par le serveur et vérifier les droits avant toute modification. N'enregistrer la référence Cloudinary qu'après un téléversement réussi.
 - **Liens externes :** pour les liens ouverts dans un nouvel onglet, utiliser `target="_blank"` avec `rel="noopener noreferrer"` et charger uniquement les destinations HTTPS configurées et confirmées.

@@ -143,22 +143,22 @@ En tant que restaurateur, je veux organiser les plats de mes menus en catégorie
 
 ### Description
 
-Définir et mettre en place le schéma relationnel PostgreSQL pour les comptes, menus, catégories et plats. Relier les tables avec des clés étrangères, associer chaque menu à son propriétaire et documenter les règles de validation et d'intégrité. Les endpoints de création et de récupération seront réalisés dans des tickets distincts.
+Définir et mettre en place le schéma relationnel PostgreSQL pour les comptes, les jetons d'authentification, les menus, les catégories et les plats. Relier les tables avec des clés étrangères lorsque nécessaire, associer chaque menu à son propriétaire et documenter les règles de validation et d'intégrité. Les endpoints de création et de récupération seront réalisés dans des tickets distincts.
 
 ### Critères d'acceptation
 
-- [ ] Les tables `users`, `menus`, `categories` et `dishes` ainsi que leurs colonnes, types SQL et clés étrangères sont définis et documentés.
+- [ ] Les tables `users`, `auth_tokens`, `menus`, `categories` et `dishes` ainsi que leurs colonnes, types SQL et clés étrangères sont définis et documentés.
 - [ ] Chaque ligne de `menus` possède un identifiant de propriétaire (`owner_id`) référençant `users.id` et une date de création ; un index permet de retrouver les menus d'un propriétaire.
 - [ ] Un menu peut contenir plusieurs catégories, et chaque catégorie plusieurs plats, au moyen de relations par clés étrangères.
-- [ ] Chaque plat contient les champs `name`, `price`, `description` et une référence à sa photo hébergée sur Cloudinary.
+- [ ] Chaque plat contient les champs `name`, `price` et `description`, et peut avoir une référence à sa photo hébergée sur Cloudinary ; le caractère facultatif de la photo reste à confirmer par le PO (question P1-06).
 - [ ] Les champs obligatoires, types, contraintes et règles de validation sont documentés et appliqués aux tables.
 - [ ] Les clés étrangères empêchent les catégories ou plats orphelins ; la suppression d'un menu entraîne celle de ses catégories et plats associés.
 - [ ] Un exemple de menu valide satisfait les contraintes ; un enregistrement incomplet ou dont le prix est invalide est refusé.
 
 ### Sous-tâches
 
-- [ ] Identifier les champs et types nécessaires aux comptes, menus, catégories et plats à partir des User Stories.
-- [ ] Définir les tables `users`, `menus`, `categories` et `dishes`, leurs colonnes et leurs relations.
+- [ ] Identifier les champs et types nécessaires aux comptes, jetons d'authentification, menus, catégories et plats à partir des User Stories.
+- [ ] Définir les tables `users`, `auth_tokens`, `menus`, `categories` et `dishes`, leurs colonnes et leurs relations.
 - [ ] Définir les clés étrangères entre utilisateurs et menus, menus et catégories, catégories et plats.
 - [ ] Définir les champs obligatoires et les règles de validation, notamment pour le nom, le prix et la référence de photo.
 - [ ] Configurer les contraintes SQL et l'index nécessaire pour retrouver les menus par propriétaire.
@@ -167,8 +167,8 @@ Définir et mettre en place le schéma relationnel PostgreSQL pour les comptes, 
 ### Spécifications techniques
 
 - **Outils ou librairies :** PostgreSQL et `pg` (node-postgres) pour Node.js.
-- **Composant, endpoint API ou données :** tables `users`, `menus`, `categories` et `dishes` ; `menus.owner_id` référence `users.id`, `categories.menu_id` référence `menus.id` et `dishes.category_id` référence `categories.id`.
-- **Contraintes :** utiliser des identifiants UUID, des clés étrangères et des contraintes adaptées ; supprimer en cascade les catégories d'un menu supprimé et les plats d'une catégorie supprimée ; stocker les références Cloudinary, pas les fichiers image ; exécuter dans une transaction les écritures portant sur plusieurs tables.
+- **Composant, endpoint API ou données :** tables `users`, `auth_tokens`, `menus`, `categories` et `dishes` ; `menus.owner_id` référence `users.id`, `categories.menu_id` référence `menus.id` et `dishes.category_id` référence `categories.id`.
+- **Contraintes :** utiliser des identifiants UUID, des clés étrangères et des contraintes adaptées ; supprimer en cascade les catégories d'un menu supprimé et les plats d'une catégorie supprimée ; stocker les références Cloudinary lorsqu'une photo existe, pas les fichiers image ; exécuter dans une transaction les écritures portant sur plusieurs tables.
 - **Document technique :** [PostgreSQL — contraintes](https://www.postgresql.org/docs/current/ddl-constraints.html).
 
 ### K05 — Créer le formulaire de connexion par e-mail
