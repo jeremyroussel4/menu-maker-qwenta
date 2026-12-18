@@ -2,6 +2,23 @@
 
 Découper chaque User Story en tâches techniques décrivant le « comment » du point de vue développeur. Le tableau couvre l'ensemble du périmètre : K01 à K30 pour les critères P1, K31 à K41 pour les stories P2, K42 et K43 pour la story P3. Les cartes sont réparties dans les quatre colonnes ci-dessous. Une section visuelle ne correspond donc pas automatiquement à une carte.
 
+## Répartition prévisionnelle des sprints
+
+Les étiquettes Sprint 1 à 7 du tableau Trello regroupent les cartes ci-dessous. Cette répartition est une prévision, pas un compte rendu de sprints réalisés. Les durées de deux semaines sont des hypothèses à recalibrer après un premier sprint réel.
+
+| Sprint | Cartes | Story Points | Durée estimée |
+|---|---|---:|---|
+| Sprint 1 | K01–K06 | 21 | 2 semaines |
+| Sprint 2 | K07–K13 | 25 | 2 semaines |
+| Sprint 3 | K14–K20 | 25 | 2 semaines |
+| Sprint 4 | K21–K26 | 22 | 2 semaines |
+| Sprint 5 | K27–K33 | 18 | 2 semaines |
+| Sprint 6 | K34–K39 | 20 | 2 semaines |
+| Sprint 7 | K40–K43 | 18 | 2 semaines |
+| **Total** | **K01–K43** | **149** | **14 semaines** |
+
+Les sprints 2 à 7 restent à valider avec le Product Owner. Les Story Points expriment un effort relatif, pas des jours de travail.
+
 ## À faire
 
 K01 à K30 découlent des critères d'acceptation P1. K31 à K43 découpent les stories P2 et P3 avec la même structure. Le périmètre vient des spécifications fonctionnelles. L'application est prévue pour l'ordinateur uniquement. Estimations Fibonacci initiales à recalibrer par l'équipe ; attribution provisoire à Jérémy Roussel, auteur du document.

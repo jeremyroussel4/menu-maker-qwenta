@@ -2,6 +2,7 @@ const pptxgen = require("/tmp/pptxgen/node_modules/pptxgenjs");
 const path = require("path");
 
 const img = (name) => path.join(__dirname, "images", name);
+const feedlyCapture = (name) => path.join(__dirname, "feedly-captures", name);
 
 const C = {
   bg: "F4EFE6",
@@ -125,7 +126,7 @@ function titleBlock(slide, eyebrow, title) {
   const items = [
     "Contexte du projet",
     "Aperçu de la maquette",
-    "Méthodologie et sprint",
+    "Sprints et estimations",
     "Tableau Kanban",
     "Spécifications techniques",
     "Veille technologique",
@@ -156,7 +157,8 @@ function titleBlock(slide, eyebrow, title) {
   s.addNotes(
     "Je garde le plan du modèle de soutenance.\n\n" +
       "D’abord le besoin de Qwenta et mon rôle. Ensuite la maquette, pour montrer ce que le restaurateur pourra faire. " +
-      "Puis la méthode : Agile, sprints courts, Kanban. Je détaille un seul sprint, le premier, celui du socle technique. Je m’arrête ensuite sur le tableau. " +
+      "Puis la méthode : Agile, sprints de deux semaines et Kanban. Je détaille le premier sprint, puis la prévision des sept sprints et leur durée totale. " +
+      "Je m’arrête ensuite sur le tableau. " +
       "Après, les choix techniques, avec un exemple simple : pourquoi PostgreSQL. " +
       "Puis la veille, sur Vue 3 et Cloudinary. Je conclus et j’ouvre les questions."
   );
@@ -280,14 +282,14 @@ function titleBlock(slide, eyebrow, title) {
   const s = pres.addSlide();
   bg(s);
   titleBlock(s, "03   ·   MÉTHODE", "Méthodologie");
-  s.addText("Approche Agile, avec des sprints courts, suivie sur un tableau Kanban.", {
+  s.addText("Approche Agile : un tableau Kanban et une prévision de sept sprints de deux semaines.", {
     x: 0.55, y: 1.28, w: 12, h: 0.4,
     fontFace: SANS, fontSize: 18, color: C.soft, margin: 0,
   });
   const cards = [
-    ["01", "Avancer progressivement", "Le travail est découpé en tâches courtes. On livre un morceau utile, puis le suivant."],
-    ["02", "Valider chaque étape", "Chaque tâche a des critères d’acceptation. On sait quand elle est vraiment terminée."],
-    ["03", "Rester flexible", "Si le client précise un point, on ajuste le tableau sans reprendre tout le plan."],
+    ["01", "Avancer progressivement", "Le travail est découpé en tâches courtes. Chaque sprint vise un résultat vérifiable."],
+    ["02", "Estimer puis ajuster", "149 points initiaux, répartis en sept sprints. La capacité sera recalibrée après le premier sprint réel."],
+    ["03", "Rester flexible", "Les sept sprints sont étiquetés dans Trello comme prévision, à confirmer avec le PO."],
   ];
   cards.forEach((card, i) => {
     const x = 0.55 + i * 4.15;
@@ -313,11 +315,10 @@ function titleBlock(slide, eyebrow, title) {
   });
   footer(s, 5);
   s.addNotes(
-    "J’ai organisé la préparation en Agile, avec des sprints courts plutôt qu’un gros planning figé.\n\n" +
-      "Le Kanban sert à voir l’état de chaque tâche. L’intérêt, c’est de pouvoir avancer par petits morceaux, " +
-      "vérifier que le morceau répond au besoin, et changer l’ordre si Qwenta précise quelque chose.\n\n" +
-      "Le sprint que je détaille ensuite n’a pas encore été joué. C’est l’organisation prévue pour démarrer le développement. " +
-      "L’outil du quotidien reste le tableau, et le découpage des user stories en tâches techniques."
+    "J’ai organisé la préparation en Agile, avec des sprints de deux semaines comme hypothèse de planification, plutôt qu’un planning figé.\n\n" +
+      "Le Kanban sert à voir l’état de chaque tâche. Le total de 149 points est une estimation initiale, pas une vélocité mesurée. " +
+      "La capacité devra être recalibrée après le premier sprint réellement réalisé.\n\n" +
+      "Les étiquettes Sprint 1 à 7 sont maintenant dans Trello selon cette proposition. Elles décrivent une prévision, pas des sprints déjà réalisés; le périmètre reste à confirmer avec le PO."
   );
 }
 
@@ -325,39 +326,52 @@ function titleBlock(slide, eyebrow, title) {
 {
   const s = pres.addSlide();
   bg(s);
-  titleBlock(s, "03   ·   SPRINT", "Sprint 1 — le socle");
-  s.addText("Une semaine. Objectif : l’application démarre, l’API répond, les tables existent.", {
+  titleBlock(s, "03   ·   SPRINT", "Sprint 1 — préparer le terrain");
+  s.addText("Avant de créer les menus, je mets en place une base fonctionnelle.", {
     x: 0.55, y: 1.28, w: 12.2, h: 0.38,
     fontFace: SANS, fontSize: 18, color: C.soft, margin: 0,
   });
-  const facts = [
-    ["Durée", "5 jours ouvrés. Planning le lundi, réalisation du mardi au jeudi, revue et rétrospective le vendredi."],
-    ["Tâches", "K01 Vue, K02 Express, K03 PostgreSQL, K04 le schéma. 13 points. K01 avance en parallèle des trois autres."],
-    ["Pourquoi celles-ci", "Aucune story métier ne peut commencer avant ce socle. K04 dépend de K03, qui dépend de K02."],
+  const steps = [
+    ["1. L’application", "K01-K02 : préparer la partie visible du site et le serveur."],
+    ["2. Les données", "K03-K04 : relier PostgreSQL et définir les premières tables."],
+    ["3. La connexion", "K05-K06 : créer le formulaire et le lien d’accès par e-mail."],
   ];
-  facts.forEach((fact, i) => {
-    const y = 1.85 + i * 1.45;
+  steps.forEach((step, i) => {
+    const x = 0.55 + i * 4.15;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x: 0.55, y, w: 12.23, h: 1.28,
+      x, y: 2.0, w: 3.95, h: 2.45,
       fill: { color: C.card },
       line: { color: C.line, width: 1 },
-      rectRadius: 0.08,
+      rectRadius: 0.1,
     });
-    s.addText(fact[0], {
-      x: 0.8, y: y + 0.16, w: 11.7, h: 0.36,
-      fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
+    s.addText(step[0], {
+      x: x + 0.24, y: 2.25, w: 3.45, h: 0.7,
+      fontFace: FONT, fontSize: 19, color: C.ink, margin: 0,
     });
-    s.addText(fact[1], {
-      x: 0.8, y: y + 0.58, w: 11.7, h: 0.5,
-      fontFace: SANS, fontSize: 16, color: C.soft, margin: 0,
+    s.addText(step[1], {
+      x: x + 0.24, y: 3.12, w: 3.45, h: 1.0,
+      fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
     });
+  });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: 0.55, y: 4.78, w: 12.23, h: 0.82,
+    fill: { color: C.chip },
+    rectRadius: 0.08,
+  });
+  s.addText("6 tâches · 21 points · 2 semaines estimées", {
+    x: 0.8, y: 4.78, w: 11.75, h: 0.82,
+    fontFace: FONT, fontSize: 21, color: C.tealDeep, margin: 0, valign: "middle",
+  });
+  s.addText("Prévision de départ : ce sprint n’a pas encore été réalisé.", {
+    x: 0.55, y: 5.85, w: 12.23, h: 0.34,
+    fontFace: SANS, fontSize: 13, color: C.muted, margin: 0,
   });
   footer(s, 6);
   s.addNotes(
-    "Ce sprint n’a pas été exécuté. Le développement n’a pas commencé. Je montre comment je le ferais tourner.\n\n" +
-      "Je l’ai choisi en partant des dépendances du Kanban. K02, K03 et K04 se suivent. K01, le projet Vue, ne dépend de rien : il peut avancer en même temps. " +
-      "Ensemble, 13 points, ça tient dans une semaine. Le but est vérifiable : npm run dev affiche l’application, l’API répond, les tables sont créées.\n\n" +
-      "Je ne décris pas les sprints suivants. Un seul suffit pour montrer la méthode."
+    "Version simple à dire :\n" +
+      "« Le Sprint 1, c’est préparer le terrain. Avant de créer les menus, je mets en place le site et le serveur. Ensuite, je les relie à la base de données. Enfin, je prépare le formulaire et le lien de connexion par e-mail. Cela représente six tâches, estimées à 21 points, sur deux semaines. C’est une prévision : le sprint n’a pas encore été réalisé. »\n\n" +
+      "Pour expliquer les étapes : K01-K02 démarrent l’interface et le serveur; K03-K04 préparent la base de données; K05-K06 permettent au restaurateur de commencer sa connexion. L’objectif est d’avoir une fondation avant de travailler sur les menus.\n\n" +
+      "Les 21 points représentent une estimation d’effort, pas 21 jours. La durée de deux semaines est une hypothèse de planification; elle sera ajustée après un premier sprint réellement réalisé."
   );
 }
 
@@ -367,9 +381,9 @@ function titleBlock(slide, eyebrow, title) {
   bg(s);
   titleBlock(s, "03   ·   SPRINT", "Déroulement et rôles");
   const days = [
-    ["Lundi", "Sprint Planning", "1 heure. Le PO rappelle l’objectif. On retient K01 à K04 et on vérifie que la charge tient."],
-    ["Mardi — jeudi", "Daily Scrum", "15 minutes, chaque matin. Fini, prévu, blocage. Le reste de la journée est la réalisation."],
-    ["Vendredi", "Review, puis rétro", "Démo du socle. Ensuite 30 minutes : ce qui a ralenti, ce qu’on change au sprint suivant."],
+    ["Au début", "Sprint Planning", "On choisit les six tâches et on se met d’accord sur l’objectif des deux semaines."],
+    ["Chaque jour", "Daily Scrum", "Un point de 15 minutes : ce qui avance, la prochaine étape et les blocages."],
+    ["À la fin", "Review + rétrospective", "Je montre le résultat au PO, puis on choisit une amélioration pour la suite."],
   ];
   days.forEach((day, i) => {
     const x = 0.55 + i * 4.15;
@@ -401,20 +415,104 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.8, y: 4.75, w: 11.7, h: 0.36,
     fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
   });
-  s.addText("Soufiane est le product owner : il porte le besoin de Qwenta. Je suis le développeur. J’anime aussi le planning, le daily et la rétrospective. Je n’invente pas un Scrum Master supplémentaire.", {
+  s.addText("Soufiane porte le besoin et valide le résultat (PO). Je réalise le développement et j’anime les points d’équipe, car je suis seul côté développement.", {
     x: 0.8, y: 5.2, w: 11.7, h: 0.95,
     fontFace: SANS, fontSize: 16, color: C.soft, margin: 0,
   });
   footer(s, 7);
   s.addNotes(
-    "Les trois événements demandés sont là : Sprint Planning, Daily Scrum, Sprint Retrospective. La revue du vendredi montre le résultat au PO avant la rétrospective.\n\n" +
-      "Rôles : Soufiane, product owner. Moi, développeur. Comme l’équipe de réalisation est réduite à une personne, j’anime les événements. " +
-      "Je le dis tel quel. Je n’ajoute pas un collègue fictif.\n\n" +
-      "Si on me demande la différence avec le Kanban : le tableau porte les tâches de tout le projet. Le sprint est la tranche qu’on s’engage à finir dans la semaine."
+    "Version simple à dire :\n" +
+      "« Au début, on choisit les tâches et on clarifie l’objectif. Chaque jour, on fait un point rapide de 15 minutes. À la fin des deux semaines, je montre le résultat à Soufiane, puis on décide ce qu’on peut améliorer. »\n\n" +
+      "Les noms des événements sont Sprint Planning, Daily Scrum, Sprint Review et Sprint Retrospective. Soufiane est le product owner; je suis le développeur et j’anime les échanges de l’équipe réduite.\n\n" +
+      "Le sprint reste prévisionnel, pas déjà exécuté. Le Kanban suit les tâches de tout le projet; le sprint correspond au travail prévu pendant deux semaines."
   );
 }
 
-// ── 6. Kanban ───────────────────────────────────────────────────────────────
+// ── Prévision des sprints ────────────────────────────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  titleBlock(s, "03   ·   SPRINTS", "Prévision des sprints");
+
+  const columns = [
+    { label: "Sprint", width: 1.25 },
+    { label: "Périmètre prévisionnel", width: 8.1 },
+    { label: "Points", width: 1.2 },
+    { label: "Durée estimée", width: 1.68 },
+  ];
+  const rows = [
+    ["Sprint 1", "K01-K06 · Socle technique et connexion e-mail", "21", "2 semaines"],
+    ["Sprint 2", "K07-K13 · Connexion, accueil et formulaire de création", "25", "2 semaines"],
+    ["Sprint 3", "K14-K20 · Plats, photos et aperçu du menu", "25", "2 semaines"],
+    ["Sprint 4", "K21-K26 · Sauvegarde et gestion des menus", "22", "2 semaines"],
+    ["Sprint 5", "K27-K33 · Nouveau menu, export et informations complémentaires", "18", "2 semaines"],
+    ["Sprint 6", "K34-K39 · Partage, déconnexion et compte", "20", "2 semaines"],
+    ["Sprint 7", "K40-K43 · Tableau de bord, blog et branding", "18", "2 semaines"],
+  ];
+  const tableX = 0.55;
+  const tableY = 1.38;
+  const headerH = 0.42;
+  const rowH = 0.49;
+  const tableW = columns.reduce((total, column) => total + column.width, 0);
+
+  s.addShape(pres.shapes.RECTANGLE, {
+    x: tableX, y: tableY, w: tableW, h: headerH,
+    fill: { color: C.teal },
+    line: { color: C.teal, width: 1 },
+  });
+  let columnX = tableX;
+  columns.forEach((column) => {
+    s.addText(column.label, {
+      x: columnX + 0.12, y: tableY + 0.07, w: column.width - 0.24, h: 0.26,
+      fontFace: SANS, fontSize: 12, bold: true, color: C.white, margin: 0,
+      valign: "middle",
+    });
+    columnX += column.width;
+  });
+
+  rows.forEach((row, rowIndex) => {
+    const y = tableY + headerH + rowIndex * rowH;
+    s.addShape(pres.shapes.RECTANGLE, {
+      x: tableX, y, w: tableW, h: rowH - 0.035,
+      fill: { color: rowIndex % 2 === 0 ? C.card : C.white },
+      line: { color: C.line, width: 0.7 },
+    });
+    let x = tableX;
+    row.forEach((value, columnIndex) => {
+      const column = columns[columnIndex];
+      s.addText(value, {
+        x: x + 0.12, y: y + 0.08, w: column.width - 0.24, h: 0.28,
+        fontFace: SANS, fontSize: columnIndex === 1 ? 12 : 11.5,
+        bold: columnIndex === 0, color: columnIndex === 0 ? C.tealDeep : C.ink,
+        margin: 0, valign: "middle",
+      });
+      x += column.width;
+    });
+  });
+
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: 0.55, y: 5.48, w: 12.23, h: 0.68,
+    fill: { color: C.chip },
+    rectRadius: 0.08,
+  });
+  s.addText("7 sprints × 2 semaines = 14 semaines (environ 70 jours ouvrés, hors congés) · 149 points estimés", {
+    x: 0.78, y: 5.48, w: 11.75, h: 0.68,
+    fontFace: FONT, fontSize: 18, color: C.tealDeep, margin: 0, valign: "middle",
+  });
+  s.addText("Prévision initiale : les sept sprints sont étiquetés dans Trello. S2-S7 restent à valider avec le PO; les estimations seront recalibrées après le premier sprint réel.", {
+    x: 0.55, y: 6.32, w: 12.23, h: 0.5,
+    fontFace: SANS, fontSize: 11, color: C.soft, margin: 0,
+  });
+  footer(s, 8);
+  s.addNotes(
+    "Les 43 cartes K01 à K43 totalisent 149 points : 104 points P1, 35 points P2 et 10 points P3.\n\n" +
+      "Le tableau répartit les cartes dans l’ordre de leur dépendance et de leur périmètre. Chaque sprint est une timebox de deux semaines; la durée totale estimée est donc de 14 semaines, soit environ 70 jours ouvrés, hors congés, attente de validation et imprévus.\n\n" +
+      "Les cartes K01 à K43 sont maintenant réparties entre les étiquettes Sprint 1 à 7 dans Trello, en conservant les priorités existantes. C’est une proposition de planification, pas des sprints déjà réalisés; le périmètre des sprints 2 à 7 reste à valider avec le PO.\n\n" +
+      "Les points sont des estimations initiales, pas des jours de travail. Aucune vélocité d’équipe n’a encore été observée; les prévisions devront être recalibrées après le premier sprint réellement exécuté."
+  );
+}
+
+// ── Tableau Kanban ──────────────────────────────────────────────────────────
 {
   const s = pres.addSlide();
   bg(s);
@@ -426,7 +524,7 @@ function titleBlock(slide, eyebrow, title) {
   s.addImage({
     path: img("kanban.jpg"),
     x: 0.48, y: 1.36, w: kW, h: kH,
-    altText: "Tableau Trello du projet, colonne À faire avec 30 tâches",
+    altText: "Tableau Trello public affichant 43 cartes avec les étiquettes de sprint et les colonnes de suivi",
   });
 
   const panelX = 8.85;
@@ -457,7 +555,7 @@ function titleBlock(slide, eyebrow, title) {
       fontFace: SANS, fontSize: 12, color: C.muted, margin: 0,
     });
   });
-  s.addText("Chaque tâche a des critères d’acceptation et une estimation.", {
+  s.addText("43 cartes réparties sur 7 sprints; les priorités sont conservées.", {
     x: panelX, y: 4.8, w: 3.95, h: 0.7,
     fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
   });
@@ -475,12 +573,12 @@ function titleBlock(slide, eyebrow, title) {
     ],
     { x: panelX, y: 5.58, w: 3.95, h: 0.32, margin: 0 }
   );
-  footer(s, 8);
+  footer(s, 9);
   s.addNotes(
     "Le tableau est public : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n\n" +
       "Quatre colonnes : À faire, En cours, À tester, Terminé. " +
-      "Les cartes vont de K01 à K43 : P1, puis P2, puis le branding P3. Elles sont dans À faire, parce que le développement n’a pas commencé. " +
-      "La capture à l’écran a été prise quand le tableau public ne montrait encore que les 30 cartes P1. Les cartes K31 à K43 sont dans le document Kanban. " +
+      "Les 43 cartes vont de K01 à K43 : P1, puis P2, puis le branding P3. Elles sont dans À faire, parce que le développement n’a pas commencé. " +
+      "Les cartes K01 à K43 ont maintenant une étiquette Sprint 1 à 7, sans modifier leur priorité ni leur état : elles restent toutes dans À faire car le développement n’a pas commencé. " +
       "À tester sert à vérifier la tâche avant de la considérer comme finie.\n\n" +
       "Chaque carte vient d’une user story. Elle décrit le comment, côté développeur. " +
       "On y trouve des critères d’acceptation, formulés en « étant donné, lorsque, alors », " +
@@ -489,7 +587,7 @@ function titleBlock(slide, eyebrow, title) {
   );
 }
 
-// ── 7. Spécifications ───────────────────────────────────────────────────────
+// ── Spécifications techniques ───────────────────────────────────────────────
 {
   const s = pres.addSlide();
   bg(s);
@@ -566,7 +664,7 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.55, y: 5.7, w: 12.2, h: 0.4,
     fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
   });
-  footer(s, 9);
+  footer(s, 10);
   s.addNotes(
     "La stack proposée : Vue 3 et Vite pour l’interface, Node.js et Express pour l’API, PostgreSQL pour les données, Cloudinary pour les images.\n\n" +
       "Le choix à expliquer simplement, c’est la base. Les données sont relationnelles. " +
@@ -579,7 +677,7 @@ function titleBlock(slide, eyebrow, title) {
   );
 }
 
-// ── 8. Veille ───────────────────────────────────────────────────────────────
+// ── Veille technologique ────────────────────────────────────────────────────
 {
   const s = pres.addSlide();
   bg(s);
@@ -587,16 +685,16 @@ function titleBlock(slide, eyebrow, title) {
 
   const axes = [
     {
-      kicker: "AXE 1",
-      title: "Vue 3",
-      body: "Retenu pour sa légèreté et sa documentation claire. L’interface réagit tout de suite : l’aperçu change quand on modifie un plat, une police ou une couleur.",
-      alt: "Alternatives regardées : React, et JavaScript sans framework.",
+      kicker: "AXE 1 · DÉVELOPPEMENT WEB GÉNÉRAL",
+      title: "Standards et bonnes pratiques",
+      body: "W3C, MDN, web.dev, Chrome for Developers et PortSwigger : standards, API web, accessibilité et sécurité.",
+      alt: "5 sources suivies · 5 captures en annexe.",
     },
     {
-      kicker: "AXE 2",
-      title: "Cloudinary",
-      body: "Les photos de plats sont hébergées et transformées à la demande : redimensionnement, recadrage carré pour un partage.",
-      alt: "Alternative regardée : stocker les fichiers directement sur le serveur.",
+      kicker: "AXE 2 · MENU MAKER",
+      title: "Technologies du projet",
+      body: "Cloudinary, Node.js, Express.js, Vue.js, jsPDF et html-to-image : les flux suivis couvrent les technologies de la stack.",
+      alt: "6 sources suivies · 5 captures en annexe.",
     },
   ];
   axes.forEach((axis, i) => {
@@ -625,7 +723,7 @@ function titleBlock(slide, eyebrow, title) {
     });
   });
 
-  const sources = ["Documentation officielle", "Articles techniques", "Retours d’expérience"];
+  const sources = ["Deux axes identifiés", "5 captures par axe", "Abonnement ≠ lecture"];
   sources.forEach((label, i) => {
     const x = 0.55 + i * 4.2;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
@@ -638,28 +736,120 @@ function titleBlock(slide, eyebrow, title) {
       fontFace: SANS, fontSize: 14, color: C.tealDeep, align: "center", valign: "middle", margin: 0,
     });
   });
-  s.addText("La veille a confirmé les choix, et elle a aussi identifié des alternatives.", {
+  s.addText("Les captures prouvent le suivi de sources dans Feedly, pas la lecture ou l’utilisation de chaque article.", {
     x: 0.55, y: 6.0, w: 12.2, h: 0.36,
     fontFace: SANS, fontSize: 15, color: C.ink, margin: 0,
   });
-  footer(s, 10);
   s.addNotes(
-    "Dans Feedly, les sources sont rangées en deux dossiers : Menu Maker, pour les technologies du projet, et Développement web général, pour les standards, l’accessibilité et la sécurité. " +
-      "Le livrable de veille doit montrer cinq captures par dossier, avec le nom du dossier et les flux visibles. " +
-      "Le premier PDF montrait le flux All, donc les deux axes n’apparaissaient pas.\n\n" +
-      "Sur le fond : d’abord le framework d’interface. J’ai comparé Vue 3, React, et le JavaScript sans framework, " +
-      "sur des besoins concrets : lister des catégories, saisir plusieurs plats, mettre à jour l’aperçu. " +
-      "J’ai retenu Vue 3 pour sa légèreté et sa documentation claire. La doc officielle recommande aussi Vite pour un nouveau projet.\n\n" +
-      "Ensuite les images. Cloudinary gère l’import et les transformations. PostgreSQL ne stocke pas le fichier, seulement la référence. " +
-      "L’autre piste était de garder les images sur notre serveur.\n\n" +
-      "Méthode : je classe les sources. Documentation officielle d’abord, puis articles techniques, puis retours d’expérience. " +
-      "La veille a confirmé la stack, et elle a aussi servi à écarter des intégrations trop tôt, par exemple une API Instagram : " +
-      "la user story demande une redirection, pas une publication automatique.\n\n" +
+    "Dans Feedly, les deux axes sont « Développement web général » et « Menu Maker ». " +
+      "Le premier rassemble W3C, MDN, web.dev, Chrome for Developers et PortSwigger. " +
+      "Le second rassemble Cloudinary, Node.js, Express.js, Vue.js, jsPDF et html-to-image. " +
+      "Cinq captures représentatives sont ajoutées pour chaque axe.\n\n" +
+      "Point important à dire à l’oral : ces captures prouvent que je suivais ces sources dans Feedly. " +
+      "Elles ne prouvent pas que j’ai lu ni utilisé chaque article affiché. Je ne présente donc pas ces articles comme des lectures réalisées. " +
+      "PostgreSQL News n’est pas dans la liste des flux suivis et n’est pas revendiqué comme tel.\n\n" +
+      "Les choix techniques restent ceux présentés dans les spécifications : Vue 3 pour les interfaces réactives, " +
+      "Cloudinary pour les photos, et des liens de partage plutôt qu’une publication automatique sur Instagram. " +
+      "Je distingue ces décisions de la preuve d’abonnement apportée par Feedly.\n\n" +
       "Tableau Feedly : https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d"
   );
+  footer(s, 11);
 }
 
-// ── 9. Conclusion ───────────────────────────────────────────────────────────
+// ── Captures Feedly ─────────────────────────────────────────────────────────
+{
+  const captureSlides = [
+    {
+      axis: "AXE · MENU MAKER",
+      title: "Menu Maker — captures 1/3",
+      sources: "Sources suivies : Cloudinary Blog, Node.js Blog, Express.js Blog, Vue.js releases, jsPDF releases et html-to-image.",
+      captures: [
+        { name: "Cloudinary Blog", file: "menu-maker-1-cloudinary.png" },
+        { name: "Node.js Blog", file: "menu-maker-2-nodejs.png" },
+      ],
+    },
+    {
+      axis: "AXE · MENU MAKER",
+      title: "Menu Maker — captures 2/3",
+      sources: "Sources suivies : Cloudinary Blog, Node.js Blog, Express.js Blog, Vue.js releases, jsPDF releases et html-to-image.",
+      captures: [
+        { name: "Express.js Blog", file: "menu-maker-3-express.png" },
+        { name: "Vue.js releases", file: "menu-maker-4-vuejs.png" },
+      ],
+    },
+    {
+      axis: "AXE · MENU MAKER",
+      title: "Menu Maker — captures 3/3",
+      sources: "Sources suivies : Cloudinary Blog, Node.js Blog, Express.js Blog, Vue.js releases, jsPDF releases et html-to-image.",
+      captures: [{ name: "jsPDF releases", file: "menu-maker-5-jspdf.png" }],
+    },
+    {
+      axis: "AXE · DÉVELOPPEMENT WEB GÉNÉRAL",
+      title: "Développement web — captures 1/3",
+      sources: "Sources suivies : W3C News, MDN Blog, web.dev, Chrome for Developers et PortSwigger.",
+      captures: [
+        { name: "W3C News", file: "developpement-web-1-w3c.png" },
+        { name: "MDN Blog", file: "developpement-web-2-mdn.png" },
+      ],
+    },
+    {
+      axis: "AXE · DÉVELOPPEMENT WEB GÉNÉRAL",
+      title: "Développement web — captures 2/3",
+      sources: "Sources suivies : W3C News, MDN Blog, web.dev, Chrome for Developers et PortSwigger.",
+      captures: [
+        { name: "web.dev", file: "developpement-web-3-webdev.png" },
+        { name: "Chrome for Developers", file: "developpement-web-4-chrome.png" },
+      ],
+    },
+    {
+      axis: "AXE · DÉVELOPPEMENT WEB GÉNÉRAL",
+      title: "Développement web — captures 3/3",
+      sources: "Sources suivies : W3C News, MDN Blog, web.dev, Chrome for Developers et PortSwigger.",
+      captures: [{ name: "PortSwigger", file: "developpement-web-5-portswigger.png" }],
+    },
+  ];
+  const imageW = 5.55;
+  const imageH = imageW * (1450 / 1590);
+
+  captureSlides.forEach((group, groupIndex) => {
+    const s = pres.addSlide();
+    bg(s);
+    titleBlock(s, group.axis, group.title);
+    s.addText(group.sources, {
+      x: 0.55, y: 1.15, w: 12.23, h: 0.27,
+      fontFace: SANS, fontSize: 10.5, color: C.soft, margin: 0,
+    });
+
+    const positions = group.captures.length === 2
+      ? [0.55, 7.23]
+      : [(W - imageW) / 2];
+    group.captures.forEach((capture, captureIndex) => {
+      const x = positions[captureIndex];
+      s.addText(capture.name, {
+        x, y: 1.48, w: imageW, h: 0.22,
+        fontFace: SANS, fontSize: 11.5, bold: true, color: C.tealDeep, margin: 0,
+      });
+      s.addImage({
+        path: feedlyCapture(capture.file),
+        x, y: 1.75, w: imageW, h: imageH,
+        altText: `Feedly — ${group.axis}, source suivie : ${capture.name}`,
+      });
+    });
+    s.addText("Capture d’un flux suivi dans Feedly : elle ne prouve pas la lecture de chaque article.", {
+      x: 0.55, y: 6.84, w: 12.23, h: 0.18,
+      fontFace: SANS, fontSize: 10, color: C.muted, margin: 0,
+    });
+    footer(s, 12 + groupIndex);
+    s.addNotes(
+      `${group.axis}. Sources suivies dans ce dossier : ${group.sources.replace("Sources suivies : ", "")}\n\n` +
+        `Cette page présente ${group.captures.map((capture) => capture.name).join(" et ")}. ` +
+        "La capture permet d’identifier la source et l’axe, mais elle atteste uniquement d’un abonnement ou d’un flux suivi dans Feedly. " +
+        "Elle ne prouve pas la lecture ni l’utilisation de chaque article."
+    );
+  });
+}
+
+// ── Conclusion ──────────────────────────────────────────────────────────────
 {
   const s = pres.addSlide();
   bg(s);
@@ -693,7 +883,7 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.8, y: 5.95, w: 11.75, h: 0.78,
     fontFace: FONT, fontSize: 20, italic: true, color: C.tealDeep, margin: 0, valign: "middle",
   });
-  footer(s, 11);
+  footer(s, 18);
   s.addNotes(
     "Trois points à retenir.\n\n" +
       "J’ai transformé le besoin de Qwenta en spécifications : ce que l’application doit faire, avec quelle stack, et comment les données s’organisent.\n\n" +
@@ -704,7 +894,7 @@ function titleBlock(slide, eyebrow, title) {
   );
 }
 
-// ── 10. Questions ───────────────────────────────────────────────────────────
+// ── Questions ───────────────────────────────────────────────────────────────
 {
   const s = pres.addSlide();
   bg(s);
@@ -727,7 +917,8 @@ function titleBlock(slide, eyebrow, title) {
     "Je laisse la parole.\n\n" +
       "Points sur lesquels je peux revenir si on me le demande :\n" +
       "— le schéma PostgreSQL et la différence avec une base document ;\n" +
-      "— le sprint 1 : pourquoi K01 à K04, et le rôle de chacun ;\n" +
+      "— le sprint 1 : pourquoi K01 à K06, 21 points, et une durée prévisionnelle de deux semaines ;\n" +
+      "— la prévision totale : sept sprints, quatorze semaines, à recalibrer après le premier sprint réel ;\n" +
       "— un exemple de carte Kanban, de la user story jusqu’aux critères d’acceptation ;\n" +
       "— pourquoi Vue 3 plutôt que React pour l’aperçu en direct ;\n" +
       "— ce qui reste à confirmer avec le product owner.\n\n" +
