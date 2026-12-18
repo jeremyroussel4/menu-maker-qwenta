@@ -1,0 +1,16 @@
+# Fichiers du système, pas du projet
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Réglages locaux de l'éditeur
+.vscode/
+.idea/
+*.swp
+
+# Dépendances installées en local
+node_modules/
+
+# Message privé de l'évaluateur, ce n'est pas un livrable
+soutenance/point à revoir

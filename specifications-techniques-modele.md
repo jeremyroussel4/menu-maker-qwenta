@@ -9,6 +9,7 @@
 | Version | Statut | Auteur | Date | Approbation |
 |---|---|---|---|---|
 | 0.4 | Brouillon — proposition technique à valider | Jérémy Roussel | 2026-12-07 | Souphiane |
+| 0.5 | P2 et P3 ajoutés après la soutenance | Jérémy Roussel | 2026-12-18 | Souphiane |
 
 ## Sommaire
 
@@ -20,6 +21,7 @@
 6. [Accessibilité](#iv-accessibilité)
 7. [Sécurité](#v-recommandations-en-termes-de-sécurité)
 8. [Maintenance](#vi-maintenance-du-site-et-futures-mises-à-jour)
+9. [User stories P2 et P3](#vii-user-stories-p2-et-p3)
 
 ## Objectif du projet
 
@@ -49,7 +51,7 @@ Le logiciel prend en charge la mise en page et la présentation visuelle du menu
 
 Menu Maker doit faire le lien entre une interface simple d'utilisation, un serveur qui conserve les comptes et les menus, et des services externes.
 
-Le restaurateur se connecte par e-mail, crée des catégories et des plats, personnalise le rendu, puis retrouve ses menus pour les modifier ou les supprimer. Il peut télécharger un PDF en un clic, ouvrir le back-office de Qwenta pour commander une impression, ou accéder aux parcours de partage Instagram et Deliveroo. Les liens externes et intégrations à confirmer sont consignés dans les [questions pour le PO](questions-po.md).
+Le restaurateur se connecte par e-mail, crée des catégories et des plats, personnalise le rendu, puis retrouve ses menus pour les modifier ou les supprimer. Il peut télécharger un PDF en un clic, ouvrir le back-office de Qwenta pour commander une impression, partager le menu sur Instagram et le diffuser sur Deliveroo. L'application est utilisée sur ordinateur.
 
 ## I. Choix technologiques
 
@@ -62,22 +64,20 @@ Le restaurateur se connecte par e-mail, crée des catégories et des plats, pers
 | Stocker et préparer les images des menus | Chaque plat peut avoir une photo ; le logo du restaurant est prévu dans la story P3. Les limites de fichiers restent à confirmer. | Cloudinary ; PostgreSQL conserve les références | Les images sont hébergées sur Cloudinary. PostgreSQL conserve leur identifiant et leur URL dans les données du plat ou du menu concerné. Les transformations Cloudinary pourront servir au redimensionnement et au recadrage carré. | Cloudinary fournit une API d'[import d'images](https://cloudinary.com/documentation/upload_images) et des [transformations à la demande](https://cloudinary.com/documentation/image_transformations), adaptées aux variantes d'affichage. |
 | Télécharger le menu au format PDF | L'US exige un téléchargement en un clic ; les contraintes d'impression ne sont pas précisées. | Prototype client : html-to-image et jsPDF, à confirmer | K28 génère un objet PDF depuis l'aperçu ; K29 déclenche séparément le téléchargement côté navigateur. Tester polices, images, pagination, résolution et coupures avant de retenir cette approche. | [jsPDF](https://github.com/parallax/jsPDF) permet de générer des PDF côté client et [html-to-image](https://github.com/bubkoo/html-to-image) convertit un élément HTML en image. Cette approche peut rasteriser le texte et produire des fichiers volumineux ; la qualité d'impression doit donc être validée par un prototype. |
 | Commander l'impression d'un menu | La story précise un lien ouvert dans un nouvel onglet vers le back-office de Qwenta. | Lien externe configuré vers le back-office | Ouvrir la page de commande du back-office ; l'URL exacte reste à fournir. Aucun échange API n'est demandé par la story actuelle. | Ce parcours suit les critères d'acceptation de l'US « Commander l'impression d'un menu ». |
-| Accéder aux services externes | Les stories demandent des redirections, mais pas toutes une intégration de données ; plusieurs URL officielles restent à fournir. | Liens configurables ; intégrations à confirmer séparément | Le back-office Qwenta, la page des tarifs, Instagram et Deliveroo sont des liens externes configurés, non des API intégrées. Instagram prévoit aussi la génération d'images carrées ; le partage et la source des articles du blog restent à préciser. | Ne pas déduire une intégration API d'une simple demande de redirection. Voir les [questions pour le PO](questions-po.md). |
-| Préparer le partage du menu sur Instagram | L'US demande de générer des images carrées puis de rediriger le restaurateur vers Instagram ; le mode de partage et le nombre d'images restent à préciser. | Génération d'images ; parcours de partage à confirmer | La conversion HTML/CSS vers image est une piste à évaluer avec `html-to-image`. Cloudinary pourra héberger et optimiser les fichiers. | L'US confirme la forme carrée et la redirection, mais sa remarque demande de préciser la connexion avec Instagram. Voir les [questions pour le PO](questions-po.md). |
-| Diffuser le menu sur Deliveroo | L'US prévoit une redirection vers l'application Deliveroo ; sa remarque demande de préciser la connexion. | Redirection vers l'application Deliveroo | Ouvrir l'application ; confirmer si le menu doit aussi être transmis à un compte Deliveroo. Ne pas présumer d'une intégration API. | Le parcours de redirection est indiqué dans l'US. La nature du transfert reste à confirmer avec le PO. |
-| Afficher les articles récents du blog Qwenta | Le dashboard doit présenter les trois derniers articles avec leur titre, leur image de couverture et leur lien ; la source des données n'est pas précisée. | Source d'articles Qwenta à confirmer | Déterminer si les articles seront fournis par une API, un flux ou un autre mécanisme avant de définir l'intégration. | La story Dashboard précise les informations à afficher, mais pas comment les récupérer. Voir les [questions pour le PO](questions-po.md). |
+| Accéder aux services externes | Les spécifications fonctionnelles demandent l'impression, les tarifs, Instagram et Deliveroo. | Liens configurés, sans API tierce | Le back-office Qwenta, la page des tarifs, Instagram et Deliveroo s'ouvrent par une adresse configurée. Instagram ajoute la génération d'images carrées. | Une redirection ne devient pas une intégration API. |
+| Préparer le partage du menu sur Instagram | Les spécifications fonctionnelles demandent le partage sur Instagram. La story demande des images carrées, puis une redirection. | Images carrées, puis redirection | Capturer l'aperçu en images carrées avec `html-to-image`, proposer le téléchargement, puis ouvrir Instagram. | Le partage est fait par le restaurateur. Aucune publication via l'API Meta. |
+| Diffuser le menu sur Deliveroo | Les spécifications fonctionnelles demandent de diffuser le menu sur Deliveroo. | Redirection vers Deliveroo | Ouvrir Deliveroo depuis le menu. Aucune donnée du menu n'est envoyée. | La diffusion demandée est un accès à Deliveroo, pas une Menu API. |
+| Afficher les articles récents du blog Qwenta | Le dashboard présente les trois derniers articles, avec titre, image de couverture et lien. | Lecture serveur d'un flux configuré | Une route Express lit le flux du blog Qwenta et renvoie au plus trois articles. Le front affiche le résultat. | L'écran reste le même si l'adresse du flux change. |
 
 ### Partage du menu sur Instagram
 
-**Éléments indiqués dans l'US :** des images carrées du menu sont générées et le restaurateur est redirigé vers son compte Instagram.
+**Parcours retenu :** des images carrées sont générées depuis l'aperçu, le restaurateur peut les télécharger, puis l'application ouvre Instagram.
 
-**En attente d'échange avec le PO :** la story comporte la remarque « Quelle connexion avec Instagram ? ». Le mode de transfert et le nombre d'images à générer restent à préciser. Voir les [questions pour le PO](questions-po.md).
-
-**Piste technique à prototyper :** réaliser une mise en page HTML/CSS pour les images carrées, puis convertir le rendu avec `html-to-image`. Cloudinary pourra héberger et optimiser les fichiers. Tester les coupures, la lisibilité, les polices, les images et les dimensions avant de confirmer le parcours. La redirection et le mode de partage restent à clarifier avec le PO.
+**Piste technique :** mise en page HTML/CSS de l'aperçu, conversion avec `html-to-image`, recadrage carré, puis lien vers Instagram. Cloudinary n'est utilisé que si une image doit être conservée.
 
 ## II. Liens avec le back-end
 
-La stack proposée utilise JavaScript, Vue.js 3 et Vite côté client, puis Node.js, Express et PostgreSQL côté serveur. Les choix détaillés ci-dessous traduisent les tickets K01 à K30 ; les points indiqués comme à confirmer ne constituent pas encore un contrat d'implémentation validé.
+La stack proposée utilise JavaScript, Vue.js 3 et Vite côté client, puis Node.js, Express et PostgreSQL côté serveur. Les choix détaillés ci-dessous traduisent les tickets K01 à K43. Les points indiqués comme à confirmer ne constituent pas encore un contrat d'implémentation validé.
 
 ### Organisation de l'application
 
@@ -139,17 +139,17 @@ Le formulaire Vue sélectionne un fichier local, puis le client l'envoie à Expr
 
 ## III. Préconisations concernant le domaine et l'hébergement
 
-- **Nom de domaine :** à définir avec le PO.
+- **Nom de domaine :** sous-domaine de Qwenta, en cours de validation dans les spécifications fonctionnelles.
 - **Hébergement du front-end, de l'API et de PostgreSQL :** à choisir selon le budget, les besoins de déploiement et les offres disponibles.
-- **Adresses e-mail :** choisir un service d'envoi pour les e-mails d'authentification, de confirmation et de contact prévus par les US. L'URL du back-office de Qwenta et celle de sa page tarifs sont à confirmer.
-- **Configuration des services externes :** garder les URL hors des composants Vue. Prévoir des variables publiques Vite, par exemple `VITE_QWENTA_PRINT_URL`, `VITE_QWENTA_PRICING_URL`, `VITE_INSTAGRAM_URL` et `VITE_DELIVEROO_URL`, puis les documenter dans un fichier d'exemple sans identifiants ni secrets. Ces variables sont intégrées au client et visibles dans le navigateur : elles ne doivent contenir aucun secret. Confirmer les destinations avec le PO ; l'URL du service de commande d'impression doit être fournie par Qwenta.
-- **Nature des parcours :** la commande d'impression, les tarifs et les accès Instagram/Deliveroo sont des liens ou redirections, pas des intégrations API selon les critères connus. Instagram nécessite en plus de générer des images carrées ; le mode de transfert vers Instagram et l'éventuel échange de données avec Deliveroo restent à clarifier avec le PO. La source et le mode de récupération des trois derniers articles du blog Qwenta sont également à définir.
+- **Adresses e-mail :** choisir un service d'envoi pour les e-mails d'authentification et de contact prévus par les stories.
+- **Configuration des services externes :** garder les URL hors des composants Vue. Prévoir des variables publiques Vite, par exemple `VITE_QWENTA_PRINT_URL`, `VITE_QWENTA_PRICING_URL`, `VITE_INSTAGRAM_URL` et `VITE_DELIVEROO_URL`, puis les documenter dans un fichier d'exemple sans identifiants ni secrets. Ces variables sont intégrées au client et visibles dans le navigateur : elles ne doivent contenir aucun secret.
+- **Nature des parcours :** la commande d'impression, les tarifs, Instagram et Deliveroo sont des liens ou des redirections. Instagram demande en plus des images carrées du menu. Deliveroo ouvre la diffusion du menu. Aucune API Instagram ou Deliveroo n'est prévue.
 
 ## IV. Accessibilité
 
-- **Objectif d'accessibilité :** viser les recommandations WCAG 2.2 niveau AA, à confirmer avec le PO ; prévoir navigation au clavier, libellés de formulaire, contrastes suffisants et alternatives textuelles.
-- **Compatibilité navigateur :** tester les versions récentes de Chrome, Firefox, Safari et Edge.
-- **Types d'appareils :** interface responsive à tester sur ordinateur, tablette et mobile.
+- **Objectif d'accessibilité :** navigation au clavier et lecture par un lecteur d'écran, comme le demandent les spécifications fonctionnelles. Prévoir des libellés de formulaire, des contrastes suffisants et des alternatives textuelles.
+- **Compatibilité navigateur :** dernières versions de Chrome, Safari et Firefox.
+- **Types d'appareils :** ordinateur uniquement. Aucune version mobile n'est à développer ni à prévoir.
 
 ## V. Recommandations en termes de sécurité
 
@@ -170,5 +170,43 @@ Le formulaire Vue sélectionne un fichier local, puis le client l'envoie à Expr
 - **Erreurs visibles :** distinguer les erreurs de validation, d'authentification, d'autorisation, de réseau, de base de données, de téléversement Cloudinary et de génération PDF. L'interface affiche un message compréhensible, conserve les données locales utiles lors d'un échec et permet une nouvelle tentative lorsque c'est pertinent ; elle ne doit pas présenter une opération échouée comme réussie.
 - **Logs :** journaliser côté serveur le contexte technique nécessaire au diagnostic, sans adresse e-mail complète si elle n'est pas nécessaire, jeton d'authentification, contenu sensible, fichier téléversé ou secret de configuration.
 - **Vérifications essentielles :** tester les formulaires et validations ; les parcours d'inscription, connexion, jeton expiré/réutilisé et déconnexion ; les refus d'accès entre deux comptes ; la création, lecture, mise à jour et suppression des menus ; la validation et l'échec d'upload ; les états de chargement, vide et erreur côté client.
-- **Vérifications du PDF et des liens :** tester un menu court et long, avec et sans images, les polices et couleurs sélectionnées, les coupures de page et l'ouverture du fichier dans un lecteur PDF. Vérifier séparément que les liens ouvrent les destinations configurées sans casser la page courante ; les URL officielles et le partage Instagram/Deliveroo restent à valider avec le PO.
+- **Vérifications du PDF et des liens :** tester un menu court et long, avec et sans images, les polices et couleurs sélectionnées, les coupures de page et l'ouverture du fichier dans un lecteur PDF. Vérifier séparément que les liens d'impression, de tarifs, d'Instagram et de Deliveroo ouvrent leur destination sans remplacer la page courante.
 - **Niveaux de test :** utiliser des tests unitaires pour les validations et règles métier, des tests d'intégration pour les routes et l'accès à une base PostgreSQL de test et à Cloudinary mocké ou de test, puis des vérifications de bout en bout des parcours prioritaires dans le navigateur. Les choix d'outillage de test restent à confirmer lors de l'initialisation du projet.
+
+## VII. User stories P2 et P3
+
+Les tickets K01 à K30 couvrent les critères P1. Les stories ci-dessous font partie du périmètre des spécifications fonctionnelles. Le découpage en tâches est dans le Kanban, cartes K31 à K43.
+
+La méthode est la même que pour le P1 : lire le besoin, choisir la solution la plus petite qui y répond, la justifier, puis la découper en carte front et, seulement s'il y a un travail serveur, en carte back.
+
+### Informations légales — P2 — K31
+
+Le visiteur consulte les mentions légales dans une modale et voit « Tous droits réservés » sur les pages. Le texte est un contenu du site, séparé du composant, et il n'est pas stocké en base.
+
+### Tarifs — P2 — K32
+
+Le restaurateur ouvre la page des tarifs de Qwenta dans un nouvel onglet. L'adresse vient d'une variable publique Vite, comme le lien d'impression de K30. Menu Maker n'affiche pas les prix lui-même.
+
+### Exportation Deliveroo — P2 — K33
+
+L'action ouvre Deliveroo dans un nouvel onglet. Aucune donnée du menu n'est envoyée. Les spécifications fonctionnelles demandent la diffusion, pas une transmission automatique vers un compte Deliveroo.
+
+### Partage sur Instagram — P2 — K34 et K35
+
+L'aperçu est capturé en images carrées avec `html-to-image`. Le restaurateur télécharge les fichiers, puis un lien ouvre Instagram. Il publie lui-même. Aucune API Meta. Cloudinary n'intervient que si une image doit être conservée.
+
+### Déconnexion — P2 — K36 et K37
+
+Un bouton de l'interface connectée appelle `POST /api/auth/logout`. Le serveur met fin à la session créée en K06, puis les routes privées refusent cette session. Effacer seulement l'écran ne suffit pas : c'est le serveur qui a ouvert la session, c'est lui qui la ferme. Le détail du cookie suit le mécanisme choisi pour la connexion.
+
+### Infos utilisateur — P2 — K38 et K39
+
+Le compte peut porter une adresse principale et des adresses secondaires. Une nouvelle adresse est confirmée avec un lien à usage unique, le même principe que K06. L'ancienne adresse principale reste active tant que le lien n'est pas confirmé. Il n'y a pas de mot de passe. La page compte distingue l'adresse confirmée et l'adresse en attente.
+
+### Dashboard — P2 — K40 et K41
+
+Après la connexion, une page regroupe les actions déjà prévues : créer ou reprendre un menu, diffuser, commander une impression. Un bloc montre au plus trois articles, avec le titre, l'image et le lien. Une route Express lit le flux du blog Qwenta et renvoie les trois derniers. Si le flux échoue, le dashboard reste utilisable.
+
+### Branding restaurateur — P3 — K42 et K43
+
+Le logo et les couleurs de base appartiennent au compte, pas à un menu. Le logo suit le flux déjà prévu pour la photo d'un plat : Express vérifie le fichier, Cloudinary le stocke, PostgreSQL ne garde que l'identifiant et l'URL. Le restaurateur choisit les couleurs, comme la couleur du texte du menu. L'aperçu les affiche après enregistrement.

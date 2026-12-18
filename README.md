@@ -29,13 +29,13 @@ Ce dépôt sert actuellement à préparer le projet : les besoins, les choix tec
 - **Cloudinary** : piste pour stocker et transformer les images ; PostgreSQL conserverait leurs références.
 - **html-to-image + jsPDF** : piste de prototypage pour générer les PDF, à valider notamment pour la qualité du rendu.
 
-Ces choix sont des propositions de travail, pas une stack définitivement validée. Les parcours Instagram et Deliveroo sont également à clarifier avec le PO : les User Stories mentionnent une redirection, mais ne confirment pas une intégration API.
+Ces choix sont des propositions de travail, pas une stack définitivement validée. Le périmètre fonctionnel vient des spécifications fonctionnelles : application sur ordinateur uniquement, export PDF, partage Instagram, diffusion Deliveroo et commande d'impression.
 
 ## Document de travail
 
 - [Kanban](kanban.md)
 - [Brouillon des spécifications techniques](specifications-techniques-modele.md)
-- [Questions pour le PO](questions-po.md)
+- [Décisions des spécifications fonctionnelles](specifications%20fonctionnelles.md)
 - [Sources](sources.md)
 - [Sources Feedly à importer (OPML)](feedly-sources.opml)
 

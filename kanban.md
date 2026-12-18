@@ -1,10 +1,10 @@
 # Kanban
 
-Découper chaque User Story en tâches techniques décrivant le « comment » du point de vue développeur. Le tableau doit contenir 30 tickets au total, répartis dans les quatre colonnes ci-dessous. Une section visuelle ne correspond donc pas automatiquement à une carte.
+Découper chaque User Story en tâches techniques décrivant le « comment » du point de vue développeur. Le tableau couvre l'ensemble du périmètre : K01 à K30 pour les critères P1, K31 à K41 pour les stories P2, K42 et K43 pour la story P3. Les cartes sont réparties dans les quatre colonnes ci-dessous. Une section visuelle ne correspond donc pas automatiquement à une carte.
 
 ## À faire
 
-Les 30 tickets ci-dessous découlent des critères d'acceptation P1 consultés. Ils ne supposent pas de nouvelle fonctionnalité. Estimations Fibonacci initiales à recalibrer par l'équipe ; attribution provisoire à Jérémy Roussel, auteur du document.
+K01 à K30 découlent des critères d'acceptation P1. K31 à K43 découpent les stories P2 et P3 avec la même structure. Le périmètre vient des spécifications fonctionnelles. L'application est prévue pour l'ordinateur uniquement. Estimations Fibonacci initiales à recalibrer par l'équipe ; attribution provisoire à Jérémy Roussel, auteur du document.
 
 ### K01 — Initialiser l'application Vue 3
 
@@ -150,7 +150,7 @@ Définir et mettre en place le schéma relationnel PostgreSQL pour les comptes, 
 - [ ] Les tables `users`, `auth_tokens`, `menus`, `categories` et `dishes` ainsi que leurs colonnes, types SQL et clés étrangères sont définis et documentés.
 - [ ] Chaque ligne de `menus` possède un identifiant de propriétaire (`owner_id`) référençant `users.id` et une date de création ; un index permet de retrouver les menus d'un propriétaire.
 - [ ] Un menu peut contenir plusieurs catégories, et chaque catégorie plusieurs plats, au moyen de relations par clés étrangères.
-- [ ] Chaque plat contient les champs `name`, `price` et `description`, et peut avoir une référence à sa photo hébergée sur Cloudinary ; le caractère facultatif de la photo reste à confirmer par le PO (question P1-06).
+- [ ] Chaque plat contient les champs `name`, `price` et `description`, et peut avoir une référence à sa photo hébergée sur Cloudinary. La photo n'est pas obligatoire.
 - [ ] Les champs obligatoires, types, contraintes et règles de validation sont documentés et appliqués aux tables.
 - [ ] Les clés étrangères empêchent les catégories ou plats orphelins ; la suppression d'un menu entraîne celle de ses catégories et plats associés.
 - [ ] Un exemple de menu valide satisfait les contraintes ; un enregistrement incomplet ou dont le prix est invalide est refusé.
@@ -332,8 +332,7 @@ Développer la page d'accueil publique de Qwenta avec Vue.js. Présenter la bann
 - [ ] Étant donné un visiteur non connecté, lorsque la page d'accueil est ouverte, alors la landing page est accessible sans redirection vers la connexion.
 - [ ] La page contient une bannière, une section consacrée à la personnalisation du menu et une section présentant les explications étape par étape.
 - [ ] Le contenu et l'ordre des trois sections correspondent à la maquette Figma.
-- [ ] Étant donné un écran d'ordinateur ou mobile, lorsque la page est consultée, alors les trois sections restent lisibles et leur mise en page s'adapte à la largeur de l'écran.
-- [ ] À une largeur de viewport de 320 px ou plus, aucun débordement horizontal ne gêne la consultation.
+- [ ] Étant donné un écran d'ordinateur, lorsque la page est consultée, alors les trois sections restent lisibles, conformément à la maquette desktop.
 
 ### Sous-tâches
 
@@ -342,14 +341,14 @@ Développer la page d'accueil publique de Qwenta avec Vue.js. Présenter la bann
 - [ ] Développer la section bannière selon la maquette.
 - [ ] Développer la section sur la personnalisation du menu.
 - [ ] Développer la section des explications étape par étape.
-- [ ] Mettre en forme les sections avec CSS responsive.
-- [ ] Vérifier l'accès sans authentification et l'affichage aux formats ordinateur et mobile, notamment à 320 px.
+- [ ] Mettre en forme les sections pour la maquette ordinateur.
+- [ ] Vérifier l'accès sans authentification et l'affichage sur ordinateur.
 
 ### Spécifications techniques
 
 - **Outils ou librairies :** Vue.js 3, JavaScript, HTML et CSS.
 - **Composant, endpoint API ou données :** vue de landing page et composants dédiés à ses sections ; aucune API métier requise par ce ticket.
-- **Contraintes :** page publique sans authentification ; mise en page responsive ; respecter le contenu et l'ordre de la maquette Figma.
+- **Contraintes :** page publique sans authentification ; ordinateur uniquement, pas de version mobile ; respecter le contenu et l'ordre de la maquette Figma.
 - **Référence visuelle :** [Maquette Figma — landing page](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 
 ### K09 — Créer la modale de nouvelle catégorie
@@ -376,7 +375,7 @@ Créer une modale Vue.js qui permet au restaurateur de saisir et valider le nom 
 - [ ] La modale présente un champ clairement libellé permettant de saisir le nom de la catégorie et des actions pour valider ou annuler.
 - [ ] Étant donné un champ vide ou ne contenant que des espaces, lorsque le restaurateur tente de valider, alors la validation est refusée et un message lui indique de saisir un nom.
 - [ ] Étant donné un nom de catégorie non vide, lorsque le restaurateur valide, alors la modale transmet au composant parent le nom sans espaces superflus et se ferme.
-- [ ] Étant donné la modale ouverte, lorsque le restaurateur l'utilise sur un écran mobile ou au clavier, alors le champ et les actions restent accessibles et utilisables conformément à la maquette.
+- [ ] Étant donné la modale ouverte, lorsque le restaurateur l'utilise au clavier, alors le champ et les actions restent accessibles et utilisables conformément à la maquette.
 - [ ] L'annulation ou la fermeture de la modale ne transmet pas de catégorie au composant parent.
 
 ### Sous-tâches
@@ -386,13 +385,13 @@ Créer une modale Vue.js qui permet au restaurateur de saisir et valider le nom 
 - [ ] Ajouter le champ de nom avec son libellé et la validation d'une saisie non vide.
 - [ ] Implémenter les actions de validation, d'annulation et de fermeture.
 - [ ] Transmettre le nom validé et nettoyé au composant parent sans appeler l'API.
-- [ ] Adapter la modale aux petits écrans et vérifier l'utilisation au clavier.
+- [ ] Vérifier l'utilisation de la modale au clavier sur la maquette ordinateur.
 
 ### Spécifications techniques
 
 - **Outils ou librairies :** Vue.js 3, JavaScript, HTML et CSS.
 - **Composant, endpoint API ou données :** composant réutilisable de modale ; transmettre au parent le nom de catégorie validé.
-- **Contraintes :** mise en page utilisable sur mobile et desktop ; ne pas enregistrer la catégorie ni appeler l'API dans ce ticket.
+- **Contraintes :** maquette ordinateur ; ne pas enregistrer la catégorie ni appeler l'API dans ce ticket.
 - **Référence visuelle :** [Maquette Figma — création de menu](https://www.figma.com/file/Q6NEUPqwz1U3HFaCaVoF7N/Desktop?node-id=0%3A1).
 
 ### K10 — Enregistrer une catégorie dans l'API
@@ -1349,6 +1348,507 @@ Ajouter sur la page d'accueil un encart permettant au restaurateur d'accéder au
 - **Configuration :** utiliser une variable publique Vite, par exemple `VITE_QWENTA_PRINT_URL`, documentée pour le développement et le déploiement. La valeur définitive dépend de l'URL officielle communiquée par Qwenta.
 - **Sécurité :** utiliser `target="_blank"` et `rel="noopener noreferrer"` pour le lien externe.
 - **Contraintes :** ne pas coder en dur une URL provisoire dans le composant ni présumer de la destination du service ; une variable Vite est exposée au navigateur et ne doit contenir aucun secret.
+
+### K31 — Afficher les mentions légales
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 3
+- **Priorité :** P2 — Informations légales.
+- **Dépendances :** K01 — Initialiser l'application Vue 3.
+- **Maquette :** Sans objet — contenu fourni par Qwenta.
+- **User story d'origine :** Informations légales (P2).
+
+### User story
+
+En tant que visiteur, je veux consulter les mentions légales et voir « Tous droits réservés » sur les pages, afin de connaître l'éditeur du service.
+
+### Description
+
+Ajouter la mention « Tous droits réservés » dans le pied de page commun, et une modale qui affiche les mentions légales. Le texte n'est pas écrit dans le composant Vue : il est lu depuis un contenu du site.
+
+### Critères d'acceptation
+
+- [ ] Étant donné une page de l'application, lorsque elle s'affiche, alors « Tous droits réservés » est visible sans action supplémentaire.
+- [ ] Étant donné le lien des mentions légales, lorsque le visiteur l'active, alors une modale affiche le texte fourni, sans quitter la page.
+- [ ] Le texte juridique peut être remplacé sans modifier la logique du composant.
+- [ ] Tant que Qwenta n'a pas fourni le texte définitif, la modale ne présente pas un texte inventé comme officiel.
+- [ ] La modale se ferme au clavier et le focus revient à l'élément qui l'a ouverte.
+
+### Sous-tâches
+
+- [ ] Ajouter la mention fixe dans le pied de page du layout.
+- [ ] Créer la modale et le lien qui l'ouvre.
+- [ ] Charger le texte depuis un contenu séparé du composant.
+- [ ] Prévoir l'emplacement du texte définitif envoyé par Qwenta.
+- [ ] Vérifier l'ouverture, la fermeture et le retour du focus au clavier.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, HTML et CSS.
+- **Composant, endpoint API ou données :** pied de page commun et modale ; aucun endpoint. Le texte est un contenu statique versionné, pas une donnée PostgreSQL.
+- **Contraintes :** la modale est utilisable au clavier ; ne pas inventer le texte juridique définitif.
+- **Document technique :** spécifications fonctionnelles, mentions légales.
+
+### K32 — Ajouter le lien vers les tarifs Qwenta
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 2
+- **Priorité :** P2 — Tarifs.
+- **Dépendances :** K01, K08.
+- **Maquette :** Page d'accueil, même principe que le lien d'impression.
+- **User story d'origine :** Tarifs (P2).
+
+### User story
+
+En tant que restaurateur, je veux ouvrir la page des tarifs de Qwenta, afin de consulter les prix du service.
+
+### Description
+
+Ajouter un lien vers la page des tarifs, ouvert dans un nouvel onglet. L'adresse vient de la configuration, comme pour la commande d'impression (K30). Menu Maker n'affiche pas lui-même les prix.
+
+### Critères d'acceptation
+
+- [ ] Le lien est visible et son libellé indique qu'il mène aux tarifs Qwenta.
+- [ ] Le clic ouvre la destination dans un nouvel onglet, sans remplacer l'application.
+- [ ] L'adresse est lue depuis la configuration et n'est pas écrite dans le composant.
+- [ ] Le lien utilise `target="_blank"` et `rel="noopener noreferrer"`.
+- [ ] Aucune URL fictive n'est présentée comme la page officielle tant que Qwenta ne l'a pas communiquée.
+
+### Sous-tâches
+
+- [ ] Ajouter le lien sur la page prévue par la maquette.
+- [ ] Lire l'URL depuis une variable publique Vite, par exemple `VITE_QWENTA_PRICING_URL`.
+- [ ] Documenter la variable.
+- [ ] Vérifier l'ouverture dans un nouvel onglet une fois l'URL officielle connue.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3 et Vite.
+- **Composant, endpoint API ou données :** lien externe ; aucune API applicative. Les tarifs restent sur le site de Qwenta.
+- **Sécurité :** `target="_blank"` et `rel="noopener noreferrer"` ; la variable Vite ne contient aucun secret.
+- **Document technique :** spécifications fonctionnelles, page des tarifs.
+
+### K33 — Rediriger vers Deliveroo
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 2
+- **Priorité :** P2 — Exportation Deliveroo.
+- **Dépendances :** K17 — Afficher l'aperçu du menu courant.
+- **Maquette :** Parcours de diffusion du menu.
+- **User story d'origine :** Exportation Deliveroo (P2).
+
+### User story
+
+En tant que restaurateur, je veux accéder à Deliveroo depuis mon menu, afin de le diffuser sur cette plateforme.
+
+### Description
+
+Ajouter une action qui ouvre Deliveroo dans un nouvel onglet. C'est une redirection : aucune donnée du menu n'est envoyée.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un menu en cours, lorsque le restaurateur choisit Deliveroo, alors le service configuré s'ouvre dans un nouvel onglet.
+- [ ] Aucune donnée du menu n'est envoyée à Deliveroo par cette tâche.
+- [ ] L'adresse provient de la configuration et utilise `rel="noopener noreferrer"`.
+- [ ] Aucune intégration à la Menu API Deliveroo n'est mise en place.
+
+### Sous-tâches
+
+- [ ] Ajouter l'action Deliveroo sur le parcours de diffusion.
+- [ ] Lire l'URL depuis la configuration publique.
+- [ ] Vérifier qu'aucun appel réseau ne transmet le contenu du menu.
+- [ ] Vérifier que le clic ouvre Deliveroo sans envoyer le contenu du menu.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3.
+- **Composant, endpoint API ou données :** action de redirection ; pas d'endpoint Menu Maker, pas d'appel à la Menu API Deliveroo.
+- **Contraintes :** ne pas coder en dur une URL provisoire comme destination officielle.
+- **Document technique :** [Deliveroo — Menu API](https://api-docs.deliveroo.com/docs/menu-api-overview), consultée pour écarter l'intégration tant qu'elle n'est pas demandée.
+
+### K34 — Générer les images carrées du menu
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 5
+- **Priorité :** P2 — Partage sur Instagram.
+- **Dépendances :** K17, K20.
+- **Maquette :** Aperçu du menu.
+- **User story d'origine :** Partage sur Instagram (P2).
+
+### User story
+
+En tant que restaurateur, je veux obtenir des images carrées de mon menu, afin de les publier sur Instagram.
+
+### Description
+
+Produire des visuels carrés à partir de l'aperçu du menu. Capturer le rendu HTML avec `html-to-image`, puis recadrer au format carré. Le restaurateur peut télécharger les fichiers. Le téléchargement local suffit pour le partage.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un menu affiché dans l'aperçu, lorsque la génération est demandée, alors au moins une image carrée est produite à partir du contenu du menu, sans les contrôles de l'éditeur.
+- [ ] L'image reprend les plats visibles, la typographie et la couleur sélectionnées.
+- [ ] Le restaurateur peut télécharger le fichier généré.
+- [ ] Si la capture échoue, un message l'indique et aucun fichier incomplet n'est présenté comme réussi.
+- [ ] Chaque image produite est carrée et téléchargeable.
+
+### Sous-tâches
+
+- [ ] Isoler la zone d'aperçu à capturer.
+- [ ] Prototyper la capture avec `html-to-image` et un recadrage carré.
+- [ ] Proposer le téléchargement du fichier.
+- [ ] Signaler l'échec de capture sans fichier trompeur.
+- [ ] Vérifier que les fichiers téléchargés sont carrés.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3, `html-to-image`. Cloudinary seulement si la conservation des fichiers est demandée.
+- **Composant, endpoint API ou données :** action sur l'écran d'aperçu ; pas d'API Instagram.
+- **Contraintes :** ne pas capturer les boutons de l'éditeur ; piste à évaluer, comme pour le PDF.
+- **Document technique :** [html-to-image](https://github.com/bubkoo/html-to-image). Les spécifications fonctionnelles demandent le partage sur Instagram.
+
+### K35 — Rediriger vers Instagram après les images
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 2
+- **Priorité :** P2 — Partage sur Instagram.
+- **Dépendances :** K34.
+- **Maquette :** Parcours de partage.
+- **User story d'origine :** Partage sur Instagram (P2).
+
+### User story
+
+En tant que restaurateur, je veux être redirigé vers Instagram après avoir préparé mes images, afin de publier mon menu moi-même.
+
+### Description
+
+Après la génération des images, proposer un lien vers Instagram. Le restaurateur publie lui-même. Aucune API Meta.
+
+### Critères d'acceptation
+
+- [ ] Étant donné les images générées, lorsque le restaurateur continue, alors Instagram s'ouvre dans un nouvel onglet.
+- [ ] L'application n'envoie pas les images à l'API Instagram.
+- [ ] Le lien utilise `rel="noopener noreferrer"`.
+- [ ] Le parcours indique que le restaurateur publie lui-même.
+
+### Sous-tâches
+
+- [ ] Ajouter l'action « Continuer sur Instagram » après K34.
+- [ ] Ouvrir la destination configurée dans un nouvel onglet.
+- [ ] Vérifier qu'aucun jeton Meta n'est présent dans le client.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3.
+- **Composant, endpoint API ou données :** lien externe ; pas d'API Meta.
+- **Contraintes :** ne pas stocker de secret Instagram dans le front.
+- **Document technique :** [Content Publishing — Instagram Platform](https://developers.facebook.com/docs/instagram-platform/content-publishing/), consultée pour écarter la publication directe.
+
+### K36 — Ajouter l'action de déconnexion
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 2
+- **Priorité :** P2 — Déconnexion.
+- **Dépendances :** K07, K37.
+- **Maquette :** Interface connectée.
+- **User story d'origine :** Déconnexion (P2).
+
+### User story
+
+En tant que restaurateur connecté, je veux me déconnecter, afin de quitter mon compte sur cet appareil.
+
+### Description
+
+Ajouter une action visible dans l'interface authentifiée. Elle appelle la route de déconnexion puis ramène le restaurateur sur la page publique. Elle ne se contente pas de masquer les écrans privés.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un restaurateur connecté, lorsque il active « Se déconnecter », alors l'application appelle `POST /api/auth/logout`.
+- [ ] Après une réponse réussie, les écrans privés ne sont plus accessibles sans une nouvelle connexion.
+- [ ] En cas d'échec réseau, la session n'est pas présentée comme fermée.
+
+### Sous-tâches
+
+- [ ] Placer l'action dans l'interface connectée.
+- [ ] Appeler la route K37.
+- [ ] Rediriger vers la page publique seulement après succès.
+- [ ] Vérifier qu'un rafraîchissement ne réaffiche pas le dashboard.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3.
+- **Composant, endpoint API ou données :** action d'interface ; `POST /api/auth/logout`.
+- **Contraintes :** ne pas considérer la déconnexion réussie si la requête échoue.
+- **Document technique :** section authentification des spécifications techniques.
+
+### K37 — Invalider la session côté serveur
+
+- **Développeur :** Jérémy Roussel — Back-end
+- **Story Points :** 3
+- **Priorité :** P2 — Déconnexion.
+- **Dépendances :** K06 — Implémenter le parcours d'authentification par e-mail.
+- **Maquette :** Sans objet — API.
+- **User story d'origine :** Déconnexion (P2).
+
+### User story
+
+En tant que restaurateur connecté, je veux que le serveur oublie ma session, afin qu'un autre utilisateur de l'appareil ne retrouve pas mon compte.
+
+### Description
+
+Exposer `POST /api/auth/logout`. La route met fin à la session créée lors de la connexion. Le mécanisme suit celui retenu dans K06 : si la session est un cookie, le cookie est effacé avec les mêmes attributs de sécurité. Les routes privées refusent ensuite les requêtes de cette session.
+
+### Critères d'acceptation
+
+- [ ] Étant donné une session valide, lorsque `POST /api/auth/logout` est appelé, alors la session ne permet plus d'accéder aux routes privées.
+- [ ] Une seconde déconnexion ne provoque pas d'erreur serveur.
+- [ ] Le jeton ou l'identifiant de session n'est pas écrit dans les logs.
+- [ ] Le client ne peut pas déclarer lui-même qu'une session est close sans passer par cette route.
+
+### Sous-tâches
+
+- [ ] Ajouter la route sur le routeur Express.
+- [ ] Invalider la session selon le mécanisme choisi en K06.
+- [ ] Vérifier le refus d'une route privée après déconnexion.
+- [ ] Vérifier qu'aucun secret n'est journalisé.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Node.js, Express.
+- **Composant, endpoint API ou données :** `POST /api/auth/logout`.
+- **Contraintes :** la fermeture est décidée par le serveur ; même politique de cookie que la connexion si ce mécanisme est retenu.
+- **Document technique :** [Express — Production Best Practices: Security](https://expressjs.com/en/advanced/best-practice-security/).
+
+### K38 — Enregistrer les adresses e-mail du compte
+
+- **Développeur :** Jérémy Roussel — Back-end
+- **Story Points :** 5
+- **Priorité :** P2 — Infos utilisateur.
+- **Dépendances :** K04, K06.
+- **Maquette :** Sans objet — données.
+- **User story d'origine :** Infos utilisateur (P2).
+
+### User story
+
+En tant que restaurateur, je veux ajouter une adresse e-mail et changer mon adresse principale, afin de garder l'accès à mon compte.
+
+### Description
+
+Étendre le modèle du compte avec les adresses du restaurateur. L'adresse principale reste unique. Une adresse ajoutée ou une nouvelle adresse principale n'est confirmée qu'après un lien à usage unique, le même principe que K06.
+
+### Critères d'acceptation
+
+- [ ] Une table ou des colonnes distinguent l'adresse principale des adresses secondaires et leur état vérifié.
+- [ ] Deux comptes ne peuvent pas avoir la même adresse normalisée.
+- [ ] Étant donné une demande de changement d'adresse principale, lorsque le lien n'a pas été confirmé, alors l'ancienne adresse principale reste active.
+- [ ] Seule l'empreinte du lien est stockée, comme pour K06.
+- [ ] Une adresse non confirmée ne remplace pas l'adresse principale.
+
+### Sous-tâches
+
+- [ ] Définir le stockage des adresses liées à `users`.
+- [ ] Ajouter les routes d'ajout et de confirmation.
+- [ ] Réutiliser le jeton à usage unique de K06.
+- [ ] Refuser une adresse déjà utilisée par un autre compte.
+- [ ] Tester qu'un lien expiré ne change pas l'adresse principale.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** PostgreSQL, Express, `pg`.
+- **Composant, endpoint API ou données :** adresses liées à `users` ; routes authentifiées sous le compte courant. Le serveur déduit le propriétaire de la session.
+- **Contraintes :** ne pas remplacer l'adresse principale avant confirmation ; ne pas journaliser le jeton.
+- **Document technique :** spécifications techniques, section authentification.
+
+### K39 — Afficher la page des informations du compte
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 3
+- **Priorité :** P2 — Infos utilisateur.
+- **Dépendances :** K38.
+- **Maquette :** Espace compte.
+- **User story d'origine :** Infos utilisateur (P2).
+
+### User story
+
+En tant que restaurateur, je veux voir et modifier les adresses e-mail de mon compte, afin de savoir laquelle sert à me connecter.
+
+### Description
+
+Page authentifiée qui liste l'adresse principale et les adresses secondaires, et qui envoie les demandes prévues par K38. Elle affiche l'état « en attente de confirmation » sans prétendre que le changement est déjà fait.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un restaurateur connecté, lorsque il ouvre la page, alors il voit son adresse principale.
+- [ ] Il peut saisir une nouvelle adresse et envoyer la demande.
+- [ ] Une adresse en attente n'est pas affichée comme principale.
+- [ ] Les erreurs de l'API sont affichées sans effacer la saisie.
+
+### Sous-tâches
+
+- [ ] Créer la vue compte.
+- [ ] Afficher les adresses renvoyées par K38.
+- [ ] Envoyer le formulaire d'ajout ou de changement.
+- [ ] Distinguer visuellement l'adresse confirmée et l'adresse en attente.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3.
+- **Composant, endpoint API ou données :** vue compte ; routes de K38.
+- **Contraintes :** page accessible seulement avec une session valide.
+- **Document technique :** section authentification des spécifications techniques.
+
+### K40 — Construire la page dashboard
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 5
+- **Priorité :** P2 — Dashboard.
+- **Dépendances :** K07, K23, K41.
+- **Maquette :** Dashboard après connexion.
+- **User story d'origine :** Dashboard (P2).
+
+### User story
+
+En tant que restaurateur connecté, je veux retrouver sur un seul écran les actions de création, de diffusion et d'impression, ainsi que les trois derniers articles du blog Qwenta.
+
+### Description
+
+Page d'accueil de l'espace connecté. Elle regroupe les accès déjà prévus par les autres cartes : créer ou reprendre un menu, partager, commander une impression. Elle réserve un emplacement aux trois articles fournis par K41. Si les articles ne sont pas disponibles, le reste du dashboard reste utilisable.
+
+### Critères d'acceptation
+
+- [ ] Étant donné un restaurateur connecté, lorsque il arrive après la connexion, alors le dashboard s'affiche.
+- [ ] Les actions de création, de diffusion et d'impression sont présentes et mènent aux parcours correspondants.
+- [ ] L'emplacement des articles affiche au plus trois entrées, avec titre, image et lien lorsque K41 les fournit.
+- [ ] Si les articles échouent, un message le dit et les autres actions restent disponibles.
+- [ ] Un visiteur non connecté n'accède pas à cette page.
+
+### Sous-tâches
+
+- [ ] Créer la vue dashboard et sa garde de session.
+- [ ] Relier les actions aux parcours existants.
+- [ ] Afficher les trois articles renvoyés par K41.
+- [ ] Prévoir l'état vide et l'état d'erreur du bloc articles.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3.
+- **Composant, endpoint API ou données :** vue dashboard ; données d'articles via K41 ; menus via K23.
+- **Contraintes :** ne pas bloquer la page entière sur l'échec du blog.
+- **Document technique :** spécifications techniques, dashboard et articles du blog.
+
+### K41 — Fournir les trois derniers articles du blog
+
+- **Développeur :** Jérémy Roussel — Back-end
+- **Story Points :** 3
+- **Priorité :** P2 — Dashboard.
+- **Dépendances :** K02 — Initialiser l'API REST Express.
+- **Maquette :** Bloc articles du dashboard.
+- **User story d'origine :** Dashboard (P2).
+
+### User story
+
+En tant que restaurateur, je veux voir les trois derniers articles du blog Qwenta, afin d'ouvrir ceux qui m'intéressent.
+
+### Description
+
+Route authentifiée qui renvoie au plus trois articles : titre, image de couverture, lien. Elle lit le flux du blog Qwenta depuis la configuration serveur. Le front ne connaît pas cette adresse.
+
+### Critères d'acceptation
+
+- [ ] La route renvoie au plus trois articles, du plus récent au plus ancien, avec titre, image et lien lorsqu'ils existent.
+- [ ] L'URL de la source est une variable serveur, absente du bundle Vue.
+- [ ] Si la source ne répond pas, la route renvoie une erreur explicite sans inventer d'articles.
+- [ ] Le front n'appelle pas le blog directement.
+
+### Sous-tâches
+
+- [ ] Ajouter la route Express.
+- [ ] Lire la source configurée et ne garder que les trois premiers éléments utiles.
+- [ ] Normaliser titre, image et lien.
+- [ ] Documenter la variable qui contient l'adresse du flux.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Node.js, Express.
+- **Composant, endpoint API ou données :** route de lecture seule, par exemple `GET /api/blog/latest`.
+- **Contraintes :** délai de lecture limité ; ne pas faire échouer le serveur si le flux est indisponible.
+- **Document technique :** spécifications techniques, dashboard et articles du blog.
+
+### K42 — Enregistrer le logo et les couleurs de l'établissement
+
+- **Développeur :** Jérémy Roussel — Back-end
+- **Story Points :** 5
+- **Priorité :** P3 — Branding restaurateur.
+- **Dépendances :** K04, K16.
+- **Maquette :** Sans objet — données du compte.
+- **User story d'origine :** Branding restaurateur (P3).
+
+### User story
+
+En tant que restaurateur, je veux enregistrer le logo et les couleurs de base de mon établissement, afin de les retrouver sur mes menus.
+
+### Description
+
+Associer au compte un logo et des couleurs de base. Le logo suit le même flux que la photo de plat : Express vérifie le fichier, Cloudinary le stocke, PostgreSQL ne garde que l'identifiant et l'URL. Les couleurs sont enregistrées avec le compte, pas avec chaque menu. Le restaurateur les choisit, comme la couleur du texte.
+
+### Critères d'acceptation
+
+- [ ] Le compte peut référencer un logo Cloudinary sans stocker le fichier dans PostgreSQL.
+- [ ] Les couleurs de base sont enregistrées sur le compte et renvoyées avec lui.
+- [ ] Un téléversement refusé n'écrit aucune référence.
+- [ ] Un restaurateur ne peut pas modifier le logo d'un autre compte.
+- [ ] Un fichier image accepté pour une photo de plat est accepté pour le logo.
+
+### Sous-tâches
+
+- [ ] Ajouter les colonnes de branding liées au compte.
+- [ ] Ajouter la route de lecture et de mise à jour.
+- [ ] Réutiliser la vérification de fichier de K16 pour le logo.
+- [ ] Filtrer chaque écriture par le propriétaire de la session.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** PostgreSQL, Express, Cloudinary.
+- **Composant, endpoint API ou données :** données de branding sur le compte ; téléversement multipart du logo.
+- **Contraintes :** secrets Cloudinary uniquement côté serveur ; référence enregistrée seulement après succès.
+- **Document technique :** [Cloudinary — Upload](https://cloudinary.com/documentation/upload_images). Les spécifications fonctionnelles demandent l'enregistrement du logo.
+
+### K43 — Proposer le formulaire de branding
+
+- **Développeur :** Jérémy Roussel — Front-end
+- **Story Points :** 5
+- **Priorité :** P3 — Branding restaurateur.
+- **Dépendances :** K42, K17.
+- **Maquette :** Personnalisation de l'établissement.
+- **User story d'origine :** Branding restaurateur (P3).
+
+### User story
+
+En tant que restaurateur, je veux choisir le logo et les couleurs de base de mon établissement, afin de les voir sur l'aperçu de mon menu.
+
+### Description
+
+Formulaire authentifié : envoi du logo, choix des couleurs de base, enregistrement via K42, puis application sur l'aperçu. Le restaurateur peut remplacer ou retirer le logo.
+
+### Critères d'acceptation
+
+- [ ] Le restaurateur peut sélectionner un logo et des couleurs, puis enregistrer.
+- [ ] Après enregistrement, l'aperçu du menu montre le logo et les couleurs renvoyés par l'API.
+- [ ] Un fichier refusé affiche l'erreur de l'API et conserve le logo précédent.
+- [ ] Le formulaire n'est pas accessible sans session.
+
+### Sous-tâches
+
+- [ ] Créer le formulaire logo et couleurs.
+- [ ] Envoyer le fichier et les couleurs à K42.
+- [ ] Appliquer le résultat à l'aperçu K17.
+- [ ] Afficher l'erreur sans perdre le branding déjà enregistré.
+
+### Spécifications techniques
+
+- **Outils ou librairies :** Vue.js 3.
+- **Composant, endpoint API ou données :** formulaire de branding ; routes de K42.
+- **Contraintes :** ne pas envoyer le fichier à Cloudinary depuis le navigateur ; passer par Express.
+- **Document technique :** section images des spécifications techniques.
 
 ## En cours
 

@@ -125,7 +125,7 @@ function titleBlock(slide, eyebrow, title) {
   const items = [
     "Contexte du projet",
     "Aperçu de la maquette",
-    "Méthodologie utilisée",
+    "Méthodologie et sprint",
     "Tableau Kanban",
     "Spécifications techniques",
     "Veille technologique",
@@ -156,7 +156,7 @@ function titleBlock(slide, eyebrow, title) {
   s.addNotes(
     "Je garde le plan du modèle de soutenance.\n\n" +
       "D’abord le besoin de Qwenta et mon rôle. Ensuite la maquette, pour montrer ce que le restaurateur pourra faire. " +
-      "Puis la méthode : Agile, sprints courts, Kanban. Je m’arrête sur le tableau, parce que c’est là que le travail est découpé. " +
+      "Puis la méthode : Agile, sprints courts, Kanban. Je détaille un seul sprint, le premier, celui du socle technique. Je m’arrête ensuite sur le tableau. " +
       "Après, les choix techniques, avec un exemple simple : pourquoi PostgreSQL. " +
       "Puis la veille, sur Vue 3 et Cloudinary. Je conclus et j’ouvre les questions."
   );
@@ -316,7 +316,101 @@ function titleBlock(slide, eyebrow, title) {
     "J’ai organisé la préparation en Agile, avec des sprints courts plutôt qu’un gros planning figé.\n\n" +
       "Le Kanban sert à voir l’état de chaque tâche. L’intérêt, c’est de pouvoir avancer par petits morceaux, " +
       "vérifier que le morceau répond au besoin, et changer l’ordre si Qwenta précise quelque chose.\n\n" +
-      "Je ne détaille pas un cérémonial Scrum. L’outil concret, c’est le tableau, et le découpage des user stories en tâches techniques."
+      "Le sprint que je détaille ensuite n’a pas encore été joué. C’est l’organisation prévue pour démarrer le développement. " +
+      "L’outil du quotidien reste le tableau, et le découpage des user stories en tâches techniques."
+  );
+}
+
+// ── 6. Sprint 1 ─────────────────────────────────────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  titleBlock(s, "03   ·   SPRINT", "Sprint 1 — le socle");
+  s.addText("Une semaine. Objectif : l’application démarre, l’API répond, les tables existent.", {
+    x: 0.55, y: 1.28, w: 12.2, h: 0.38,
+    fontFace: SANS, fontSize: 18, color: C.soft, margin: 0,
+  });
+  const facts = [
+    ["Durée", "5 jours ouvrés. Planning le lundi, réalisation du mardi au jeudi, revue et rétrospective le vendredi."],
+    ["Tâches", "K01 Vue, K02 Express, K03 PostgreSQL, K04 le schéma. 13 points. K01 avance en parallèle des trois autres."],
+    ["Pourquoi celles-ci", "Aucune story métier ne peut commencer avant ce socle. K04 dépend de K03, qui dépend de K02."],
+  ];
+  facts.forEach((fact, i) => {
+    const y = 1.85 + i * 1.45;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x: 0.55, y, w: 12.23, h: 1.28,
+      fill: { color: C.card },
+      line: { color: C.line, width: 1 },
+      rectRadius: 0.08,
+    });
+    s.addText(fact[0], {
+      x: 0.8, y: y + 0.16, w: 11.7, h: 0.36,
+      fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
+    });
+    s.addText(fact[1], {
+      x: 0.8, y: y + 0.58, w: 11.7, h: 0.5,
+      fontFace: SANS, fontSize: 16, color: C.soft, margin: 0,
+    });
+  });
+  footer(s, 6);
+  s.addNotes(
+    "Ce sprint n’a pas été exécuté. Le développement n’a pas commencé. Je montre comment je le ferais tourner.\n\n" +
+      "Je l’ai choisi en partant des dépendances du Kanban. K02, K03 et K04 se suivent. K01, le projet Vue, ne dépend de rien : il peut avancer en même temps. " +
+      "Ensemble, 13 points, ça tient dans une semaine. Le but est vérifiable : npm run dev affiche l’application, l’API répond, les tables sont créées.\n\n" +
+      "Je ne décris pas les sprints suivants. Un seul suffit pour montrer la méthode."
+  );
+}
+
+// ── 7. Déroulement du sprint ────────────────────────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  titleBlock(s, "03   ·   SPRINT", "Déroulement et rôles");
+  const days = [
+    ["Lundi", "Sprint Planning", "1 heure. Le PO rappelle l’objectif. On retient K01 à K04 et on vérifie que la charge tient."],
+    ["Mardi — jeudi", "Daily Scrum", "15 minutes, chaque matin. Fini, prévu, blocage. Le reste de la journée est la réalisation."],
+    ["Vendredi", "Review, puis rétro", "Démo du socle. Ensuite 30 minutes : ce qui a ralenti, ce qu’on change au sprint suivant."],
+  ];
+  days.forEach((day, i) => {
+    const x = 0.55 + i * 4.15;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x, y: 1.85, w: 3.95, h: 2.55,
+      fill: { color: C.card },
+      line: { color: C.line, width: 1 },
+      rectRadius: 0.1,
+    });
+    s.addText(day[0], {
+      x: x + 0.22, y: 2.0, w: 3.5, h: 0.32,
+      fontFace: SANS, fontSize: 13, color: C.teal, margin: 0,
+    });
+    s.addText(day[1], {
+      x: x + 0.22, y: 2.38, w: 3.5, h: 0.7,
+      fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
+    });
+    s.addText(day[2], {
+      x: x + 0.22, y: 3.15, w: 3.5, h: 1.0,
+      fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
+    });
+  });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: 0.55, y: 4.6, w: 12.23, h: 1.85,
+    fill: { color: C.chip },
+    rectRadius: 0.08,
+  });
+  s.addText("Rôles sur cette équipe réduite", {
+    x: 0.8, y: 4.75, w: 11.7, h: 0.36,
+    fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
+  });
+  s.addText("Soufiane est le product owner : il porte le besoin de Qwenta. Je suis le développeur. J’anime aussi le planning, le daily et la rétrospective. Je n’invente pas un Scrum Master supplémentaire.", {
+    x: 0.8, y: 5.2, w: 11.7, h: 0.95,
+    fontFace: SANS, fontSize: 16, color: C.soft, margin: 0,
+  });
+  footer(s, 7);
+  s.addNotes(
+    "Les trois événements demandés sont là : Sprint Planning, Daily Scrum, Sprint Retrospective. La revue du vendredi montre le résultat au PO avant la rétrospective.\n\n" +
+      "Rôles : Soufiane, product owner. Moi, développeur. Comme l’équipe de réalisation est réduite à une personne, j’anime les événements. " +
+      "Je le dis tel quel. Je n’ajoute pas un collègue fictif.\n\n" +
+      "Si on me demande la différence avec le Kanban : le tableau porte les tâches de tout le projet. Le sprint est la tranche qu’on s’engage à finir dans la semaine."
   );
 }
 
@@ -341,7 +435,7 @@ function titleBlock(slide, eyebrow, title) {
     fontFace: SANS, fontSize: 16, color: C.ink, margin: 0,
   });
   const cols = [
-    ["À faire", "30 tâches"],
+    ["À faire", "K01 à K43"],
     ["En cours", "le travail démarré"],
     ["À tester", "à vérifier avant de clore"],
     ["Terminé", "critères validés"],
@@ -381,11 +475,12 @@ function titleBlock(slide, eyebrow, title) {
     ],
     { x: panelX, y: 5.58, w: 3.95, h: 0.32, margin: 0 }
   );
-  footer(s, 6);
+  footer(s, 8);
   s.addNotes(
     "Le tableau est public : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n\n" +
       "Quatre colonnes : À faire, En cours, À tester, Terminé. " +
-      "Aujourd’hui les 30 tâches sont dans À faire, parce que le développement n’a pas commencé. " +
+      "Les cartes vont de K01 à K43 : P1, puis P2, puis le branding P3. Elles sont dans À faire, parce que le développement n’a pas commencé. " +
+      "La capture à l’écran a été prise quand le tableau public ne montrait encore que les 30 cartes P1. Les cartes K31 à K43 sont dans le document Kanban. " +
       "À tester sert à vérifier la tâche avant de la considérer comme finie.\n\n" +
       "Chaque carte vient d’une user story. Elle décrit le comment, côté développeur. " +
       "On y trouve des critères d’acceptation, formulés en « étant donné, lorsque, alors », " +
@@ -471,7 +566,7 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.55, y: 5.7, w: 12.2, h: 0.4,
     fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
   });
-  footer(s, 7);
+  footer(s, 9);
   s.addNotes(
     "La stack proposée : Vue 3 et Vite pour l’interface, Node.js et Express pour l’API, PostgreSQL pour les données, Cloudinary pour les images.\n\n" +
       "Le choix à expliquer simplement, c’est la base. Les données sont relationnelles. " +
@@ -547,9 +642,12 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.55, y: 6.0, w: 12.2, h: 0.36,
     fontFace: SANS, fontSize: 15, color: C.ink, margin: 0,
   });
-  footer(s, 8);
+  footer(s, 10);
   s.addNotes(
-    "Deux axes. D’abord le framework d’interface. J’ai comparé Vue 3, React, et le JavaScript sans framework, " +
+    "Dans Feedly, les sources sont rangées en deux dossiers : Menu Maker, pour les technologies du projet, et Développement web général, pour les standards, l’accessibilité et la sécurité. " +
+      "Le livrable de veille doit montrer cinq captures par dossier, avec le nom du dossier et les flux visibles. " +
+      "Le premier PDF montrait le flux All, donc les deux axes n’apparaissaient pas.\n\n" +
+      "Sur le fond : d’abord le framework d’interface. J’ai comparé Vue 3, React, et le JavaScript sans framework, " +
       "sur des besoins concrets : lister des catégories, saisir plusieurs plats, mettre à jour l’aperçu. " +
       "J’ai retenu Vue 3 pour sa légèreté et sa documentation claire. La doc officielle recommande aussi Vite pour un nouveau projet.\n\n" +
       "Ensuite les images. Cloudinary gère l’import et les transformations. PostgreSQL ne stocke pas le fichier, seulement la référence. " +
@@ -568,7 +666,7 @@ function titleBlock(slide, eyebrow, title) {
   titleBlock(s, "07   ·   CONCLUSION", "Conclusion");
   const points = [
     ["01", "Besoin traduit", "Les besoins du client sont devenus des spécifications techniques claires."],
-    ["02", "Travail organisé", "Trente tâches sont prêtes sur un Kanban, avec critères d’acceptation et estimations."],
+    ["02", "Travail organisé", "Le Kanban couvre le P1, le P2 et le P3, avec critères d’acceptation et estimations."],
     ["03", "Solution réaliste", "La stack proposée est adaptée au projet, et elle reste à valider avec Qwenta."],
   ];
   points.forEach((p, i) => {
@@ -595,11 +693,11 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.8, y: 5.95, w: 11.75, h: 0.78,
     fontFace: FONT, fontSize: 20, italic: true, color: C.tealDeep, margin: 0, valign: "middle",
   });
-  footer(s, 9);
+  footer(s, 11);
   s.addNotes(
     "Trois points à retenir.\n\n" +
       "J’ai transformé le besoin de Qwenta en spécifications : ce que l’application doit faire, avec quelle stack, et comment les données s’organisent.\n\n" +
-      "J’ai organisé le travail. Trente tâches, toutes prêtes à être prises, avec une façon de vérifier qu’elles sont finies.\n\n" +
+      "J’ai organisé le travail. Les stories P1, P2 et P3 sont découpées en cartes, avec une façon de vérifier qu’elles sont finies.\n\n" +
       "La solution est réaliste pour ce projet. Elle n’est pas encore figée : quelques questions restent ouvertes avec le product owner, " +
       "par exemple le détail du partage Instagram et Deliveroo.\n\n" +
       "Je suis prêt pour les questions."
@@ -629,6 +727,7 @@ function titleBlock(slide, eyebrow, title) {
     "Je laisse la parole.\n\n" +
       "Points sur lesquels je peux revenir si on me le demande :\n" +
       "— le schéma PostgreSQL et la différence avec une base document ;\n" +
+      "— le sprint 1 : pourquoi K01 à K04, et le rôle de chacun ;\n" +
       "— un exemple de carte Kanban, de la user story jusqu’aux critères d’acceptation ;\n" +
       "— pourquoi Vue 3 plutôt que React pour l’aperçu en direct ;\n" +
       "— ce qui reste à confirmer avec le product owner.\n\n" +
