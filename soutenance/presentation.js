@@ -327,51 +327,73 @@ function titleBlock(slide, eyebrow, title) {
   const s = pres.addSlide();
   bg(s);
   titleBlock(s, "03   ·   SPRINT", "Sprint 1 — préparer le terrain");
-  s.addText("Avant de créer les menus, je mets en place une base fonctionnelle.", {
-    x: 0.55, y: 1.28, w: 12.2, h: 0.38,
-    fontFace: SANS, fontSize: 18, color: C.soft, margin: 0,
-  });
-  const steps = [
-    ["1. L’application", "K01-K02 : préparer la partie visible du site et le serveur."],
-    ["2. Les données", "K03-K04 : relier PostgreSQL et définir les premières tables."],
-    ["3. La connexion", "K05-K06 : créer le formulaire et le lien d’accès par e-mail."],
+
+  const facts = [
+    ["Objectif", "Une base fonctionnelle, avant de créer les menus."],
+    ["Durée", "Deux semaines. Prévision : le sprint n’a pas été réalisé."],
+    ["Tâches", "Six cartes retenues, estimées à 21 points."],
   ];
-  steps.forEach((step, i) => {
+  facts.forEach((fact, i) => {
     const x = 0.55 + i * 4.15;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x, y: 2.0, w: 3.95, h: 2.45,
+      x, y: 1.28, w: 3.95, h: 1.22,
+      fill: { color: C.chip },
+      rectRadius: 0.08,
+    });
+    s.addText(fact[0].toUpperCase(), {
+      x: x + 0.22, y: 1.4, w: 3.5, h: 0.24,
+      fontFace: SANS, fontSize: 12, color: C.teal, margin: 0, charSpacing: 0.8,
+    });
+    s.addText(fact[1], {
+      x: x + 0.22, y: 1.68, w: 3.5, h: 0.66,
+      fontFace: SANS, fontSize: 15, color: C.ink, margin: 0,
+    });
+  });
+
+  const groups = [
+    ["1. L’application", "K01 · Vue 3 et Vite", "K02 · API Express"],
+    ["2. Les données", "K03 · Connexion PostgreSQL", "K04 · Comptes, menus et plats"],
+    ["3. La connexion", "K05 · Formulaire de connexion", "K06 · Lien reçu par e-mail"],
+  ];
+  groups.forEach((group, i) => {
+    const x = 0.55 + i * 4.15;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x, y: 2.7, w: 3.95, h: 2.05,
       fill: { color: C.card },
       line: { color: C.line, width: 1 },
       rectRadius: 0.1,
     });
-    s.addText(step[0], {
-      x: x + 0.24, y: 2.25, w: 3.45, h: 0.7,
-      fontFace: FONT, fontSize: 19, color: C.ink, margin: 0,
+    s.addText(group[0], {
+      x: x + 0.24, y: 2.86, w: 3.48, h: 0.4,
+      fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
     });
-    s.addText(step[1], {
-      x: x + 0.24, y: 3.12, w: 3.45, h: 1.0,
+    s.addText(group[1], {
+      x: x + 0.24, y: 3.38, w: 3.48, h: 0.4,
+      fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
+    });
+    s.addText(group[2], {
+      x: x + 0.24, y: 3.84, w: 3.48, h: 0.55,
       fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
     });
   });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-    x: 0.55, y: 4.78, w: 12.23, h: 0.82,
+    x: 0.55, y: 4.98, w: 12.23, h: 0.72,
     fill: { color: C.chip },
     rectRadius: 0.08,
   });
-  s.addText("6 tâches · 21 points · 2 semaines estimées", {
-    x: 0.8, y: 4.78, w: 11.75, h: 0.82,
-    fontFace: FONT, fontSize: 21, color: C.tealDeep, margin: 0, valign: "middle",
-  });
-  s.addText("Prévision de départ : ce sprint n’a pas encore été réalisé.", {
-    x: 0.55, y: 5.85, w: 12.23, h: 0.34,
-    fontFace: SANS, fontSize: 13, color: C.muted, margin: 0,
+  s.addText("Les 21 points mesurent un effort estimé. Les deux semaines seront ajustées après un premier sprint réellement réalisé.", {
+    x: 0.8, y: 4.98, w: 11.75, h: 0.72,
+    fontFace: SANS, fontSize: 15, color: C.tealDeep, margin: 0, valign: "middle",
   });
   footer(s, 6);
   s.addNotes(
-    "Version simple à dire :\n" +
-      "« Le Sprint 1, c’est préparer le terrain. Avant de créer les menus, je mets en place le site et le serveur. Ensuite, je les relie à la base de données. Enfin, je prépare le formulaire et le lien de connexion par e-mail. Cela représente six tâches, estimées à 21 points, sur deux semaines. C’est une prévision : le sprint n’a pas encore été réalisé. »\n\n" +
-      "Pour expliquer les étapes : K01-K02 démarrent l’interface et le serveur; K03-K04 préparent la base de données; K05-K06 permettent au restaurateur de commencer sa connexion. L’objectif est d’avoir une fondation avant de travailler sur les menus.\n\n" +
-      "Les 21 points représentent une estimation d’effort, pas 21 jours. La durée de deux semaines est une hypothèse de planification; elle sera ajustée après un premier sprint réellement réalisé."
+    "Lire les trois pastilles, puis les six cartes.\n\n" +
+      "« L’objectif du Sprint 1 est une base fonctionnelle, avant de créer les menus. " +
+      "La durée prévue est de deux semaines. Six tâches sont retenues, estimées à 21 points. " +
+      "K01 initialise Vue 3, K02 l’API Express, K03 relie PostgreSQL, K04 définit les tables des comptes, des menus et des plats, " +
+      "K05 crée le formulaire de connexion et K06 met en place le lien reçu par e-mail. " +
+      "C’est une prévision : ce sprint n’a pas encore été réalisé. " +
+      "Les 21 points mesurent un effort, pas 21 jours. »"
   );
 }
 
@@ -381,50 +403,70 @@ function titleBlock(slide, eyebrow, title) {
   bg(s);
   titleBlock(s, "03   ·   SPRINT", "Déroulement et rôles");
   const days = [
-    ["Au début", "Sprint Planning", "On choisit les six tâches et on se met d’accord sur l’objectif des deux semaines."],
-    ["Chaque jour", "Daily Scrum", "Un point de 15 minutes : ce qui avance, la prochaine étape et les blocages."],
-    ["À la fin", "Review + rétrospective", "Je montre le résultat au PO, puis on choisit une amélioration pour la suite."],
+    ["Au début", "Sprint Planning", "Choisir les six tâches et fixer l’objectif des deux semaines."],
+    ["Chaque jour", "Daily Scrum", "15 minutes : ce qui avance, la prochaine étape, les blocages."],
+    ["À la fin", "Sprint Review", "Montrer le résultat à Soufiane et recueillir son retour."],
+    ["Juste après", "Sprint Retrospective", "Choisir une amélioration pour le sprint suivant."],
   ];
   days.forEach((day, i) => {
-    const x = 0.55 + i * 4.15;
+    const x = 0.55 + i * 3.095;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x, y: 1.85, w: 3.95, h: 2.55,
+      x, y: 1.32, w: 2.945, h: 2.72,
       fill: { color: C.card },
       line: { color: C.line, width: 1 },
       rectRadius: 0.1,
     });
-    s.addText(day[0], {
-      x: x + 0.22, y: 2.0, w: 3.5, h: 0.32,
-      fontFace: SANS, fontSize: 13, color: C.teal, margin: 0,
+    s.addText(day[0].toUpperCase(), {
+      x: x + 0.16, y: 1.48, w: 2.62, h: 0.26,
+      fontFace: SANS, fontSize: 11, color: C.teal, margin: 0, charSpacing: 0.5,
     });
     s.addText(day[1], {
-      x: x + 0.22, y: 2.38, w: 3.5, h: 0.7,
-      fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
+      x: x + 0.16, y: 1.82, w: 2.62, h: 0.78,
+      fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
     });
     s.addText(day[2], {
-      x: x + 0.22, y: 3.15, w: 3.5, h: 1.0,
+      x: x + 0.16, y: 2.68, w: 2.62, h: 1.15,
       fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
     });
   });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-    x: 0.55, y: 4.6, w: 12.23, h: 1.85,
+    x: 0.55, y: 4.26, w: 12.23, h: 1.95,
     fill: { color: C.chip },
     rectRadius: 0.08,
   });
-  s.addText("Rôles sur cette équipe réduite", {
-    x: 0.8, y: 4.75, w: 11.7, h: 0.36,
-    fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
+  s.addText("PRODUCT OWNER", {
+    x: 0.82, y: 4.44, w: 5.5, h: 0.24,
+    fontFace: SANS, fontSize: 12, color: C.teal, margin: 0, charSpacing: 0.7,
   });
-  s.addText("Soufiane porte le besoin et valide le résultat (PO). Je réalise le développement et j’anime les points d’équipe, car je suis seul côté développement.", {
-    x: 0.8, y: 5.2, w: 11.7, h: 0.95,
-    fontFace: SANS, fontSize: 16, color: C.soft, margin: 0,
+  s.addText("Soufiane", {
+    x: 0.82, y: 4.74, w: 5.5, h: 0.36,
+    fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
+  });
+  s.addText("Il porte le besoin et valide le résultat.", {
+    x: 0.82, y: 5.18, w: 5.5, h: 0.7,
+    fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
+  });
+  s.addText("DÉVELOPPEMENT", {
+    x: 6.7, y: 4.44, w: 5.7, h: 0.24,
+    fontFace: SANS, fontSize: 12, color: C.teal, margin: 0, charSpacing: 0.7,
+  });
+  s.addText("Jérémy", {
+    x: 6.7, y: 4.74, w: 5.7, h: 0.36,
+    fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
+  });
+  s.addText("Je réalise les tâches et j’anime les points. Je suis seul côté développement.", {
+    x: 6.7, y: 5.18, w: 5.7, h: 0.75,
+    fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
   });
   footer(s, 7);
   s.addNotes(
-    "Version simple à dire :\n" +
-      "« Au début, on choisit les tâches et on clarifie l’objectif. Chaque jour, on fait un point rapide de 15 minutes. À la fin des deux semaines, je montre le résultat à Soufiane, puis on décide ce qu’on peut améliorer. »\n\n" +
-      "Les noms des événements sont Sprint Planning, Daily Scrum, Sprint Review et Sprint Retrospective. Soufiane est le product owner; je suis le développeur et j’anime les échanges de l’équipe réduite.\n\n" +
-      "Le sprint reste prévisionnel, pas déjà exécuté. Le Kanban suit les tâches de tout le projet; le sprint correspond au travail prévu pendant deux semaines."
+    "Lire les quatre cartes de gauche à droite, puis les deux rôles.\n\n" +
+      "« Au début, le Sprint Planning choisit les six tâches et fixe l’objectif. " +
+      "Chaque jour, le Daily Scrum dure 15 minutes. " +
+      "À la fin, la Sprint Review montre le résultat à Soufiane. " +
+      "Juste après, la Sprint Retrospective choisit une amélioration pour le sprint suivant. »\n\n" +
+      "Soufiane est le product owner. Je suis le développeur et j’anime les échanges, parce que je suis seul côté développement.\n\n" +
+      "Ce déroulement est prévu, pas déjà vécu. Le Kanban suit tout le projet. Le sprint correspond aux deux semaines."
   );
 }
 
@@ -556,7 +598,7 @@ function titleBlock(slide, eyebrow, title) {
     });
   });
   s.addText("43 cartes réparties sur 7 sprints; les priorités sont conservées.", {
-    x: panelX, y: 4.8, w: 3.95, h: 0.7,
+    x: panelX, y: 4.72, w: 3.95, h: 0.58,
     fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
   });
   s.addText(
@@ -571,11 +613,28 @@ function titleBlock(slide, eyebrow, title) {
         },
       },
     ],
-    { x: panelX, y: 5.58, w: 3.95, h: 0.32, margin: 0 }
+    { x: panelX, y: 5.38, w: 3.95, h: 0.28, margin: 0 }
+  );
+  s.addText(
+    [
+      {
+        text: "Consulter les user stories",
+        options: {
+          hyperlink: {
+            url: "https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link",
+          },
+          fontFace: SANS,
+          fontSize: 13,
+          color: C.teal,
+        },
+      },
+    ],
+    { x: panelX, y: 5.72, w: 3.95, h: 0.28, margin: 0 }
   );
   footer(s, 9);
   s.addNotes(
-    "Le tableau est public : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n\n" +
+    "Le tableau est public : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n" +
+      "Les user stories : https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link\n\n" +
       "Quatre colonnes : À faire, En cours, À tester, Terminé. " +
       "Les 43 cartes vont de K01 à K43 : P1, puis P2, puis le branding P3. Elles sont dans À faire, parce que le développement n’a pas commencé. " +
       "Les cartes K01 à K43 ont maintenant une étiquette Sprint 1 à 7, sans modifier leur priorité ni leur état : elles restent toutes dans À faire car le développement n’a pas commencé. " +
@@ -688,13 +747,13 @@ function titleBlock(slide, eyebrow, title) {
       kicker: "AXE 1 · DÉVELOPPEMENT WEB GÉNÉRAL",
       title: "Standards et bonnes pratiques",
       body: "W3C, MDN, web.dev, Chrome for Developers et PortSwigger : standards, API web, accessibilité et sécurité.",
-      alt: "5 sources suivies · 5 captures en annexe.",
+      alt: "5 sources suivies. Le détail est dans le PDF.",
     },
     {
       kicker: "AXE 2 · MENU MAKER",
       title: "Technologies du projet",
-      body: "Cloudinary, Node.js, Express.js, Vue.js, jsPDF et html-to-image : les flux suivis couvrent les technologies de la stack.",
-      alt: "6 sources suivies · 5 captures en annexe.",
+      body: "Cloudinary, Node.js, Express.js, Vue.js, PostgreSQL News, jsPDF et html-to-image. Ces sept flux couvrent la stack du projet.",
+      alt: "7 sources suivies, dont PostgreSQL News.",
     },
   ];
   axes.forEach((axis, i) => {
@@ -723,35 +782,50 @@ function titleBlock(slide, eyebrow, title) {
     });
   });
 
-  const sources = ["Deux axes identifiés", "5 captures par axe", "Abonnement ≠ lecture"];
+  const sources = ["Deux axes identifiés", "5 et 7 sources", "Abonnement ≠ lecture"];
   sources.forEach((label, i) => {
     const x = 0.55 + i * 4.2;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x, y: 5.12, w: 4.0, h: 0.7,
+      x, y: 5.08, w: 4.0, h: 0.58,
       fill: { color: C.chip },
       rectRadius: 0.08,
     });
     s.addText(label, {
-      x, y: 5.12, w: 4.0, h: 0.7,
+      x, y: 5.08, w: 4.0, h: 0.58,
       fontFace: SANS, fontSize: 14, color: C.tealDeep, align: "center", valign: "middle", margin: 0,
     });
   });
-  s.addText("Les captures prouvent le suivi de sources dans Feedly, pas la lecture ou l’utilisation de chaque article.", {
-    x: 0.55, y: 6.0, w: 12.2, h: 0.36,
+  s.addText("Ces slides sont un aperçu. Les captures détaillées sont dans le PDF de veille.", {
+    x: 0.55, y: 5.84, w: 12.2, h: 0.3,
     fontFace: SANS, fontSize: 15, color: C.ink, margin: 0,
   });
+  s.addText(
+    [
+      {
+        text: "Voir le tableau Feedly",
+        options: {
+          hyperlink: {
+            url: "https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d",
+          },
+          fontFace: SANS,
+          fontSize: 14,
+          color: C.teal,
+        },
+      },
+    ],
+    { x: 0.55, y: 6.28, w: 4.6, h: 0.3, margin: 0 }
+  );
   s.addNotes(
     "Dans Feedly, les deux axes sont « Développement web général » et « Menu Maker ». " +
-      "Le premier rassemble W3C, MDN, web.dev, Chrome for Developers et PortSwigger. " +
-      "Le second rassemble Cloudinary, Node.js, Express.js, Vue.js, jsPDF et html-to-image. " +
-      "Cinq captures représentatives sont ajoutées pour chaque axe.\n\n" +
+      "Le premier rassemble cinq sources : W3C, MDN, web.dev, Chrome for Developers et PortSwigger. " +
+      "Le second en rassemble sept : Cloudinary, Node.js, Express.js, Vue.js, PostgreSQL News, jsPDF et html-to-image.\n\n" +
+      "Ces slides sont un aperçu. Les captures détaillées sont dans le PDF de veille.\n\n" +
       "Point important à dire à l’oral : ces captures prouvent que je suivais ces sources dans Feedly. " +
-      "Elles ne prouvent pas que j’ai lu ni utilisé chaque article affiché. Je ne présente donc pas ces articles comme des lectures réalisées. " +
-      "PostgreSQL News n’est pas dans la liste des flux suivis et n’est pas revendiqué comme tel.\n\n" +
+      "Elles ne prouvent pas que j’ai lu ni utilisé chaque article affiché. Je ne présente donc pas ces articles comme des lectures réalisées.\n\n" +
       "Les choix techniques restent ceux présentés dans les spécifications : Vue 3 pour les interfaces réactives, " +
       "Cloudinary pour les photos, et des liens de partage plutôt qu’une publication automatique sur Instagram. " +
       "Je distingue ces décisions de la preuve d’abonnement apportée par Feedly.\n\n" +
-      "Tableau Feedly : https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d"
+      "Le lien ouvre le tableau Feedly, organisé par axe : https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d"
   );
   footer(s, 11);
 }
@@ -762,7 +836,7 @@ function titleBlock(slide, eyebrow, title) {
     {
       axis: "AXE · MENU MAKER",
       title: "Menu Maker — captures 1/3",
-      sources: "Sources suivies : Cloudinary Blog, Node.js Blog, Express.js Blog, Vue.js releases, jsPDF releases et html-to-image.",
+      sources: "7 sources : Cloudinary, Node.js, Express, Vue.js, PostgreSQL News, jsPDF et html-to-image.",
       captures: [
         { name: "Cloudinary Blog", file: "menu-maker-1-cloudinary.png" },
         { name: "Node.js Blog", file: "menu-maker-2-nodejs.png" },
@@ -771,7 +845,7 @@ function titleBlock(slide, eyebrow, title) {
     {
       axis: "AXE · MENU MAKER",
       title: "Menu Maker — captures 2/3",
-      sources: "Sources suivies : Cloudinary Blog, Node.js Blog, Express.js Blog, Vue.js releases, jsPDF releases et html-to-image.",
+      sources: "7 sources : Cloudinary, Node.js, Express, Vue.js, PostgreSQL News, jsPDF et html-to-image.",
       captures: [
         { name: "Express.js Blog", file: "menu-maker-3-express.png" },
         { name: "Vue.js releases", file: "menu-maker-4-vuejs.png" },
@@ -780,8 +854,11 @@ function titleBlock(slide, eyebrow, title) {
     {
       axis: "AXE · MENU MAKER",
       title: "Menu Maker — captures 3/3",
-      sources: "Sources suivies : Cloudinary Blog, Node.js Blog, Express.js Blog, Vue.js releases, jsPDF releases et html-to-image.",
-      captures: [{ name: "jsPDF releases", file: "menu-maker-5-jspdf.png" }],
+      sources: "7 sources : Cloudinary, Node.js, Express, Vue.js, PostgreSQL News, jsPDF et html-to-image.",
+      captures: [
+        { name: "jsPDF releases", file: "menu-maker-5-jspdf.png" },
+        { name: "PostgreSQL News", file: "menu-maker-6-postgresql.png" },
+      ],
     },
     {
       axis: "AXE · DÉVELOPPEMENT WEB GÉNÉRAL",
@@ -835,16 +912,17 @@ function titleBlock(slide, eyebrow, title) {
         altText: `Feedly — ${group.axis}, source suivie : ${capture.name}`,
       });
     });
-    s.addText("Capture d’un flux suivi dans Feedly : elle ne prouve pas la lecture de chaque article.", {
+    s.addText("Aperçu. Les captures détaillées sont dans le PDF de veille.", {
       x: 0.55, y: 6.84, w: 12.23, h: 0.18,
       fontFace: SANS, fontSize: 10, color: C.muted, margin: 0,
     });
     footer(s, 12 + groupIndex);
     s.addNotes(
-      `${group.axis}. Sources suivies dans ce dossier : ${group.sources.replace("Sources suivies : ", "")}\n\n` +
+      `${group.axis}. ${group.sources}\n\n` +
         `Cette page présente ${group.captures.map((capture) => capture.name).join(" et ")}. ` +
         "La capture permet d’identifier la source et l’axe, mais elle atteste uniquement d’un abonnement ou d’un flux suivi dans Feedly. " +
-        "Elle ne prouve pas la lecture ni l’utilisation de chaque article."
+        "Elle ne prouve pas la lecture ni l’utilisation de chaque article. " +
+        "Les captures détaillées sont dans le PDF de veille. Ces slides n’en montrent qu’un aperçu."
     );
   });
 }
@@ -922,7 +1000,9 @@ function titleBlock(slide, eyebrow, title) {
       "— un exemple de carte Kanban, de la user story jusqu’aux critères d’acceptation ;\n" +
       "— pourquoi Vue 3 plutôt que React pour l’aperçu en direct ;\n" +
       "— ce qui reste à confirmer avec le product owner.\n\n" +
-      "Tableau : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta"
+      "Tableau : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n" +
+      "User stories : https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link\n" +
+      "Tableau Feedly, organisé par axe : https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d"
   );
 }
 

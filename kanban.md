@@ -4,18 +4,18 @@ Découper chaque User Story en tâches techniques décrivant le « comment » du
 
 ## Répartition prévisionnelle des sprints
 
-Les étiquettes Sprint 1 à 7 du tableau Trello regroupent les cartes ci-dessous. Cette répartition est une prévision, pas un compte rendu de sprints réalisés. Les durées de deux semaines sont des hypothèses à recalibrer après un premier sprint réel.
+Les étiquettes Sprint 1 à 7 du tableau Trello regroupent les cartes ci-dessous. Cette répartition est une prévision, pas un compte rendu de sprints réalisés. Les durées de deux semaines sont des hypothèses à recalibrer après un premier sprint réel. Le découpage privilégie les dépendances et un résultat fonctionnel par sprint, pas l'équilibrage arithmétique des points. Le Sprint 2 atteint 30 Story Points ; cette charge est à examiner avant son lancement, sans déplacer un ticket au détriment de la cohérence fonctionnelle.
 
-| Sprint | Cartes | Story Points | Durée estimée |
-|---|---|---:|---|
-| Sprint 1 | K01–K06 | 21 | 2 semaines |
-| Sprint 2 | K07–K13 | 25 | 2 semaines |
-| Sprint 3 | K14–K20 | 25 | 2 semaines |
-| Sprint 4 | K21–K26 | 22 | 2 semaines |
-| Sprint 5 | K27–K33 | 18 | 2 semaines |
-| Sprint 6 | K34–K39 | 20 | 2 semaines |
-| Sprint 7 | K40–K43 | 18 | 2 semaines |
-| **Total** | **K01–K43** | **149** | **14 semaines** |
+| Sprint | Résultat attendu | Cartes | Story Points | Durée estimée |
+|---|---|---|---:|---|
+| Sprint 1 — Socle et connexion | Un restaurateur peut créer son compte ou se connecter par e-mail. | K01–K07 | 24 | 2 semaines |
+| Sprint 2 — Premier menu | Un restaurateur connecté peut créer un menu avec des catégories et des plats, puis le retrouver. | K08–K15 | 30 | 2 semaines |
+| Sprint 3 — Aperçu et personnalisation | Le restaurateur peut prévisualiser son menu et en personnaliser l'apparence. | K16–K20 | 17 | 2 semaines |
+| Sprint 4 — Gestion des menus | Le restaurateur peut enregistrer, retrouver, ouvrir, modifier, supprimer ou créer un menu. | K21–K27 | 24 | 2 semaines |
+| Sprint 5 — Export et diffusion | Le restaurateur peut exporter son menu et accéder aux options de diffusion. | K28–K35 | 23 | 2 semaines |
+| Sprint 6 — Compte restaurateur | Le restaurateur peut se déconnecter et gérer les informations de son compte. | K36–K39 | 13 | 2 semaines |
+| Sprint 7 — Espace restaurant | Le restaurateur retrouve son tableau de bord et peut personnaliser l'identité de son établissement. | K40–K43 | 18 | 2 semaines |
+| **Total** | — | **K01–K43** | **149** | **14 semaines** |
 
 Les sprints 2 à 7 restent à valider avec le Product Owner. Les Story Points expriment un effort relatif, pas des jours de travail.
 
