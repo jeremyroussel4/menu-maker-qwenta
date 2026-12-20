@@ -9,7 +9,7 @@ Les étiquettes Sprint 1 à 7 du tableau Trello regroupent les cartes ci-dessous
 | Sprint | Résultat attendu | Cartes | Story Points | Durée estimée |
 |---|---|---|---:|---|
 | Sprint 1 — Socle et connexion | Un restaurateur peut créer son compte ou se connecter par e-mail. | K01–K07 | 24 | 2 semaines |
-| Sprint 2 — Premier menu | Un restaurateur connecté peut créer un menu avec des catégories et des plats, puis le retrouver. | K08–K15 | 30 | 2 semaines |
+| Sprint 2 — Premier menu | Un restaurateur connecté peut créer des catégories et enregistrer plusieurs plats pour composer un premier menu. | K08–K15 | 30 | 2 semaines |
 | Sprint 3 — Aperçu et personnalisation | Le restaurateur peut prévisualiser son menu et en personnaliser l'apparence. | K16–K20 | 17 | 2 semaines |
 | Sprint 4 — Gestion des menus | Le restaurateur peut enregistrer, retrouver, ouvrir, modifier, supprimer ou créer un menu. | K21–K27 | 24 | 2 semaines |
 | Sprint 5 — Export et diffusion | Le restaurateur peut exporter son menu et accéder aux options de diffusion. | K28–K35 | 23 | 2 semaines |
