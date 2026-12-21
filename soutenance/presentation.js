@@ -326,12 +326,12 @@ function titleBlock(slide, eyebrow, title) {
 {
   const s = pres.addSlide();
   bg(s);
-  titleBlock(s, "03   ·   SPRINT", "Sprint 1 — préparer le terrain");
+  titleBlock(s, "03   ·   SPRINT", "Sprint 1 — un premier parcours testable");
 
   const facts = [
-    ["Objectif", "Une base fonctionnelle, avant de créer les menus."],
+    ["Objectif", "Demander un lien e-mail pour se connecter ou créer un compte."],
     ["Durée", "Deux semaines. Prévision : le sprint n’a pas été réalisé."],
-    ["Tâches", "Six cartes retenues, estimées à 21 points."],
+    ["Périmètre", "Sept cartes, 24 points. K07 relie les briques."],
   ];
   facts.forEach((fact, i) => {
     const x = 0.55 + i * 4.15;
@@ -351,9 +351,22 @@ function titleBlock(slide, eyebrow, title) {
   });
 
   const groups = [
-    ["1. L’application", "K01 · Vue 3 et Vite", "K02 · API Express"],
-    ["2. Les données", "K03 · Connexion PostgreSQL", "K04 · Comptes, menus et plats"],
-    ["3. La connexion", "K05 · Formulaire de connexion", "K06 · Lien reçu par e-mail"],
+    {
+      title: "1. Socle technique",
+      tasks: ["K01 · Vue 3 et Vite", "K02 · API Express"],
+    },
+    {
+      title: "2. Données",
+      tasks: ["K03 · Connexion PostgreSQL", "K04 · Modèle des données"],
+    },
+    {
+      title: "3. Parcours e-mail",
+      tasks: [
+        "K05 · Formulaire de connexion",
+        "K06 · Authentification par e-mail",
+        "K07 · Relier formulaire et API",
+      ],
+    },
   ];
   groups.forEach((group, i) => {
     const x = 0.55 + i * 4.15;
@@ -363,17 +376,15 @@ function titleBlock(slide, eyebrow, title) {
       line: { color: C.line, width: 1 },
       rectRadius: 0.1,
     });
-    s.addText(group[0], {
+    s.addText(group.title, {
       x: x + 0.24, y: 2.86, w: 3.48, h: 0.4,
       fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
     });
-    s.addText(group[1], {
-      x: x + 0.24, y: 3.38, w: 3.48, h: 0.4,
-      fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
-    });
-    s.addText(group[2], {
-      x: x + 0.24, y: 3.84, w: 3.48, h: 0.55,
-      fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
+    group.tasks.forEach((task, taskIndex) => {
+      s.addText(task, {
+        x: x + 0.24, y: 3.38 + taskIndex * 0.42, w: 3.48, h: 0.4,
+        fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
+      });
     });
   });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
@@ -381,19 +392,18 @@ function titleBlock(slide, eyebrow, title) {
     fill: { color: C.chip },
     rectRadius: 0.08,
   });
-  s.addText("Les 21 points mesurent un effort estimé. Les deux semaines seront ajustées après un premier sprint réellement réalisé.", {
+  s.addText("K07 relie formulaire et API : le restaurateur peut demander son lien d’accès ou de création de compte. C’est un premier parcours testable.", {
     x: 0.8, y: 4.98, w: 11.75, h: 0.72,
     fontFace: SANS, fontSize: 15, color: C.tealDeep, margin: 0, valign: "middle",
   });
   footer(s, 6);
   s.addNotes(
-    "Lire les trois pastilles, puis les six cartes.\n\n" +
-      "« L’objectif du Sprint 1 est une base fonctionnelle, avant de créer les menus. " +
-      "La durée prévue est de deux semaines. Six tâches sont retenues, estimées à 21 points. " +
-      "K01 initialise Vue 3, K02 l’API Express, K03 relie PostgreSQL, K04 définit les tables des comptes, des menus et des plats, " +
-      "K05 crée le formulaire de connexion et K06 met en place le lien reçu par e-mail. " +
-      "C’est une prévision : ce sprint n’a pas encore été réalisé. " +
-      "Les 21 points mesurent un effort, pas 21 jours. »"
+    "Lire les trois pastilles, puis les trois groupes de cartes.\n\n" +
+      "« Le Sprint 1 vise un premier parcours testable : un restaurateur peut demander par e-mail le lien pour accéder à son compte ou en créer un. " +
+      "La durée prévue est de deux semaines. Sept tâches sont retenues, estimées à 24 points. " +
+      "K01 à K04 posent le socle technique et les données. K05 crée le formulaire, K06 implémente l’authentification par e-mail côté API, et K07 relie le formulaire à cette API. " +
+      "K07 transforme donc les briques précédentes en un parcours visible et testable : saisie de l’adresse, demande du lien, puis retour de confirmation ou d’erreur. " +
+      "C’est une prévision : ce sprint n’a pas encore été réalisé. Les points mesurent un effort, pas des jours de travail. »"
   );
 }
 
@@ -403,9 +413,9 @@ function titleBlock(slide, eyebrow, title) {
   bg(s);
   titleBlock(s, "03   ·   SPRINT", "Déroulement et rôles");
   const days = [
-    ["Au début", "Sprint Planning", "Choisir les six tâches et fixer l’objectif des deux semaines."],
+    ["Au début", "Sprint Planning", "Choisir les sept tâches et fixer l’objectif des deux semaines."],
     ["Chaque jour", "Daily Scrum", "15 minutes : ce qui avance, la prochaine étape, les blocages."],
-    ["À la fin", "Sprint Review", "Montrer le résultat à Soufiane et recueillir son retour."],
+    ["À la fin", "Sprint Review", "Présenter le résultat et recueillir les retours du Product Owner."],
     ["Juste après", "Sprint Retrospective", "Choisir une amélioration pour le sprint suivant."],
   ];
   days.forEach((day, i) => {
@@ -434,38 +444,44 @@ function titleBlock(slide, eyebrow, title) {
     fill: { color: C.chip },
     rectRadius: 0.08,
   });
-  s.addText("PRODUCT OWNER", {
-    x: 0.82, y: 4.44, w: 5.5, h: 0.24,
-    fontFace: SANS, fontSize: 12, color: C.teal, margin: 0, charSpacing: 0.7,
-  });
-  s.addText("Soufiane", {
-    x: 0.82, y: 4.74, w: 5.5, h: 0.36,
-    fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
-  });
-  s.addText("Il porte le besoin et valide le résultat.", {
-    x: 0.82, y: 5.18, w: 5.5, h: 0.7,
-    fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
-  });
-  s.addText("DÉVELOPPEMENT", {
-    x: 6.7, y: 4.44, w: 5.7, h: 0.24,
-    fontFace: SANS, fontSize: 12, color: C.teal, margin: 0, charSpacing: 0.7,
-  });
-  s.addText("Jérémy", {
-    x: 6.7, y: 4.74, w: 5.7, h: 0.36,
-    fontFace: FONT, fontSize: 20, color: C.ink, margin: 0,
-  });
-  s.addText("Je réalise les tâches et j’anime les points. Je suis seul côté développement.", {
-    x: 6.7, y: 5.18, w: 5.7, h: 0.75,
-    fontFace: SANS, fontSize: 15, color: C.soft, margin: 0,
+  const roles = [
+    {
+      title: "PRODUCT OWNER",
+      x: 0.82,
+      w: 3.55,
+      description: "Clarifie la vision et ordonne le Product Backlog pour maximiser la valeur du produit.",
+    },
+    {
+      title: "DÉVELOPPEURS",
+      x: 4.78,
+      w: 3.55,
+      description: "Planifient le travail du sprint et créent un incrément conforme à la Definition of Done.",
+    },
+    {
+      title: "SCRUM MASTER",
+      x: 8.74,
+      w: 3.55,
+      description: "Aide l’équipe à appliquer Scrum, facilite les événements et soutient son efficacité.",
+    },
+  ];
+  roles.forEach((role) => {
+    s.addText(role.title, {
+      x: role.x, y: 4.48, w: role.w, h: 0.28,
+      fontFace: SANS, fontSize: 12, color: C.teal, margin: 0, charSpacing: 0.7,
+    });
+    s.addText(role.description, {
+      x: role.x, y: 4.94, w: role.w, h: 1.08,
+      fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
+    });
   });
   footer(s, 7);
   s.addNotes(
     "Lire les quatre cartes de gauche à droite, puis les deux rôles.\n\n" +
-      "« Au début, le Sprint Planning choisit les six tâches et fixe l’objectif. " +
+      "« Au début, le Sprint Planning choisit les sept tâches et fixe l’objectif. " +
       "Chaque jour, le Daily Scrum dure 15 minutes. " +
-      "À la fin, la Sprint Review montre le résultat à Soufiane. " +
+      "À la fin, la Sprint Review présente le résultat et recueille les retours. " +
       "Juste après, la Sprint Retrospective choisit une amélioration pour le sprint suivant. »\n\n" +
-      "Soufiane est le product owner. Je suis le développeur et j’anime les échanges, parce que je suis seul côté développement.\n\n" +
+      "Le Product Owner clarifie la vision, ordonne le Product Backlog et cherche à maximiser la valeur. Les développeurs planifient le travail du sprint et créent un incrément conforme à la Definition of Done. Le Scrum Master aide l’équipe à appliquer Scrum, facilite les événements et soutient son efficacité.\n\n" +
       "Ce déroulement est prévu, pas déjà vécu. Le Kanban suit tout le projet. Le sprint correspond aux deux semaines."
   );
 }
@@ -483,13 +499,13 @@ function titleBlock(slide, eyebrow, title) {
     { label: "Durée estimée", width: 1.68 },
   ];
   const rows = [
-    ["Sprint 1", "K01-K06 · Socle technique et connexion e-mail", "21", "2 semaines"],
-    ["Sprint 2", "K07-K13 · Connexion, accueil et formulaire de création", "25", "2 semaines"],
-    ["Sprint 3", "K14-K20 · Plats, photos et aperçu du menu", "25", "2 semaines"],
-    ["Sprint 4", "K21-K26 · Sauvegarde et gestion des menus", "22", "2 semaines"],
-    ["Sprint 5", "K27-K33 · Nouveau menu, export et informations complémentaires", "18", "2 semaines"],
-    ["Sprint 6", "K34-K39 · Partage, déconnexion et compte", "20", "2 semaines"],
-    ["Sprint 7", "K40-K43 · Tableau de bord, blog et branding", "18", "2 semaines"],
+    ["Sprint 1", "K01-K07 · Socle et connexion par e-mail", "24", "2 semaines"],
+    ["Sprint 2", "K08-K15 · Premier menu et plats", "30", "2 semaines"],
+    ["Sprint 3", "K16-K20 · Aperçu et personnalisation", "17", "2 semaines"],
+    ["Sprint 4", "K21-K27 · Gestion des menus", "24", "2 semaines"],
+    ["Sprint 5", "K28-K35 · Export et diffusion", "23", "2 semaines"],
+    ["Sprint 6", "K36-K39 · Compte restaurateur", "13", "2 semaines"],
+    ["Sprint 7", "K40-K43 · Espace restaurant et identité", "18", "2 semaines"],
   ];
   const tableX = 0.55;
   const tableY = 1.38;
@@ -995,7 +1011,7 @@ function titleBlock(slide, eyebrow, title) {
     "Je laisse la parole.\n\n" +
       "Points sur lesquels je peux revenir si on me le demande :\n" +
       "— le schéma PostgreSQL et la différence avec une base document ;\n" +
-      "— le sprint 1 : pourquoi K01 à K06, 21 points, et une durée prévisionnelle de deux semaines ;\n" +
+      "— le sprint 1 : pourquoi K01 à K07, 24 points, et comment K07 rend le parcours de connexion testable ;\n" +
       "— la prévision totale : sept sprints, quatorze semaines, à recalibrer après le premier sprint réel ;\n" +
       "— un exemple de carte Kanban, de la user story jusqu’aux critères d’acceptation ;\n" +
       "— pourquoi Vue 3 plutôt que React pour l’aperçu en direct ;\n" +
