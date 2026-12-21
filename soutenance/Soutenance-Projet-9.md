@@ -74,7 +74,7 @@ Si les développeurs terminent les éléments prévus avant la fin du sprint, ce
 
 ### Prévision des sprints
 
-Les sept sprints de deux semaines présentés dans le planning constituent une prévision initiale. Le premier sprint est estimé à six tâches et 21 Story Points. Au total, le planning représente 149 points sur quatorze semaines.
+Les sept sprints de deux semaines présentés dans le planning constituent une prévision initiale. Le premier sprint regroupe désormais sept tâches, K01 à K07, pour 24 Story Points. Au total, le planning représente 149 points sur quatorze semaines.
 
 Les Story Points mesurent un effort relatif et une complexité ; ils ne représentent pas un nombre de jours. La vélocité réelle ne pourra être connue qu'après la réalisation de sprints. Les estimations et la capacité devront donc être réévaluées à partir de l'expérience du premier sprint réel. Le périmètre des sprints suivants reste à confirmer avec le Product Owner.
 
@@ -86,11 +86,25 @@ Le tableau Kanban est organisé en quatre colonnes : **À faire**, **En cours**,
 
 J'ai décomposé le périmètre en 43 cartes, identifiées de K01 à K43. Les cartes sont organisées en fonction des fonctionnalités, de leurs dépendances et de leur priorité.
 
+### Le premier sprint : le socle et la connexion
+
+Le premier sprint vise à fournir un socle technique et un premier parcours fonctionnel : un restaurateur doit pouvoir créer son compte ou se connecter par e-mail. Il regroupe sept cartes, estimées à 24 Story Points, pour une durée prévisionnelle de deux semaines.
+
+- **K01 — Initialiser l'application Vue 3 et Vite** : préparer le front-end.
+- **K02 — Initialiser l'API REST Express** : préparer le serveur et ses premières routes.
+- **K03 — Connecter l'API à PostgreSQL** : permettre au serveur d'accéder à la base de données.
+- **K04 — Définir les données des comptes et des menus** : structurer les tables des comptes, des jetons d'authentification, des menus, des catégories et des plats, ainsi que leurs relations.
+- **K05 — Créer le formulaire de connexion par e-mail** : construire l'interface et vérifier le format de l'adresse saisie.
+- **K06 — Implémenter le parcours d'authentification par e-mail** : envoyer un lien de connexion ou de confirmation et traiter le jeton reçu.
+- **K07 — Relier le formulaire au parcours de connexion** : connecter l'interface Vue au parcours d'authentification côté serveur.
+
+Ces cartes sont organisées en trois ensembles complémentaires : le socle applicatif, la structure des données et le parcours de connexion. K04 prépare dès le départ les données qui seront utilisées par les fonctionnalités de création et de gestion des menus dans les sprints suivants. Le résultat attendu du premier sprint est donc un premier parcours de connexion par e-mail, avant de développer la création des menus. Cette répartition reste prévisionnelle et devra être validée dans le cadre du Sprint Planning.
+
 Chaque ticket comporte notamment une description, une User Story, des critères d'acceptation et des consignes techniques lorsque cela est nécessaire. J'ai reformulé certaines User Stories pour les rendre plus claires et j'ai décomposé les tâches en sous-tâches afin de faciliter leur compréhension.
 
 J'ai utilisé les Story Points, basés sur une échelle inspirée de Fibonacci, pour estimer l'effort relatif et la complexité des tâches. Ils ne représentent pas un nombre de jours.
 
-La prévision actuelle représente 149 points répartis sur sept sprints de deux semaines, soit quatorze semaines estimées. Cette estimation reste à ajuster : la vélocité réelle ne pourra être connue qu'après la réalisation de sprints.
+La prévision actuelle représente 149 points répartis sur sept sprints de deux semaines, soit quatorze semaines estimées. Le Sprint 1 comprend K01 à K07, soit 24 points ; le Sprint 2 comprend K08 à K15, soit 30 points. Cette charge du Sprint 2 devra être examinée avant son lancement. L'estimation globale reste à ajuster : la vélocité réelle ne pourra être connue qu'après la réalisation de sprints.
 
 Le tableau représente donc l'organisation proposée pour le futur développement. Les cartes sont encore dans la colonne « À faire » : elles ne doivent pas être présentées comme des tâches déjà réalisées.
 
