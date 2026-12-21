@@ -8,11 +8,15 @@
 
 Bonjour, je m'appelle Jérémy Roussel.
 
-Je vais vous présenter la préparation du projet 9 d'OpenClassrooms : **Menu Maker by Qwenta**.
+Je vais vous présenter le travail de préparation que j'ai réalisé pour le projet 9 d'OpenClassrooms : **Menu Maker by Qwenta**.
 
-Qwenta souhaite proposer aux restaurateurs une application qui leur permette de créer et de personnaliser leurs menus. Mon rôle a été de préparer le développement de cette application : j'ai travaillé sur les spécifications techniques, l'organisation du travail et la veille technologique qui accompagne les choix proposés.
+Le projet consiste à préparer une application Web destinée aux restaurateurs, afin qu'ils puissent créer, personnaliser, enregistrer et diffuser leurs menus.
 
-J'ai temporairement pris le relais du Product Owner pour avancer sur cette préparation. Il est important de préciser que je n'ai pas développé l'application : les documents, les tâches et les choix techniques présentés constituent une préparation du futur développement.
+Pendant l'absence du Product Owner, j'ai temporairement pris en charge une partie de la préparation du projet. J'ai notamment travaillé sur la formalisation des besoins, leur décomposition en tâches techniques, les spécifications, l'organisation prévisionnelle du développement et la veille technologique.
+
+Je vais donc vous présenter le besoin auquel répond Menu Maker, le parcours imaginé dans la maquette, puis la méthode de travail, le tableau Kanban, les choix techniques et la démarche de veille.
+
+Je précise que mon travail porte sur la préparation du futur développement : je n'ai pas réalisé l'application elle-même. Les sprints, les estimations et les choix techniques présentés sont des propositions prévisionnelles qui devront être discutées et validées avec l'équipe.
 
 ## 1. Le contexte du projet
 
@@ -161,12 +165,14 @@ Cette veille m'a permis de mieux comprendre les technologies envisagées et de r
 
 ## 7. Conclusion
 
-Ce travail m'a permis de mieux comprendre l'organisation et la préparation d'un projet de développement.
+Cette préparation m'a permis de mieux comprendre ce qui se joue en amont d'un développement : partir d'un besoin métier, le clarifier, le traduire en fonctionnalités, puis organiser le travail et proposer une architecture technique cohérente.
 
-J'ai appris à décomposer un besoin en tâches, à organiser leur progression, à rédiger des spécifications techniques et à rechercher des solutions adaptées.
+J'ai notamment appris à structurer des User Stories, à les décomposer en tâches techniques, à définir des critères d'acceptation et à construire une planification prévisionnelle. J'ai aussi approfondi ma compréhension de l'architecture d'une application Web, en particulier les échanges entre le front-end, l'API, le serveur et la base de données.
 
-J'ai également mieux compris les relations entre le front-end, le back-end, l'API et la base de données, ainsi que l'intérêt d'une veille technologique pour éclairer les choix.
+L'une des principales difficultés a été de préciser certains besoins qui n'étaient pas suffisamment détaillés pour être traduits directement en solutions techniques. Cela m'a montré qu'il est essentiel de maintenir un dialogue régulier entre le Product Owner, les utilisateurs et les développeurs. Avec une équipe complète, ces échanges permettraient de lever les ambiguïtés plus tôt et de confronter les propositions techniques aux besoins réels.
 
-Cette préparation m'a surtout montré l'importance de rendre le travail compréhensible et exploitable par les personnes qui seront amenées à le réaliser.
+Enfin, ce travail m'a appris que la qualité d'une préparation ne repose pas uniquement sur le choix des technologies : elle dépend aussi de la clarté des besoins, de la cohérence du découpage et de la capacité de l'équipe à collaborer et à s'adapter.
+
+Les livrables que je vous ai présentés constituent une base de travail pour la suite du projet. Ils devront être discutés, ajustés et validés avec l'équipe avant le développement.
 
 Je vous remercie pour votre attention et je suis maintenant prêt à répondre à vos questions.
