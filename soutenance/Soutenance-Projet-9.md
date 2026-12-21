@@ -1,0 +1,111 @@
+# Soutenance — Projet 9 : Menu Maker by Qwenta
+
+> **Document de préparation orale — version de travail**
+>
+> Ce texte accompagne le PowerPoint de la soutenance de 15 minutes. Il sert de fil conducteur : il ne s'agit pas de le réciter mot à mot. Les passages qui décrivent une organisation ou des choix prévisionnels doivent rester présentés comme tels, car l'application n'a pas encore été développée.
+
+## Introduction
+
+Bonjour, je m'appelle Jérémy Roussel.
+
+Je vais vous présenter la préparation du projet 9 d'OpenClassrooms : **Menu Maker by Qwenta**.
+
+Qwenta souhaite proposer aux restaurateurs une application qui leur permette de créer et de personnaliser leurs menus. Mon rôle a été de préparer le développement de cette application : j'ai travaillé sur les spécifications techniques, l'organisation du travail et la veille technologique qui accompagne les choix proposés.
+
+J'ai temporairement pris le relais du Product Owner pour avancer sur cette préparation. Il est important de préciser que je n'ai pas développé l'application : les documents, les tâches et les choix techniques présentés constituent une préparation du futur développement.
+
+## 1. Le contexte du projet
+
+Menu Maker est une application Web destinée aux restaurateurs. Elle doit leur permettre de composer et de personnaliser leurs menus sans avoir besoin de maîtriser des logiciels de mise en page ou de design.
+
+Concrètement, le restaurateur doit pouvoir créer un menu, ajouter des catégories et des plats, puis personnaliser son apparence. Il peut notamment choisir une typographie et une couleur, ajouter des photos et visualiser immédiatement le résultat.
+
+Il doit ensuite pouvoir enregistrer ses menus, les retrouver, les modifier et les préparer pour différents usages : téléchargement, impression ou diffusion.
+
+L'objectif est de rendre cette création aussi simple et accessible que possible.
+
+Mon travail a consisté à traduire ce besoin en éléments préparatoires : spécifications, découpage des tâches, organisation du travail et propositions techniques.
+
+## 2. Aperçu de la maquette
+
+Voici maintenant la maquette, qui présente le parcours prévu pour l'utilisateur.
+
+Le visiteur arrive sur une page d'accueil qui présente le service et ses principales possibilités. Il peut ensuite s'identifier à l'aide de son adresse e-mail et accéder à son espace personnel.
+
+Depuis cet espace, il peut retrouver ses menus précédents ou en créer un nouveau.
+
+La création se déroule par étapes : il ajoute des catégories et des plats, renseigne leurs informations, importe éventuellement des photos et personnalise la présentation.
+
+L'un des points importants est la prévisualisation : lorsque l'utilisateur modifie un plat, une police ou une couleur, il doit pouvoir voir immédiatement le résultat.
+
+Enfin, il peut enregistrer son menu et accéder aux actions prévues pour le télécharger, l'imprimer ou le diffuser. Les menus restent accessibles depuis son espace personnel pour être retrouvés, modifiés ou supprimés.
+
+Il s'agit ici du parcours représenté par la maquette et prévu par les spécifications, pas d'une application déjà opérationnelle.
+
+## 3. La méthodologie
+
+Pour préparer ce projet, j'ai choisi une approche Agile, sur les conseils de mon mentor.
+
+Cette approche me semblait adaptée à un projet qui doit avancer progressivement et dans lequel les besoins et les choix peuvent être ajustés. Plutôt que de figer tout le travail dès le départ, on le découpe en éléments plus petits, que l'on peut organiser, estimer et réévaluer.
+
+J'ai associé cette approche à un tableau Kanban pour visualiser l'état d'avancement des tâches. Trello m'a servi à organiser les cartes, GitHub à conserver les documents et l'historique du projet, et VS Code à travailler sur les fichiers.
+
+J'ai également utilisé Feedly pour organiser ma veille technologique.
+
+Les sept sprints de deux semaines présentés dans le planning constituent une prévision initiale. Ils ne correspondent pas à des sprints déjà réalisés. Le périmètre et les estimations devront être confirmés avec le Product Owner et ajustés à partir de l'expérience d'un premier sprint réel.
+
+## 4. Le tableau Kanban
+
+Le tableau Kanban est organisé en quatre colonnes : **À faire**, **En cours**, **À tester** et **Terminé**.
+
+J'ai décomposé le périmètre en 43 cartes, identifiées de K01 à K43. Les cartes sont organisées en fonction des fonctionnalités, de leurs dépendances et de leur priorité.
+
+Chaque ticket comporte notamment une description, une User Story, des critères d'acceptation et des consignes techniques lorsque cela est nécessaire. J'ai reformulé certaines User Stories pour les rendre plus claires et j'ai décomposé les tâches en sous-tâches afin de faciliter leur compréhension.
+
+J'ai utilisé les Story Points, basés sur une échelle inspirée de Fibonacci, pour estimer l'effort relatif et la complexité des tâches. Ils ne représentent pas un nombre de jours.
+
+La prévision actuelle représente 149 points répartis sur sept sprints de deux semaines, soit quatorze semaines estimées. Cette estimation reste à ajuster : la vélocité réelle ne pourra être connue qu'après la réalisation de sprints.
+
+Le tableau représente donc l'organisation proposée pour le futur développement. Les cartes sont encore dans la colonne « À faire » : elles ne doivent pas être présentées comme des tâches déjà réalisées.
+
+## 5. Les spécifications techniques
+
+Pour les spécifications techniques, j'ai proposé plusieurs technologies adaptées aux besoins identifiés.
+
+Pour le front-end, j'ai retenu **Vue 3 avec Vite**. Vue permet de construire l'interface utilisateur et de gérer sa réactivité. C'est intéressant pour Menu Maker, car l'utilisateur doit pouvoir visualiser rapidement les modifications apportées à son menu. Vite fournit l'environnement de développement et prépare les fichiers nécessaires à la production. React aurait également pu convenir, mais Vue 3 me semblait adapté au projet.
+
+Pour le back-end, j'ai proposé **Node.js avec Express**. Node.js permet d'exécuter JavaScript côté serveur. Express facilite la création de l'API, notamment la gestion des routes et des requêtes entre l'interface et le serveur.
+
+Pour la base de données, j'ai choisi **PostgreSQL**. Les données du projet sont structurées et reliées entre elles : un restaurateur possède des menus, les menus contiennent des catégories et les catégories contiennent des plats. PostgreSQL permet de représenter ces relations avec des clés étrangères et de définir des contraintes d'intégrité. Les suppressions en cascade peuvent également être configurées pour préserver la cohérence des données lorsqu'un élément parent est supprimé.
+
+Enfin, j'ai proposé **Cloudinary** pour le stockage et la transformation des images. Ce service permet notamment de redimensionner et de recadrer les photos des plats. La base PostgreSQL conserverait les références des images, comme leur identifiant et leur URL, plutôt que les fichiers eux-mêmes.
+
+Ces choix constituent une proposition technique préparée à partir des besoins. Ils restent à valider avec le Product Owner et l'équipe avant le développement.
+
+## 6. La veille technologique
+
+J'ai organisé ma veille technologique autour de **deux axes complémentaires**.
+
+Le premier concerne le développement Web dans son ensemble. Je souhaitais suivre les évolutions des navigateurs, les standards du Web, l'accessibilité et les bonnes pratiques de sécurité. C'est important pour comprendre l'environnement dans lequel l'application doit fonctionner, d'autant que le périmètre prévu concerne une utilisation sur ordinateur.
+
+Le second axe porte sur les technologies propres à Menu Maker. Il s'agit d'approfondir les outils et les solutions susceptibles de répondre aux besoins du projet, par exemple Vue.js pour l'interface, PostgreSQL pour les données ou Cloudinary pour les images.
+
+J'ai utilisé **Feedly** pour organiser cette veille continue. L'outil me permet de suivre plusieurs sources spécialisées, notamment leurs flux d'actualités et leurs newsletters, et de retrouver leurs nouvelles publications dans un même espace. Il m'aide ainsi à rester informé des évolutions et des nouveautés technologiques.
+
+Il faut distinguer cette veille des recherches ponctuelles effectuées pour les spécifications techniques. Dans les spécifications, j'ai conservé les sites et les pages précises consultés pour répondre à des besoins particuliers du projet. Feedly sert plutôt à suivre les publications dans la durée.
+
+Pour sélectionner mes sources, je privilégie d'abord les ressources officielles des développeurs et des éditeurs, comme leur documentation technique ou leurs notes de version. Elles permettent d'obtenir des informations directement à la source. Je peux également consulter des articles ou des vidéos, en tenant compte de la compétence de leur auteur, de la réputation de la chaîne ou du site et de la date de publication. Lorsque c'est nécessaire, je croise les informations pour éviter de m'appuyer sur une seule source.
+
+Cette veille m'a permis de mieux comprendre les technologies envisagées et de replacer les choix techniques dans leur environnement.
+
+## 7. Conclusion
+
+Ce travail m'a permis de mieux comprendre l'organisation et la préparation d'un projet de développement.
+
+J'ai appris à décomposer un besoin en tâches, à organiser leur progression, à rédiger des spécifications techniques et à rechercher des solutions adaptées.
+
+J'ai également mieux compris les relations entre le front-end, le back-end, l'API et la base de données, ainsi que l'intérêt d'une veille technologique pour éclairer les choix.
+
+Cette préparation m'a surtout montré l'importance de rendre le travail compréhensible et exploitable par les personnes qui seront amenées à le réaliser.
+
+Je vous remercie pour votre attention et je suis maintenant prêt à répondre à vos questions.
