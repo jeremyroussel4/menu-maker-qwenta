@@ -46,13 +46,39 @@ Il s'agit ici du parcours représenté par la maquette et prévu par les spécif
 
 Pour préparer ce projet, j'ai choisi une approche Agile, sur les conseils de mon mentor.
 
-Cette approche me semblait adaptée à un projet qui doit avancer progressivement et dans lequel les besoins et les choix peuvent être ajustés. Plutôt que de figer tout le travail dès le départ, on le découpe en éléments plus petits, que l'on peut organiser, estimer et réévaluer.
+Agile désigne une approche de travail fondée sur la collaboration, l'adaptation au changement et une progression par étapes. Plutôt que de figer tout le travail dès le départ, on le découpe en éléments plus petits, que l'on peut organiser, estimer et réévaluer au fil de l'avancement.
 
-J'ai associé cette approche à un tableau Kanban pour visualiser l'état d'avancement des tâches. Trello m'a servi à organiser les cartes, GitHub à conserver les documents et l'historique du projet, et VS Code à travailler sur les fichiers.
+Il faut distinguer trois notions. Agile est l'approche générale. Scrum est un cadre de travail Agile qui organise le développement en sprints, avec des responsabilités et des événements précis. Kanban est une méthode de gestion visuelle du travail, qui permet de suivre le flux des tâches ; elle peut être utilisée indépendamment de Scrum.
 
-J'ai également utilisé Feedly pour organiser ma veille technologique.
+Dans Menu Maker, j'ai proposé une organisation Agile combinant un tableau Kanban et une prévision de sept sprints de deux semaines. Le tableau permet de visualiser l'état des tâches, tandis que les sprints donnent un rythme prévisionnel au développement. Les sept sprints représentent une hypothèse de planification, pas des sprints déjà réalisés.
 
-Les sept sprints de deux semaines présentés dans le planning constituent une prévision initiale. Ils ne correspondent pas à des sprints déjà réalisés. Le périmètre et les estimations devront être confirmés avec le Product Owner et ajustés à partir de l'expérience d'un premier sprint réel.
+### Les responsabilités dans Scrum
+
+Le **Product Owner** porte la vision du produit et la valeur attendue par les utilisateurs. Il recueille et clarifie les besoins, les formalise notamment sous forme de User Stories et organise les éléments du Product Backlog par ordre de priorité.
+
+Les **développeurs** sont responsables de la réalisation du produit. Lors du Sprint Planning, ils échangent avec le Product Owner, évaluent les efforts et les contraintes, puis sélectionnent les éléments qu'ils pensent pouvoir réaliser pendant le sprint. Ils élaborent le Sprint Backlog et organisent la manière de faire le travail.
+
+Le **Scrum Master** aide l'équipe à comprendre et à appliquer Scrum. Il facilite son fonctionnement, favorise l'amélioration continue et aide à lever les obstacles. Il n'est ni le chef des développeurs, ni celui qui décide des priorités du produit ou du contenu du Sprint Backlog.
+
+### Les quatre événements d'un sprint
+
+Un sprint commence par le **Sprint Planning**. L'équipe définit un objectif de sprint. Le Product Owner présente les éléments prioritaires et précise les besoins ; les développeurs discutent avec lui, évaluent leur capacité et sélectionnent les éléments qu'ils peuvent prendre en charge. Le Sprint Backlog rassemble le travail retenu et le plan permettant d'atteindre l'objectif.
+
+Chaque jour, le **Daily Scrum** permet aux développeurs d'inspecter leur progression vers l'objectif du sprint et d'adapter leur plan de travail. Ils peuvent notamment échanger sur ce qui a avancé, ce qu'ils prévoient de faire et les obstacles rencontrés. Ces trois questions sont une façon possible de conduire la réunion, mais Scrum n'impose pas une formulation unique.
+
+À la fin du sprint, la **Sprint Review** permet d'examiner l'incrément réalisé, de le présenter au Product Owner et aux parties prenantes et de recueillir leurs retours. Ces retours peuvent éclairer les évolutions et les priorités du Product Backlog.
+
+La **Sprint Retrospective** vient ensuite. L'équipe analyse sa manière de travailler, identifie les difficultés et choisit des actions concrètes pour s'améliorer au sprint suivant. Par exemple, si la communication entre le front-end et le back-end a posé problème, elle peut décider de mieux documenter les contrats de l'API ou de prévoir des points de synchronisation.
+
+Si les développeurs terminent les éléments prévus avant la fin du sprint, celui-ci ne s'arrête pas automatiquement. Ils peuvent discuter avec le Product Owner de la possibilité de prendre en charge d'autres éléments du Product Backlog, tout en préservant l'objectif du sprint. La durée du sprint reste fixe.
+
+### Prévision des sprints
+
+Les sept sprints de deux semaines présentés dans le planning constituent une prévision initiale. Le premier sprint est estimé à six tâches et 21 Story Points. Au total, le planning représente 149 points sur quatorze semaines.
+
+Les Story Points mesurent un effort relatif et une complexité ; ils ne représentent pas un nombre de jours. La vélocité réelle ne pourra être connue qu'après la réalisation de sprints. Les estimations et la capacité devront donc être réévaluées à partir de l'expérience du premier sprint réel. Le périmètre des sprints suivants reste à confirmer avec le Product Owner.
+
+J'ai associé cette approche à des outils complémentaires : Trello pour organiser les cartes, GitHub pour conserver les documents et l'historique du projet, VS Code pour travailler sur les fichiers, et Feedly pour organiser ma veille technologique.
 
 ## 4. Le tableau Kanban
 
