@@ -108,6 +108,27 @@ La prévision actuelle représente 149 points répartis sur sept sprints de deux
 
 Le tableau représente donc l'organisation proposée pour le futur développement. Les cartes sont encore dans la colonne « À faire » : elles ne doivent pas être présentées comme des tâches déjà réalisées.
 
+
+### Questions possibles du jury — organisation et suivi des sprints
+
+**Pourquoi avoir choisi sept sprints de deux semaines plutôt qu'un développement continu de quatorze semaines ?**
+
+Le découpage permet de planifier le travail par étapes, à partir d'une estimation relative de la complexité des tâches avec les Story Points. Lors du Sprint Planning, l'équipe définit un objectif et sélectionne les tâches qu'elle estime réalisables pendant le sprint. À la fin de chaque sprint, la Sprint Review permet de présenter l'incrément et de recueillir les retours des parties prenantes. L'équipe peut ainsi vérifier régulièrement l'avancement, détecter les difficultés et adapter les priorités. Chaque sprint vise un résultat cohérent et testable, plutôt que d'attendre la fin des quatorze semaines.
+
+Les deux semaines et la répartition des 149 Story Points sont des prévisions. La vélocité réelle ne pourra être mesurée qu'après plusieurs sprints réalisés ; les estimations devront ensuite être recalibrées.
+
+**Comment sait-on qu'un sprint est terminé ?**
+
+Un sprint se termine à la fin de sa durée prévue, même si certaines tâches initialement prévues ne sont pas achevées. Pour qu'un élément soit considéré comme terminé, ses critères d'acceptation doivent être respectés et il doit répondre à la définition de terminé (*Definition of Done*) commune à l'équipe. Pendant la Sprint Review, l'équipe présente l'incrément et recueille les retours du Product Owner et des parties prenantes. Les éléments inachevés retournent dans le Product Backlog ; ils pourront être repriorisés et sélectionnés lors d'un prochain Sprint Planning. La Sprint Retrospective sert, quant à elle, à analyser le fonctionnement de l'équipe et à décider d'actions d'amélioration. Le Scrum Master aide notamment à faire émerger et à lever les obstacles.
+
+**Quelles responsabilités ai-je réellement assumées pendant l'absence du Product Owner ?**
+
+Pendant l'absence du Product Owner, j'ai temporairement pris en charge plusieurs responsabilités liées à la préparation du projet. Le Product Owner porte normalement la vision du produit, clarifie les besoins et ordonne le Product Backlog. De mon côté, j'ai formalisé et précisé des User Stories, décomposé celles-ci en tâches techniques, préparé les spécifications techniques, organisé le tableau Kanban et proposé une planification prévisionnelle en sept sprints. J'ai donc couvert temporairement plusieurs dimensions de la préparation, qui auraient normalement nécessité une collaboration entre le Product Owner et les autres membres de l'équipe. Je n'ai toutefois pas exercé seul l'ensemble des responsabilités Scrum : les développeurs restent responsables de l'estimation et de la construction du Sprint Backlog, et les événements Scrum n'ont pas été réellement exécutés dans le cadre de cette préparation.
+
+**Quelle a été la principale difficulté de cette double responsabilité ?**
+
+La principale difficulté a été de faire le lien entre les besoins métier et leur traduction technique. Certaines User Stories exprimaient une intention générale, mais ne donnaient pas toujours suffisamment de détails pour déterminer précisément comment répondre au besoin. Il fallait alors identifier les informations manquantes et les questions à poser pour clarifier le fonctionnement attendu. Avec une équipe complète, j'aurais davantage organisé ces échanges entre le Product Owner, les utilisateurs et les développeurs. Cela aurait permis de clarifier les besoins en amont, de mieux définir les critères d'acceptation et de limiter les incertitudes avant le découpage technique. Cette expérience m'a montré qu'une bonne préparation technique dépend d'abord d'une bonne compréhension du besoin métier.
+
 ## 5. Les spécifications techniques
 
 Pour les spécifications techniques, j'ai proposé plusieurs technologies adaptées aux besoins identifiés.
