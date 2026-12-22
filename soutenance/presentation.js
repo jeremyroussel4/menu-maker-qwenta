@@ -396,6 +396,12 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.8, y: 4.98, w: 11.75, h: 0.72,
     fontFace: SANS, fontSize: 15, color: C.tealDeep, margin: 0, valign: "middle",
   });
+  s.addText("Voir le scénario de test prévu →", {
+    x: 0.55, y: 5.92, w: 3.8, h: 0.36,
+    fontFace: SANS, fontSize: 12, bold: true, color: C.teal,
+    margin: 0,
+    hyperlink: { slide: 21, tooltip: "Ouvrir le scénario de test du premier parcours" },
+  });
   footer(s, 6);
   s.addNotes(
     "Lire les trois pastilles, puis les trois groupes de cartes.\n\n" +
@@ -403,7 +409,8 @@ function titleBlock(slide, eyebrow, title) {
       "La durée prévue est de deux semaines. Sept tâches sont retenues, estimées à 24 points. " +
       "K01 à K04 posent le socle technique et les données. K05 crée le formulaire, K06 implémente l’authentification par e-mail côté API, et K07 relie le formulaire à cette API. " +
       "K07 transforme donc les briques précédentes en un parcours visible et testable : saisie de l’adresse, demande du lien, puis retour de confirmation ou d’erreur. " +
-      "C’est une prévision : ce sprint n’a pas encore été réalisé. Les points mesurent un effort, pas des jours de travail. »"
+      "C’est une prévision : ce sprint n’a pas encore été réalisé. Les points mesurent un effort, pas des jours de travail. »\n\n" +
+      "Le lien ouvre une annexe qui décrit comment ce parcours pourrait être vérifié une fois développé."
   );
 }
 
@@ -739,6 +746,20 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.55, y: 5.7, w: 12.2, h: 0.4,
     fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
   });
+  s.addText("Ouvrir la carte d’architecture →", {
+    x: 0.55, y: 6.22, w: 3.8, h: 0.42,
+    fontFace: SANS, fontSize: 13, bold: true, color: C.white,
+    fill: { color: C.teal },
+    align: "center", valign: "middle", margin: 0.04,
+    hyperlink: { slide: 20, tooltip: "Ouvrir la carte mentale détaillée" },
+  });
+  s.addText("Voir la carte du parcours →", {
+    x: 4.55, y: 6.22, w: 3.8, h: 0.42,
+    fontFace: SANS, fontSize: 12, bold: true, color: C.teal,
+    fill: { color: C.chip },
+    align: "center", valign: "middle", margin: 0.04,
+    hyperlink: { slide: 22, tooltip: "Ouvrir la carte du parcours technique" },
+  });
   footer(s, 10);
   s.addNotes(
     "La stack proposée : Vue 3 et Vite pour l’interface, Node.js et Express pour l’API, PostgreSQL pour les données, Cloudinary pour les images.\n\n" +
@@ -748,6 +769,7 @@ function titleBlock(slide, eyebrow, title) {
       "mais il protège moins bien ce genre de liens.\n\n" +
       "Sur le schéma : restaurateur, menu, catégorie, plat. La photo ne va pas dans la base. " +
       "Cloudinary la stocke, et la base conserve le lien.\n\n" +
+      "Le bouton ouvre une carte d’architecture en annexe, avec les avantages et les alternatives envisagées.\n\n" +
       "Ce sont des propositions, à valider avec le product owner. Plusieurs points restent ouverts, par exemple la durée du lien de connexion."
   );
 }
@@ -1007,11 +1029,18 @@ function titleBlock(slide, eyebrow, title) {
     x: 0.75, y: 3.85, w: 11, h: 0.4,
     fontFace: SANS, fontSize: 18, color: C.muted, margin: 0,
   });
+  s.addText("Voir le scénario de test du premier parcours →", {
+    x: 0.75, y: 4.55, w: 5.2, h: 0.38,
+    fontFace: SANS, fontSize: 14, bold: true, color: C.teal,
+    margin: 0,
+    hyperlink: { slide: 21, tooltip: "Ouvrir l’annexe sur le test du parcours K01 à K07" },
+  });
   s.addNotes(
     "Je laisse la parole.\n\n" +
       "Points sur lesquels je peux revenir si on me le demande :\n" +
       "— le schéma PostgreSQL et la différence avec une base document ;\n" +
       "— le sprint 1 : pourquoi K01 à K07, 24 points, et comment K07 rend le parcours de connexion testable ;\n" +
+      "— comment le parcours de connexion pourrait être testé, sans prétendre qu’il a déjà été développé ;\n" +
       "— la prévision totale : sept sprints, quatorze semaines, à recalibrer après le premier sprint réel ;\n" +
       "— un exemple de carte Kanban, de la user story jusqu’aux critères d’acceptation ;\n" +
       "— pourquoi Vue 3 plutôt que React pour l’aperçu en direct ;\n" +
@@ -1019,6 +1048,329 @@ function titleBlock(slide, eyebrow, title) {
       "Tableau : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n" +
       "User stories : https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link\n" +
       "Tableau Feedly, organisé par axe : https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d"
+  );
+}
+
+// ── Annexe : carte mentale de l’architecture ────────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  titleBlock(s, "ANNEXE   ·   TECHNIQUE", "Carte mentale de l’architecture");
+  s.addText("Une proposition reliée aux besoins du restaurateur — choix à valider avant le développement", {
+    x: 0.55, y: 1.12, w: 12.2, h: 0.28,
+    fontFace: SANS, fontSize: 13, color: C.muted, margin: 0,
+  });
+
+  const cards = [
+    {
+      x: 0.55, y: 1.55, color: C.teal,
+      eyebrow: "INTERFACE · APERÇU EN DIRECT",
+      title: "Vue 3 + Vite",
+      body: "Vue réagit aux changements pour actualiser l’aperçu; ses composants structurent l’interface. Vite fournit le serveur de développement et le build.\nAlternative : React convient aussi; Vue est retenu pour son modèle réactif, adapté à l’aperçu en direct.",
+    },
+    {
+      x: 8.18, y: 1.55, color: "B57C34",
+      eyebrow: "API · ÉCHANGES AVEC LE CLIENT",
+      title: "Node.js + Express",
+      body: "Node exécute JavaScript côté serveur; Express organise les routes de l’API REST avec peu de structure imposée.\nAlternative : FastAPI (Python) apporte un autre écosystème et de la validation intégrée; Node réutilise ici JavaScript côté client.",
+    },
+    {
+      x: 0.55, y: 4.45, color: "647FB0",
+      eyebrow: "DONNÉES · COHÉRENCE",
+      title: "PostgreSQL",
+      body: "Tables, clés étrangères et transactions encadrent les liens restaurateur → menu → catégorie → plat.\nAlternative : MongoDB est souple pour les documents; PostgreSQL correspond aux relations stables du projet.",
+    },
+    {
+      x: 8.18, y: 4.45, color: C.tealDeep,
+      eyebrow: "IMAGES · EXPORT PDF",
+      title: "Cloudinary + html-to-image / jsPDF",
+      body: "Cloudinary héberge et transforme les photos; PostgreSQL en garde les références. html-to-image + jsPDF réutilise l’aperçu pour produire le PDF dans le navigateur.\nAlternative : stockage objet et traitement dédié, ou génération serveur (Chromium). La qualité d’impression reste à tester.",
+    },
+  ];
+
+  const centerX = 5.48;
+  const centerY = 3.55;
+  const centerW = 2.38;
+  const centerH = 0.75;
+  const connectors = [
+    [centerX, centerY + 0.12, -0.33, -0.3],
+    [centerX + centerW, centerY + 0.12, 0.33, -0.3],
+    [centerX, centerY + centerH - 0.12, -0.33, 0.3],
+    [centerX + centerW, centerY + centerH - 0.12, 0.33, 0.3],
+  ];
+  connectors.forEach(([x, y, w, h]) => {
+    s.addShape(pres.shapes.LINE, {
+      x, y, w, h, line: { color: C.line, width: 2 },
+    });
+  });
+
+  cards.forEach((card) => {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x: card.x, y: card.y, w: 4.6, h: 2.12,
+      fill: { color: C.card },
+      line: { color: card.color, width: 1.4 },
+      rectRadius: 0.08,
+    });
+    s.addText(card.eyebrow, {
+      x: card.x + 0.2, y: card.y + 0.15, w: 4.2, h: 0.22,
+      fontFace: SANS, fontSize: 10, bold: true, color: card.color,
+      charSpacing: 0.5, margin: 0,
+    });
+    s.addText(card.title, {
+      x: card.x + 0.2, y: card.y + 0.43, w: 4.2, h: 0.36,
+      fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
+    });
+    s.addText(card.body, {
+      x: card.x + 0.2, y: card.y + 0.87, w: 4.2, h: 1.08,
+      fontFace: SANS, fontSize: 11.5, color: C.soft,
+      breakLine: false, margin: 0.02, valign: "top",
+    });
+  });
+
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: centerX, y: centerY, w: centerW, h: centerH,
+    fill: { color: C.tealDeep },
+    rectRadius: 0.08,
+  });
+  s.addText("MENU MAKER", {
+    x: centerX + 0.1, y: centerY + 0.12, w: centerW - 0.2, h: 0.25,
+    fontFace: FONT, fontSize: 17, bold: true, color: C.white,
+    align: "center", margin: 0,
+  });
+  s.addText("architecture proposée", {
+    x: centerX + 0.1, y: centerY + 0.4, w: centerW - 0.2, h: 0.2,
+    fontFace: SANS, fontSize: 10, color: "E7F3F0",
+    align: "center", margin: 0,
+  });
+  s.addText("Flux : Vue → API Express → PostgreSQL   ·   Photos : Cloudinary   ·   PDF : navigateur", {
+    x: 0.55, y: 6.72, w: 11.9, h: 0.22,
+    fontFace: SANS, fontSize: 11, color: C.muted,
+    align: "center", margin: 0,
+  });
+  s.addText("← Retour à la diapo technique", {
+    x: 10.25, y: 0.38, w: 2.55, h: 0.28,
+    fontFace: SANS, fontSize: 11, bold: true, color: C.teal,
+    align: "right", margin: 0,
+    hyperlink: { slide: 10, tooltip: "Retour aux spécifications techniques" },
+  });
+  s.addText("Voir le parcours →", {
+    x: 8.15, y: 0.38, w: 1.9, h: 0.28,
+    fontFace: SANS, fontSize: 11, bold: true, color: C.teal,
+    align: "right", margin: 0,
+    hyperlink: { slide: 22, tooltip: "Ouvrir la carte du parcours technique" },
+  });
+  footer(s, 20);
+  s.addNotes(
+    "Cette carte détaille la proposition d’architecture, pas une application déjà développée.\n\n" +
+      "L’interface Vue réactive l’aperçu; l’API Node et Express traite les échanges; PostgreSQL garde les données liées. " +
+      "Cloudinary héberge et transforme les photos, tandis que le PDF est envisagé côté navigateur avec html-to-image et jsPDF.\n\n" +
+      "Chaque alternative est une option possible, pas une comparaison universelle. " +
+      "Le choix final dépendra de l’équipe, des contraintes et des tests, notamment pour la qualité du PDF.\n\n" +
+      "Le lien « Voir le parcours » ouvre une deuxième carte qui suit les principales étapes côté utilisateur et côté système."
+  );
+}
+
+// ── Annexe : scénario de test du premier parcours ────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  titleBlock(s, "ANNEXE   ·   SPRINT 1", "Comment tester le premier parcours");
+  s.addText("Scénario futur pour K01–K07 : une demande de lien d’accès par e-mail, de l’interface à l’API.", {
+    x: 0.55, y: 1.12, w: 12.2, h: 0.3,
+    fontFace: SANS, fontSize: 14, color: C.muted, margin: 0,
+  });
+
+  const steps = [
+    ["01   ·   SAISIR", "Dans le navigateur de bureau, ouvrir la page de connexion et saisir une adresse e-mail valide."],
+    ["02   ·   ENVOYER", "Soumettre le formulaire; vérifier que la demande part vers l’API (K07) et reçoit une réponse."],
+    ["03   ·   VÉRIFIER", "Contrôler le retour visible; si l’envoi est activé, vérifier le courriel et le lien reçu."],
+  ];
+  steps.forEach((step, i) => {
+    const x = 0.55 + i * 4.15;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x, y: 1.62, w: 3.95, h: 1.55,
+      fill: { color: C.card },
+      line: { color: C.line, width: 1 },
+      rectRadius: 0.08,
+    });
+    s.addText(step[0], {
+      x: x + 0.2, y: 1.82, w: 3.55, h: 0.25,
+      fontFace: SANS, fontSize: 11, bold: true, color: C.teal,
+      charSpacing: 0.5, margin: 0,
+    });
+    s.addText(step[1], {
+      x: x + 0.2, y: 2.18, w: 3.55, h: 0.78,
+      fontFace: SANS, fontSize: 14, color: C.soft, margin: 0,
+      valign: "top",
+    });
+    if (i < steps.length - 1) {
+      s.addText("→", {
+        x: x + 3.95, y: 2.13, w: 0.2, h: 0.4,
+        fontFace: SANS, fontSize: 18, color: C.teal,
+        align: "center", valign: "middle", margin: 0,
+      });
+    }
+  });
+
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: 0.55, y: 3.55, w: 7.45, h: 2.15,
+    fill: { color: C.chip },
+    rectRadius: 0.08,
+  });
+  s.addText("Critères d’acceptation à vérifier", {
+    x: 0.82, y: 3.78, w: 6.9, h: 0.34,
+    fontFace: FONT, fontSize: 20, color: C.tealDeep, margin: 0,
+  });
+  s.addText(
+    "• Adresse valide : la demande atteint l’API et une confirmation est affichée.\n" +
+      "• Adresse vide ou invalide : une validation est présentée, sans appel API.\n" +
+      "• Erreur de l’API : un message d’erreur apparaît, sans faux état de succès.",
+    {
+      x: 0.82, y: 4.28, w: 6.9, h: 1.16,
+      fontFace: SANS, fontSize: 13, color: C.soft,
+      breakLine: false, margin: 0.02, valign: "top",
+    }
+  );
+
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: 8.25, y: 3.55, w: 4.53, h: 2.15,
+    fill: { color: C.card },
+    line: { color: C.line, width: 1 },
+    rectRadius: 0.08,
+  });
+  s.addText("À confirmer avant le test", {
+    x: 8.5, y: 3.78, w: 4.05, h: 0.34,
+    fontFace: FONT, fontSize: 18, color: C.ink, margin: 0,
+  });
+  s.addText(
+    "• Le message attendu et le service d’envoi.\n" +
+      "• Le comportement du lien reçu : durée de validité et usage.\n" +
+      "Ces règles restent à définir avec le Product Owner.",
+    {
+      x: 8.5, y: 4.28, w: 4.05, h: 1.16,
+      fontFace: SANS, fontSize: 12, color: C.soft,
+      breakLine: false, margin: 0.02, valign: "top",
+    }
+  );
+
+  s.addText("Test prévu — ni l’application ni ce parcours ne sont encore développés.", {
+    x: 0.55, y: 6.08, w: 12.2, h: 0.34,
+    fontFace: SANS, fontSize: 13, bold: true, color: C.tealDeep,
+    align: "center", margin: 0,
+  });
+  s.addText("← Retour à Sprint 1", {
+    x: 9.45, y: 0.38, w: 1.55, h: 0.28,
+    fontFace: SANS, fontSize: 10, bold: true, color: C.teal,
+    align: "right", margin: 0,
+    hyperlink: { slide: 6, tooltip: "Retour à la diapo Sprint 1" },
+  });
+  s.addText("← Questions", {
+    x: 11.2, y: 0.38, w: 1.58, h: 0.28,
+    fontFace: SANS, fontSize: 10, bold: true, color: C.teal,
+    align: "right", margin: 0,
+    hyperlink: { slide: 19, tooltip: "Retour à la diapo Questions" },
+  });
+  footer(s, 21);
+  s.addNotes(
+    "Présenter cela comme un scénario de vérification à préparer pour le futur développement, pas comme un test exécuté.\n\n" +
+      "On part d’une adresse valide : le formulaire envoie une demande à l’API, puis l’utilisateur voit le retour prévu. " +
+      "On vérifie aussi les cas d’adresse manquante ou invalide et l’erreur de l’API, pour éviter un faux succès.\n\n" +
+      "Si l’envoi de courriel est inclus dans l’incrément, vérifier la réception dans une boîte de test et l’ouverture du lien. " +
+      "La durée de validité, l’usage du lien et le message exact restent à décider avec le Product Owner."
+  );
+}
+
+// ── Annexe : carte mentale du parcours technique ────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  titleBlock(s, "ANNEXE   ·   PARCOURS", "De la création à la diffusion");
+  s.addText("Une vue d’ensemble du flux envisagé — détails d’authentification et d’intégration à confirmer.", {
+    x: 0.55, y: 1.12, w: 12.2, h: 0.3,
+    fontFace: SANS, fontSize: 13, color: C.muted, margin: 0,
+  });
+
+  const branches = [
+    { x: 0.55, y: 1.52, color: C.teal, label: "01   ·   INTERFACE — VUE 3", text: "Créer ou ouvrir un menu, modifier textes et styles; Vue actualise l’aperçu." },
+    { x: 0.55, y: 2.78, color: "B65D65", label: "02   ·   CONNEXION — LIEN E-MAIL", text: "Demander un lien par e-mail via l’API; le fonctionnement exact du lien reste à valider." },
+    { x: 0.55, y: 4.04, color: "3D6F9E", label: "03   ·   SAUVEGARDER — POST", text: "Flux proposé : Vue envoie le menu à Express; données et droits sont vérifiés avant la réponse." },
+    { x: 0.55, y: 5.3, color: "4B6193", label: "04   ·   RETROUVER — GET", text: "Flux proposé : l’API vérifie les droits et renvoie à Vue les menus enregistrés de l’utilisateur." },
+    { x: 8.18, y: 1.52, color: "7B61A8", label: "05   ·   DONNÉES — POSTGRESQL", text: "Restaurateur → menus → catégories → plats; clés étrangères et suppressions en cascade." },
+    { x: 8.18, y: 2.78, color: C.teal, label: "06   ·   IMAGES — CLOUDINARY", text: "Cloudinary héberge et transforme les images; PostgreSQL conserve l’identifiant et l’URL." },
+    { x: 8.18, y: 4.04, color: "B65D65", label: "07   ·   PDF — EXPORT", text: "Aperçu HTML/CSS → html-to-image → jsPDF → téléchargement; rendu à tester." },
+    { x: 8.18, y: 5.3, color: "C25C55", label: "08   ·   IMPRESSION / PARTAGE", text: "Impression via back-office; Instagram et Deliveroo par redirection. Modalités à confirmer." },
+  ];
+
+  const hub = { x: 5.55, y: 3.25, w: 2.23, h: 0.92 };
+  branches.forEach((branch) => {
+    const leftSide = branch.x < hub.x;
+    const x1 = leftSide ? hub.x : hub.x + hub.w;
+    const x2 = leftSide ? branch.x + 4.65 : branch.x;
+    const y1 = hub.y + hub.h / 2;
+    const y2 = branch.y + 0.53;
+    s.addShape(pres.shapes.LINE, {
+      x: x1, y: y1, w: x2 - x1, h: y2 - y1,
+      line: { color: branch.color, width: 1.5 },
+    });
+  });
+
+  branches.forEach((branch) => {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x: branch.x, y: branch.y, w: 4.65, h: 1.06,
+      fill: { color: C.card },
+      line: { color: branch.color, width: 1.2 },
+      rectRadius: 0.08,
+    });
+    s.addText(branch.label, {
+      x: branch.x + 0.18, y: branch.y + 0.12, w: 4.29, h: 0.2,
+      fontFace: SANS, fontSize: 10, bold: true, color: branch.color,
+      charSpacing: 0.35, margin: 0,
+    });
+    s.addText(branch.text, {
+      x: branch.x + 0.18, y: branch.y + 0.39, w: 4.29, h: 0.55,
+      fontFace: SANS, fontSize: 11.5, color: C.soft,
+      margin: 0.02, valign: "middle",
+    });
+  });
+
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: hub.x, y: hub.y, w: hub.w, h: hub.h,
+    fill: { color: C.tealDeep },
+    rectRadius: 0.1,
+  });
+  s.addText("MENU MAKER", {
+    x: hub.x + 0.1, y: hub.y + 0.18, w: hub.w - 0.2, h: 0.26,
+    fontFace: FONT, fontSize: 17, bold: true, color: C.white,
+    align: "center", margin: 0,
+  });
+  s.addText("du besoin à la diffusion", {
+    x: hub.x + 0.1, y: hub.y + 0.5, w: hub.w - 0.2, h: 0.2,
+    fontFace: SANS, fontSize: 9.5, color: "E7F3F0",
+    align: "center", margin: 0,
+  });
+  s.addText("Carte de travail : les choix et flux sont des propositions, à confirmer avec le Product Owner.", {
+    x: 0.55, y: 6.61, w: 12.2, h: 0.26,
+    fontFace: SANS, fontSize: 11, color: C.muted,
+    align: "center", margin: 0,
+  });
+  s.addText("← Carte technique", {
+    x: 9.5, y: 0.38, w: 1.55, h: 0.28,
+    fontFace: SANS, fontSize: 10, bold: true, color: C.teal,
+    align: "right", margin: 0,
+    hyperlink: { slide: 20, tooltip: "Retour à la carte des choix techniques" },
+  });
+  s.addText("← Questions", {
+    x: 11.2, y: 0.38, w: 1.58, h: 0.28,
+    fontFace: SANS, fontSize: 10, bold: true, color: C.teal,
+    align: "right", margin: 0,
+    hyperlink: { slide: 19, tooltip: "Retour à la diapo Questions" },
+  });
+  footer(s, 22);
+  s.addNotes(
+    "Cette carte reprend le principe visuel du schéma fourni et suit les étapes du projet, de l’interface à la diffusion.\n\n" +
+      "Présenter les flux POST et GET comme des propositions. Les détails du lien de connexion et des intégrations externes restent à confirmer. " +
+      "Pour le PDF, rappeler que la qualité du rendu doit être validée par un prototype.\n\n" +
+      "Cette vue explique le parcours général; la diapo 20 compare plus en détail les technologies et leurs alternatives."
   );
 }
 
