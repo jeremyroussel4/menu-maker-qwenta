@@ -88,9 +88,9 @@ Ces technologies sont des choix argumentés à partir des besoins identifiés. E
 
 J'ai organisé ma veille autour de deux axes : le développement Web de manière générale, avec les standards, les navigateurs, l'accessibilité et la sécurité ; puis les technologies propres à Menu Maker, comme Vue, Express, PostgreSQL ou Cloudinary.
 
-**[À L'ÉCRAN — ouvrir Feedly, montrer les deux axes et quelques sources]**
+**[À L'ÉCRAN — afficher la diapo de veille et citer un exemple par axe]**
 
-J'ai utilisé Feedly pour regrouper et suivre différentes sources et leurs nouvelles publications. Cela me permet de garder un œil sur les évolutions et les nouveautés technologiques.
+J'ai utilisé Feedly pour regrouper et suivre différentes sources et leurs nouvelles publications. Par exemple, MDN pour le développement Web général et Vue.js pour les technologies de Menu Maker. Les captures détaillées des sources sont en annexe si vous souhaitez les consulter.
 
 Je distingue cette veille continue des recherches ponctuelles faites pour les spécifications. Dans les spécifications, j'ai noté les ressources précises consultées pour répondre à des besoins particuliers. Feedly sert plutôt à suivre les publications dans la durée.
 
@@ -114,7 +114,7 @@ Je vous remercie pour votre attention et je suis prêt à répondre à vos quest
 
 - Les mentions **[À L'ÉCRAN]** sont des actions à effectuer, pas des phrases à lire.
 - Ne détaillez pas chaque ticket : montrez le tableau, puis choisissez quelques cartes représentatives.
-- Ne lisez pas les noms de toutes les sources Feedly : montrez les deux axes et expliquez votre méthode de sélection.
+- Pour la veille, présentez un exemple par axe et expliquez votre méthode de sélection; gardez les captures détaillées en annexe.
 - Si une diapositive contient déjà une liste ou un chiffre, ne le relisez pas intégralement : commentez ce qu'il signifie.
 - Gardez toujours en tête la distinction entre **préparé / proposé** et **réalisé / développé**.
 - Si vous perdez le fil, revenez à cette question : « Qu'est-ce que j'ai préparé, pourquoi, et comment l'équipe pourra-t-elle s'en servir ? »

@@ -124,20 +124,24 @@ function titleBlock(slide, eyebrow, title) {
   bg(s);
   titleBlock(s, "SOMMAIRE", "Le fil de la présentation");
   const items = [
-    "Contexte du projet",
-    "Aperçu de la maquette",
-    "Sprints et estimations",
-    "Tableau Kanban",
-    "Spécifications techniques",
-    "Veille technologique",
-    "Conclusion",
-    "Questions",
+    { label: "Contexte du projet", slide: 3 },
+    { label: "Aperçu de la maquette", slide: 4 },
+    { label: "Sprints et estimations", slide: 8 },
+    { label: "Tableau Kanban", slide: 9 },
+    { label: "Spécifications techniques", slide: 10 },
+    { label: "Veille technologique", slide: 11 },
+    { label: "Conclusion", slide: 12 },
+    { label: "Questions", slide: 13 },
   ];
-  items.forEach((label, i) => {
+  items.forEach((item, i) => {
     const col = i < 4 ? 0 : 1;
     const row = i % 4;
     const x = 0.55 + col * 6.35;
     const y = 1.55 + row * 1.25;
+    const hyperlink = {
+      slide: item.slide,
+      tooltip: `Aller à la diapositive « ${item.label} »`,
+    };
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
       x, y, w: 6.0, h: 1.05,
       fill: { color: C.card },
@@ -147,10 +151,12 @@ function titleBlock(slide, eyebrow, title) {
     s.addText(String(i + 1).padStart(2, "0"), {
       x: x + 0.22, y: y + 0.26, w: 0.8, h: 0.52,
       fontFace: FONT, fontSize: 22, italic: true, color: C.teal, margin: 0, valign: "middle",
+      hyperlink,
     });
-    s.addText(label, {
+    s.addText(item.label, {
       x: x + 1.15, y: y + 0.26, w: 4.5, h: 0.52,
       fontFace: SANS, fontSize: 20, color: C.ink, margin: 0, valign: "middle",
+      hyperlink,
     });
   });
   footer(s, 2);
@@ -675,7 +681,7 @@ function titleBlock(slide, eyebrow, title) {
   );
   footer(s, 9);
   s.addNotes(
-    "Le tableau est public : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n" +
+    "Le tableau Trello : https://trello.com/invite/b/6b0ea33862f2dc7d495f318a/ATTI5ee50175f0b41e01488367e35cf95ce1B4FC2E3C/projet-9-menu-maker-by-qwenta\n" +
       "Les user stories : https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link\n\n" +
       "Quatre colonnes : À faire, En cours, À tester, Terminé. " +
       "Les 43 cartes vont de K01 à K43 : P1, puis P2, puis le branding P3. Elles sont dans À faire, parce que le développement n’a pas commencé. " +
@@ -803,14 +809,14 @@ function titleBlock(slide, eyebrow, title) {
     {
       kicker: "AXE 1 · DÉVELOPPEMENT WEB GÉNÉRAL",
       title: "Standards et bonnes pratiques",
-      body: "W3C, MDN, web.dev, Chrome for Developers et PortSwigger : standards, API web, accessibilité et sécurité.",
-      alt: "5 sources suivies. Le détail est dans le PDF.",
+      body: "Exemple : MDN pour les standards, les API Web et les bonnes pratiques.",
+      alt: "Autres flux : W3C, web.dev, Chrome for Developers et PortSwigger.",
     },
     {
       kicker: "AXE 2 · MENU MAKER",
       title: "Technologies du projet",
-      body: "Cloudinary, Node.js, Express.js, Vue.js, PostgreSQL News, jsPDF et html-to-image. Ces sept flux couvrent la stack du projet.",
-      alt: "7 sources suivies, dont PostgreSQL News.",
+      body: "Exemple : Vue.js, en lien avec l’interface et l’aperçu réactif.",
+      alt: "Autres flux : Cloudinary, Node.js, Express, PostgreSQL, jsPDF et html-to-image.",
     },
   ];
   axes.forEach((axis, i) => {
@@ -852,14 +858,14 @@ function titleBlock(slide, eyebrow, title) {
       fontFace: SANS, fontSize: 14, color: C.tealDeep, align: "center", valign: "middle", margin: 0,
     });
   });
-  s.addText("Ces slides sont un aperçu. Les captures détaillées sont dans le PDF de veille.", {
+  s.addText("Un exemple par axe; les captures détaillées sont en annexe.", {
     x: 0.55, y: 5.84, w: 12.2, h: 0.3,
     fontFace: SANS, fontSize: 15, color: C.ink, margin: 0,
   });
   s.addText(
     [
       {
-        text: "Voir le tableau Feedly",
+        text: "Ouvrir Feedly →",
         options: {
           hyperlink: {
             url: "https://feedly.com/i/my/me",
@@ -872,22 +878,133 @@ function titleBlock(slide, eyebrow, title) {
     ],
     { x: 0.55, y: 6.28, w: 4.6, h: 0.3, margin: 0 }
   );
+  s.addText("Voir les captures en annexe →", {
+    x: 7.25, y: 6.28, w: 5.5, h: 0.3,
+    fontFace: SANS, fontSize: 14, color: C.teal,
+    align: "right", margin: 0,
+    hyperlink: { slide: 14, tooltip: "Ouvrir les captures détaillées de la veille en annexe" },
+  });
   s.addNotes(
     "Dans Feedly, les deux axes sont « Développement web général » et « Menu Maker ». " +
       "Le premier rassemble cinq sources : W3C, MDN, web.dev, Chrome for Developers et PortSwigger. " +
       "Le second en rassemble sept : Cloudinary, Node.js, Express.js, Vue.js, PostgreSQL News, jsPDF et html-to-image.\n\n" +
-      "Ces slides sont un aperçu. Les captures détaillées sont dans le PDF de veille.\n\n" +
+      "À l’oral, présenter un exemple par axe. Les captures des autres sources sont en annexe.\n\n" +
       "Point important à dire à l’oral : ces captures prouvent que je suivais ces sources dans Feedly. " +
       "Elles ne prouvent pas que j’ai lu ni utilisé chaque article affiché. Je ne présente donc pas ces articles comme des lectures réalisées.\n\n" +
       "Les choix techniques restent ceux présentés dans les spécifications : Vue 3 pour les interfaces réactives, " +
       "Cloudinary pour les photos, et des liens de partage plutôt qu’une publication automatique sur Instagram. " +
       "Je distingue ces décisions de la preuve d’abonnement apportée par Feedly.\n\n" +
-      "Le lien ouvre le tableau Feedly, organisé par axe : https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d"
+      "Le lien ouvre Feedly : https://feedly.com/i/my/me"
   );
   footer(s, 11);
 }
 
-// ── Captures Feedly ─────────────────────────────────────────────────────────
+// ── Conclusion ──────────────────────────────────────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  titleBlock(s, "07   ·   CONCLUSION", "Conclusion");
+  const points = [
+    ["01", "Besoin traduit", "Les besoins du client sont devenus des spécifications techniques claires."],
+    ["02", "Travail organisé", "Le Kanban couvre le P1, le P2 et le P3, avec critères d’acceptation et estimations."],
+    ["03", "Solution réaliste", "La stack proposée est adaptée au projet, et elle reste à valider avec Qwenta."],
+  ];
+  points.forEach((p, i) => {
+    const y = 1.55 + i * 1.45;
+    s.addText(p[0], {
+      x: 0.55, y, w: 1.15, h: 0.7,
+      fontFace: FONT, fontSize: 26, italic: true, color: C.teal, margin: 0, valign: "middle",
+    });
+    s.addText(p[1], {
+      x: 1.9, y, w: 10.5, h: 0.42,
+      fontFace: FONT, fontSize: 22, color: C.ink, margin: 0,
+    });
+    s.addText(p[2], {
+      x: 1.9, y: y + 0.46, w: 10.5, h: 0.5,
+      fontFace: SANS, fontSize: 16, color: C.soft, margin: 0,
+    });
+  });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: 0.55, y: 5.95, w: 12.23, h: 0.78,
+    fill: { color: C.chip },
+    rectRadius: 0.08,
+  });
+  s.addText("Je suis prêt à répondre aux questions.", {
+    x: 0.8, y: 5.95, w: 11.75, h: 0.78,
+    fontFace: FONT, fontSize: 20, italic: true, color: C.tealDeep, margin: 0, valign: "middle",
+  });
+  footer(s, 12);
+  s.addNotes(
+    "Trois points à retenir.\n\n" +
+      "J’ai transformé le besoin de Qwenta en spécifications : ce que l’application doit faire, avec quelle stack, et comment les données s’organisent.\n\n" +
+      "J’ai organisé le travail. Les stories P1, P2 et P3 sont découpées en cartes, avec une façon de vérifier qu’elles sont finies.\n\n" +
+      "La solution est réaliste pour ce projet. Elle n’est pas encore figée : quelques questions restent ouvertes avec le product owner, " +
+      "par exemple le détail du partage Instagram et Deliveroo.\n\n" +
+      "Je suis prêt pour les questions."
+  );
+}
+
+// ── Questions ───────────────────────────────────────────────────────────────
+{
+  const s = pres.addSlide();
+  bg(s);
+  s.addShape(pres.shapes.RECTANGLE, {
+    x: 0, y: 0, w: 0.18, h: H, fill: { color: C.teal },
+  });
+  s.addText("MENU MAKER BY QWENTA", {
+    x: 0.75, y: 2.05, w: 11, h: 0.34,
+    fontFace: SANS, fontSize: 14, color: C.teal, margin: 0, charSpacing: 1.8,
+  });
+  s.addText("Questions ?", {
+    x: 0.75, y: 2.5, w: 11, h: 1.1,
+    fontFace: FONT, fontSize: 60, color: C.ink, margin: 0,
+  });
+  s.addText("Jérémy Roussel    ·    Décembre 2026", {
+    x: 0.75, y: 3.85, w: 11, h: 0.4,
+    fontFace: SANS, fontSize: 18, color: C.muted, margin: 0,
+  });
+  s.addText("Voir le scénario de test du premier parcours →", {
+    x: 0.75, y: 4.55, w: 5.2, h: 0.38,
+    fontFace: SANS, fontSize: 14, bold: true, color: C.teal,
+    margin: 0,
+    hyperlink: { slide: 21, tooltip: "Ouvrir l’annexe sur le test du parcours K01 à K07" },
+  });
+  s.addText("Voir les captures Feedly →", {
+    x: 0.75, y: 5.02, w: 5.2, h: 0.38,
+    fontFace: SANS, fontSize: 14, bold: true, color: C.teal,
+    margin: 0,
+    hyperlink: { slide: 14, tooltip: "Ouvrir les captures détaillées de la veille" },
+  });
+  s.addText("Voir la carte d’architecture →", {
+    x: 6.8, y: 4.55, w: 5.75, h: 0.38,
+    fontFace: SANS, fontSize: 14, bold: true, color: C.teal,
+    margin: 0,
+    hyperlink: { slide: 20, tooltip: "Ouvrir l’annexe sur l’architecture proposée" },
+  });
+  s.addText("Voir la carte du parcours technique →", {
+    x: 6.8, y: 5.02, w: 5.75, h: 0.38,
+    fontFace: SANS, fontSize: 14, bold: true, color: C.teal,
+    margin: 0,
+    hyperlink: { slide: 22, tooltip: "Ouvrir l’annexe sur le parcours technique" },
+  });
+  s.addNotes(
+    "Je laisse la parole.\n\n" +
+      "Points sur lesquels je peux revenir si on me le demande :\n" +
+      "— le schéma PostgreSQL et la différence avec une base document ;\n" +
+      "— le sprint 1 : pourquoi K01 à K07, 24 points, et comment K07 rend le parcours de connexion testable ;\n" +
+      "— comment le parcours de connexion pourrait être testé, sans prétendre qu’il a déjà été développé ;\n" +
+      "— la carte d’architecture et le parcours technique, pour détailler les choix et les flux ;\n" +
+      "— la prévision totale : sept sprints, quatorze semaines, à recalibrer après le premier sprint réel ;\n" +
+      "— un exemple de carte Kanban, de la user story jusqu’aux critères d’acceptation ;\n" +
+      "— pourquoi Vue 3 plutôt que React pour l’aperçu en direct ;\n" +
+      "— ce qui reste à confirmer avec le product owner.\n\n" +
+      "Tableau : https://trello.com/invite/b/6b0ea33862f2dc7d495f318a/ATTI5ee50175f0b41e01488367e35cf95ce1B4FC2E3C/projet-9-menu-maker-by-qwenta\n" +
+      "User stories : https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link\n" +
+      "Feedly : https://feedly.com/i/my/me"
+  );
+}
+
+// ── Annexes : captures Feedly ───────────────────────────────────────────────
 {
   const captureSlides = [
     {
@@ -948,7 +1065,7 @@ function titleBlock(slide, eyebrow, title) {
   captureSlides.forEach((group, groupIndex) => {
     const s = pres.addSlide();
     bg(s);
-    titleBlock(s, group.axis, group.title);
+    titleBlock(s, "ANNEXE   ·   VEILLE", group.title);
     s.addText(group.sources, {
       x: 0.55, y: 1.15, w: 12.23, h: 0.27,
       fontFace: SANS, fontSize: 10.5, color: C.soft, margin: 0,
@@ -969,105 +1086,18 @@ function titleBlock(slide, eyebrow, title) {
         altText: `Feedly — ${group.axis}, source suivie : ${capture.name}`,
       });
     });
-    s.addText("Aperçu. Les captures détaillées sont dans le PDF de veille.", {
+    s.addText("Annexe — captures des sources suivies dans Feedly.", {
       x: 0.55, y: 6.84, w: 12.23, h: 0.18,
       fontFace: SANS, fontSize: 10, color: C.muted, margin: 0,
     });
-    footer(s, 12 + groupIndex);
+    footer(s, 14 + groupIndex);
     s.addNotes(
       `${group.axis}. ${group.sources}\n\n` +
-        `Cette page présente ${group.captures.map((capture) => capture.name).join(" et ")}. ` +
+        `Cette annexe présente ${group.captures.map((capture) => capture.name).join(" et ")}. ` +
         "La capture permet d’identifier la source et l’axe, mais elle atteste uniquement d’un abonnement ou d’un flux suivi dans Feedly. " +
-        "Elle ne prouve pas la lecture ni l’utilisation de chaque article. " +
-        "Les captures détaillées sont dans le PDF de veille. Ces slides n’en montrent qu’un aperçu."
+        "Elle ne prouve pas la lecture ni l’utilisation de chaque article."
     );
   });
-}
-
-// ── Conclusion ──────────────────────────────────────────────────────────────
-{
-  const s = pres.addSlide();
-  bg(s);
-  titleBlock(s, "07   ·   CONCLUSION", "Conclusion");
-  const points = [
-    ["01", "Besoin traduit", "Les besoins du client sont devenus des spécifications techniques claires."],
-    ["02", "Travail organisé", "Le Kanban couvre le P1, le P2 et le P3, avec critères d’acceptation et estimations."],
-    ["03", "Solution réaliste", "La stack proposée est adaptée au projet, et elle reste à valider avec Qwenta."],
-  ];
-  points.forEach((p, i) => {
-    const y = 1.55 + i * 1.45;
-    s.addText(p[0], {
-      x: 0.55, y, w: 1.15, h: 0.7,
-      fontFace: FONT, fontSize: 26, italic: true, color: C.teal, margin: 0, valign: "middle",
-    });
-    s.addText(p[1], {
-      x: 1.9, y, w: 10.5, h: 0.42,
-      fontFace: FONT, fontSize: 22, color: C.ink, margin: 0,
-    });
-    s.addText(p[2], {
-      x: 1.9, y: y + 0.46, w: 10.5, h: 0.5,
-      fontFace: SANS, fontSize: 16, color: C.soft, margin: 0,
-    });
-  });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-    x: 0.55, y: 5.95, w: 12.23, h: 0.78,
-    fill: { color: C.chip },
-    rectRadius: 0.08,
-  });
-  s.addText("Je suis prêt à répondre aux questions.", {
-    x: 0.8, y: 5.95, w: 11.75, h: 0.78,
-    fontFace: FONT, fontSize: 20, italic: true, color: C.tealDeep, margin: 0, valign: "middle",
-  });
-  footer(s, 18);
-  s.addNotes(
-    "Trois points à retenir.\n\n" +
-      "J’ai transformé le besoin de Qwenta en spécifications : ce que l’application doit faire, avec quelle stack, et comment les données s’organisent.\n\n" +
-      "J’ai organisé le travail. Les stories P1, P2 et P3 sont découpées en cartes, avec une façon de vérifier qu’elles sont finies.\n\n" +
-      "La solution est réaliste pour ce projet. Elle n’est pas encore figée : quelques questions restent ouvertes avec le product owner, " +
-      "par exemple le détail du partage Instagram et Deliveroo.\n\n" +
-      "Je suis prêt pour les questions."
-  );
-}
-
-// ── Questions ───────────────────────────────────────────────────────────────
-{
-  const s = pres.addSlide();
-  bg(s);
-  s.addShape(pres.shapes.RECTANGLE, {
-    x: 0, y: 0, w: 0.18, h: H, fill: { color: C.teal },
-  });
-  s.addText("MENU MAKER BY QWENTA", {
-    x: 0.75, y: 2.05, w: 11, h: 0.34,
-    fontFace: SANS, fontSize: 14, color: C.teal, margin: 0, charSpacing: 1.8,
-  });
-  s.addText("Questions ?", {
-    x: 0.75, y: 2.5, w: 11, h: 1.1,
-    fontFace: FONT, fontSize: 60, color: C.ink, margin: 0,
-  });
-  s.addText("Jérémy Roussel    ·    Décembre 2026", {
-    x: 0.75, y: 3.85, w: 11, h: 0.4,
-    fontFace: SANS, fontSize: 18, color: C.muted, margin: 0,
-  });
-  s.addText("Voir le scénario de test du premier parcours →", {
-    x: 0.75, y: 4.55, w: 5.2, h: 0.38,
-    fontFace: SANS, fontSize: 14, bold: true, color: C.teal,
-    margin: 0,
-    hyperlink: { slide: 21, tooltip: "Ouvrir l’annexe sur le test du parcours K01 à K07" },
-  });
-  s.addNotes(
-    "Je laisse la parole.\n\n" +
-      "Points sur lesquels je peux revenir si on me le demande :\n" +
-      "— le schéma PostgreSQL et la différence avec une base document ;\n" +
-      "— le sprint 1 : pourquoi K01 à K07, 24 points, et comment K07 rend le parcours de connexion testable ;\n" +
-      "— comment le parcours de connexion pourrait être testé, sans prétendre qu’il a déjà été développé ;\n" +
-      "— la prévision totale : sept sprints, quatorze semaines, à recalibrer après le premier sprint réel ;\n" +
-      "— un exemple de carte Kanban, de la user story jusqu’aux critères d’acceptation ;\n" +
-      "— pourquoi Vue 3 plutôt que React pour l’aperçu en direct ;\n" +
-      "— ce qui reste à confirmer avec le product owner.\n\n" +
-      "Tableau : https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta\n" +
-      "User stories : https://splashy-second-23b.notion.site/5766d43721308206b3918162f16ce392?v=2936d4372130828f9b1188d50979d4fd&source=copy_link\n" +
-      "Tableau Feedly, organisé par axe : https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d"
-  );
 }
 
 // ── Annexe : carte mentale de l’architecture ────────────────────────────────
