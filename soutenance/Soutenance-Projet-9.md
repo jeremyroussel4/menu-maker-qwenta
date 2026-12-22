@@ -2,120 +2,122 @@
 
 > **Texte oral — support pour une présentation d'environ 15 minutes**
 >
-> Les indications **[À L'ÉCRAN]** sont des repères pour vous : elles ne sont pas à lire. Ouvrez les documents et outils indiqués, montrez-les brièvement, puis revenez à votre fil oral. Les détails visibles dans les documents ne sont volontairement pas tous répétés ici.
+> Le texte ci-dessous suit l'ordre exact des diapositives. Les numéros en titre servent à retrouver rapidement sa place. Les indications **[À L'ÉCRAN]** ne sont pas à lire.
 >
 > **Point de vigilance :** le travail présenté est une préparation du développement. L'application n'a pas été développée et les sprints sont prévisionnels.
 
-## 1. Introduction — environ 1 min
+## Diapo 1 — Titre et introduction · 30 secondes
 
 Bonjour,
 
-Je vais vous présenter le travail que j'ai réalisé pour le projet 9 d'OpenClassrooms : Menu Maker by Qwenta.
+Je vais vous présenter mon travail pour le projet 9 d'OpenClassrooms : Menu Maker by Qwenta.
 
-Pendant l'absence du Product Owner, j'ai temporairement pris en charge une partie de la préparation du projet. J'ai travaillé sur la formalisation des besoins, les spécifications, le découpage des tâches, l'organisation prévisionnelle du développement et la veille technologique.
+Pendant l'absence du Product Owner, j'ai préparé une partie du projet : les besoins, les spécifications, le découpage des tâches, l'organisation prévisionnelle et la veille technologique.
 
-Je précise que je n'ai pas développé l'application. Mon travail consistait à préparer une base suffisamment claire pour que l'équipe puisse ensuite discuter des choix, les valider et commencer le développement.
+L'application n'a pas été développée. Mon objectif était de préparer une base de travail à discuter et à valider avec l'équipe.
 
-Je vais vous présenter le besoin, le parcours imaginé, la méthodologie et l'organisation du travail, puis les choix techniques et la veille.
+## Diapo 2 — Sommaire · 15 secondes
 
-## 2. Le besoin et la maquette — environ 2 min
+Je vais d'abord présenter le besoin et la maquette, puis la méthode et l'organisation des tâches. Je terminerai par les choix techniques, la veille et un bilan.
 
-Menu Maker est une application Web destinée aux restaurateurs. L'idée est de leur permettre de créer et de personnaliser leurs menus sans devoir utiliser un logiciel de mise en page compliqué.
+## Diapo 3 — Contexte du projet · 50 secondes
 
-Le restaurateur doit pouvoir créer un menu, ajouter des catégories et des plats, renseigner les informations, ajouter des photos et personnaliser la présentation. Il doit aussi pouvoir visualiser le résultat, enregistrer ses menus, les retrouver et les modifier. Le projet prévoit enfin des possibilités de téléchargement, d'impression et de diffusion.
+Qwenta souhaite proposer aux restaurateurs un outil simple pour préparer leurs menus personnalisés, sans devoir utiliser un logiciel de mise en page complexe.
 
-**[À L'ÉCRAN — ouvrir la maquette]**
+Pendant l'absence du Product Owner, mon rôle a été de préparer le développement : clarifier le besoin, rédiger les spécifications et organiser le travail. Je n'ai pas développé l'application.
 
-Je vais vous montrer le parcours imaginé dans la maquette. On part de la page d'accueil, puis le restaurateur s'identifie et accède à son espace personnel. Il peut retrouver ses menus ou en créer un nouveau, ajouter des catégories et des plats, puis personnaliser leur présentation.
+## Diapo 4 — Aperçu de la maquette · 1 minute 20
 
-Le point important est la prévisualisation : l'utilisateur doit pouvoir voir le résultat de ses modifications. La maquette permet donc de rendre le besoin concret et de visualiser les principales étapes du parcours.
+**[À L'ÉCRAN — guider le regard de gauche à droite; rester sur la diapo]**
 
-Je précise qu'il s'agit bien d'une maquette et du parcours prévu, pas d'une application déjà opérationnelle.
+Je commence par la page de présentation, à gauche. Elle explique le service et invite le restaurateur à se connecter. Dans le parcours, il choisit « Se connecter », puis accède à son espace.
 
-## 3. La méthodologie — environ 3 min
+À droite, on voit l'écran de création auquel il accède après s'être connecté. Il commence par ajouter ses plats, puis choisit une typographie et une couleur. L'aperçu du menu, placé à côté des réglages, lui permet de voir le rendu de ses choix.
 
-Pour organiser le projet, je me suis appuyé sur une approche Agile, avec le cadre Scrum et un tableau Kanban pour visualiser le travail.
+Enfin, la maquette prévoit l'export et la diffusion du menu. Le parcours est donc : découvrir le service, se connecter, composer le menu, vérifier son rendu, puis le diffuser. Ce sont des écrans de maquette; ces actions ne sont pas encore développées.
 
-J'ai choisi cette approche parce qu'elle permet d'avancer progressivement, de favoriser les échanges dans l'équipe et de s'adapter aux retours ou à l'évolution des besoins. Plutôt que de tout figer dès le départ, on découpe le travail et on peut réexaminer les priorités au fur et à mesure.
+## Diapo 5 — Méthodologie · 1 minute 20
 
-Il faut distinguer les trois notions. Agile correspond à l'approche générale. Scrum est un cadre de travail qui organise le développement en sprints, avec des responsabilités et des événements précis. Kanban permet de visualiser les tâches et leur avancement. Dans ma préparation, le tableau Kanban complète donc l'organisation proposée avec Scrum.
+J'ai proposé une organisation Agile pour avancer par étapes et pouvoir réexaminer les priorités à partir des retours.
 
-Dans Scrum, le Product Owner porte la vision du produit. Il clarifie les besoins et organise les éléments du Product Backlog par ordre de priorité. Les développeurs sont responsables de la réalisation. Lors du Sprint Planning, ils échangent avec le Product Owner, évaluent le travail et construisent le Sprint Backlog autour d'un objectif de sprint. Le Scrum Master facilite le fonctionnement de l'équipe et aide à lever les obstacles.
+Dans cette proposition, Scrum structure le travail en sprints, tandis que le tableau Kanban permet de visualiser l'état des tâches. Les deux outils répondent donc à des besoins différents.
 
-Pendant le sprint, le Daily Scrum est un point quotidien entre les développeurs pour regarder où ils en sont par rapport à l'objectif et adapter leur plan de travail.
+Les durées et les estimations présentées sont prévisionnelles. Elles devront être discutées avec le Product Owner et les développeurs.
 
-À la fin du sprint, la Sprint Review permet de présenter le résultat et de recueillir les retours. La Sprint Retrospective sert plutôt à regarder comment l'équipe a travaillé et à décider ce qu'elle pourrait améliorer pour le sprint suivant.
+## Diapo 6 — Sprint 1 · un premier parcours testable · 1 minute 20
 
-Pour Menu Maker, j'ai proposé une prévision de sept sprints de deux semaines, soit quatorze semaines au total. C'est une hypothèse de planification : les sprints n'ont pas été réalisés. Le périmètre des sprints suivants devra être discuté et validé avec le Product Owner et les développeurs.
+Le premier sprint vise à préparer un parcours de connexion ou de création de compte par e-mail. Il regroupe sept cartes, K01 à K07, pour une estimation de 24 points et une durée prévue de deux semaines.
 
-## 4. Le découpage et le tableau Kanban — environ 2 min 30
+Les premières cartes posent le socle technique et les données. Les suivantes couvrent le formulaire et l'authentification. K07 relie le formulaire à l'API pour former un premier parcours qui pourra être testé lorsque l'application sera développée.
 
-Pour rendre le travail concret, j'ai décomposé le projet en 43 cartes, de K01 à K43, dans Trello.
+Ce sprint est une proposition : il n'a pas encore été réalisé. Les points mesurent un effort relatif, pas un nombre de jours.
 
-**[À L'ÉCRAN — ouvrir Trello et montrer le tableau général]**
+## Diapo 7 — Déroulement du sprint et rôles · 1 minute
 
-Vous pouvez voir les quatre colonnes : « À faire », « En cours », « À tester » et « Terminé ». Le tableau sert à visualiser l'avancement et à repérer les tâches. À ce stade, les cartes sont encore dans « À faire » : elles ne correspondent donc pas à un développement déjà réalisé.
+**[À L'ÉCRAN — suivre les étapes de gauche à droite]**
 
-J'ai organisé les besoins selon trois niveaux de priorité. P1 correspond aux besoins indispensables, P2 aux besoins importants mais moins prioritaires, et P3 aux éléments secondaires.
+Le Sprint Planning définit l'objectif et le travail du sprint. Chaque jour, le Daily Scrum aide les développeurs à adapter leur plan. À la fin, la Sprint Review présente le résultat et recueille les retours; la Sprint Retrospective permet à l'équipe de choisir une amélioration.
 
-J'ai aussi utilisé les Story Points pour estimer l'effort relatif des tâches. Ils prennent notamment en compte la complexité et les incertitudes. Ce ne sont pas des jours de travail : ils servent à comparer les tâches entre elles.
+Le Product Owner clarifie les besoins et les priorités. Les développeurs réalisent le travail. Le Scrum Master aide l'équipe à appliquer Scrum. Ce fonctionnement est proposé, pas déjà vécu sur le projet.
 
-**[À L'ÉCRAN — ouvrir le ticket ou la vue du Sprint 1, montrer K01 à K07]**
+## Diapo 8 — Prévision des sprints · 50 secondes
 
-Le premier sprint regroupe les cartes K01 à K07, pour 24 Story Points et une durée prévisionnelle de deux semaines. Son objectif est de mettre en place le socle technique et un premier parcours : permettre à un restaurateur de créer son compte ou de se connecter par e-mail.
+La prévision répartit les tâches sur sept sprints de deux semaines, soit quatorze semaines au total. Cela représente 149 points estimés.
 
-Les cartes couvrent la préparation de l'application Vue, de l'API Express, de la connexion à PostgreSQL et de la structure des données, puis le formulaire et le parcours d'authentification par e-mail. J'ai regroupé ces tâches parce qu'elles contribuent à un même premier parcours cohérent.
+Il s'agit d'une première hypothèse, pas d'un engagement ni d'un calendrier réalisé. La capacité réelle de l'équipe sera à mesurer après les premiers sprints; les estimations et les sprints suivants devront être ajustés avec le Product Owner.
 
-Au total, la prévision représente 149 Story Points sur sept sprints. Le deuxième sprint est actuellement estimé à 30 points : cette charge devra être réexaminée avant son lancement. Et les estimations devront être ajustées avec l'équipe, car on ne connaît pas encore la vélocité réelle : aucun sprint n'a été exécuté.
+## Diapo 9 — Tableau Kanban · 1 minute 45
 
-## 5. Les choix techniques — environ 2 min 30
+J'ai découpé le travail en 43 cartes, organisées par priorité et réparties entre sept sprints prévisionnels.
 
-Pour les choix techniques, j'ai proposé une architecture avec un front-end, un back-end, une API, une base de données et un service externe pour les images.
+**[À L'ÉCRAN — commenter la capture et les quatre colonnes]**
 
-**[À L'ÉCRAN — afficher la diapositive ou le schéma d'architecture]**
+Les colonnes « À faire », « En cours », « À tester » et « Terminé » rendent l'avancement visible. Pour le moment, les cartes sont dans « À faire » : aucun développement n'a commencé.
 
-Pour le front-end, j'ai retenu Vue 3 avec Vite. Vue permet de construire l'interface et de gérer les changements d'affichage. C'est adapté au besoin de prévisualisation, puisque le restaurateur doit voir rapidement les modifications de son menu.
+Les priorités P1, P2 et P3 indiquent l'importance des besoins. Les points servent à comparer les efforts, pas à compter des jours. Le tableau est un outil de suivi; la répartition des cartes entre sprints reste à valider.
 
-Pour le back-end, j'ai proposé Node.js avec Express. Node.js permet d'exécuter JavaScript côté serveur, et Express facilite la création des routes de l'API. Cette API fait le lien entre l'interface et les données.
+## Diapo 10 — Spécifications techniques · 2 minutes 30
 
-Pour la base de données, j'ai choisi PostgreSQL. Les données sont liées entre elles : un restaurateur possède des menus, les menus contiennent des catégories et les catégories contiennent des plats. Une base relationnelle permet de représenter ces liens avec des clés étrangères et des contraintes d'intégrité.
+J'ai proposé une architecture avec une interface, une API, une base de données et un service pour les images.
 
-Enfin, j'ai proposé Cloudinary pour stocker et transformer les images, par exemple pour les redimensionner ou les recadrer. La base de données conserverait les références des images plutôt que les fichiers eux-mêmes.
+Pour l'interface, Vue 3 et Vite répondent au besoin d'afficher rapidement les changements dans l'aperçu. Pour le serveur, Node.js et Express permettraient de créer l'API qui relie l'interface aux données.
 
-Ces technologies sont des choix argumentés à partir des besoins identifiés. Elles restent des propositions à valider avec l'équipe avant le développement.
+J'ai proposé PostgreSQL parce que les données sont liées : un restaurateur possède des menus, qui regroupent des catégories et des plats. Les clés étrangères et les contraintes d'intégrité sont adaptées à ces relations.
 
-## 6. La veille technologique — environ 1 min 30
+Enfin, Cloudinary pourrait stocker et transformer les photos; la base conserverait leurs références plutôt que les fichiers eux-mêmes.
 
-J'ai organisé ma veille autour de deux axes : le développement Web de manière générale, avec les standards, les navigateurs, l'accessibilité et la sécurité ; puis les technologies propres à Menu Maker, comme Vue, Express, PostgreSQL ou Cloudinary.
+Ces choix sont argumentés à partir des besoins, mais restent des propositions à valider avant le développement.
 
-**[À L'ÉCRAN — afficher la diapo de veille et citer un exemple par axe]**
+## Diapo 11 — Veille technologique · 1 minute 15
 
-J'ai utilisé Feedly pour regrouper et suivre différentes sources et leurs nouvelles publications. Par exemple, MDN pour le développement Web général et Vue.js pour les technologies de Menu Maker. Les captures détaillées des sources sont en annexe si vous souhaitez les consulter.
+Ma veille s'organise autour de deux axes : le développement Web général et les technologies utilisées pour Menu Maker.
 
-Je distingue cette veille continue des recherches ponctuelles faites pour les spécifications. Dans les spécifications, j'ai noté les ressources précises consultées pour répondre à des besoins particuliers. Feedly sert plutôt à suivre les publications dans la durée.
+**[À L'ÉCRAN — citer un exemple par axe, sans ouvrir Feedly]**
 
-Pour choisir mes sources, je privilégie les documentations officielles et les notes de version. Je peux aussi consulter des articles ou des vidéos, en regardant la compétence de l'auteur, la fiabilité du site ou de la chaîne et la date de publication. Quand c'est nécessaire, je croise les informations.
+Par exemple, MDN pour le développement Web général et Vue.js pour les technologies de Menu Maker. Feedly me sert à suivre les nouvelles publications dans la durée. C'est différent des recherches ponctuelles que j'ai faites pour justifier certains choix dans les spécifications.
 
-## 7. Conclusion — environ 1 min
+Je privilégie les documentations officielles et les notes de version, et je croise les sources lorsque c'est nécessaire. Les captures détaillées sont en annexe, si le jury souhaite les consulter.
 
-Pour conclure, cette préparation m'a permis de mieux comprendre le travail qui se fait avant le développement d'une application.
+## Diapo 12 — Conclusion · 1 minute
 
-J'ai appris à partir d'un besoin métier, à le traduire en fonctionnalités, à structurer des User Stories, à les décomposer en tâches techniques et à proposer une organisation du travail. J'ai aussi approfondi ma compréhension de l'architecture d'une application Web.
+Cette préparation m'a appris à partir d'un besoin métier, à le traduire en fonctionnalités et à organiser le travail nécessaire au développement.
 
-La principale difficulté a été de clarifier certains besoins qui n'étaient pas assez détaillés pour être traduits directement en solutions techniques. Cela m'a montré l'importance des échanges entre le Product Owner, les utilisateurs et les développeurs. Il faut poser les bonnes questions avant de figer les choix.
+Ma principale difficulté a été de préciser des besoins parfois trop généraux. Cela m'a montré l'importance des échanges avec le Product Owner et les développeurs avant de figer les choix.
 
-Les livrables que je vous ai présentés constituent une base de travail pour la suite. Ils devront être discutés, ajustés et validés avec l'équipe avant le développement.
+Les livrables présentés constituent une base à discuter et à valider avec l'équipe. Je vous remercie pour votre attention.
 
-Je vous remercie pour votre attention et je suis prêt à répondre à vos questions.
+## Diapo 13 — Questions
+
+Arrête ici le discours chronométré et laisse la parole au jury. Si une question le nécessite, les liens sur cette diapo donnent accès aux annexes conservées : captures Feedly et carte d'architecture.
 
 ---
 
 # Repères pratiques pour la présentation
 
-- Les mentions **[À L'ÉCRAN]** sont des actions à effectuer, pas des phrases à lire.
-- Ne détaillez pas chaque ticket : montrez le tableau, puis choisissez quelques cartes représentatives.
-- Pour la veille, présentez un exemple par axe et expliquez votre méthode de sélection; gardez les captures détaillées en annexe.
-- Si une diapositive contient déjà une liste ou un chiffre, ne le relisez pas intégralement : commentez ce qu'il signifie.
+- Chaque section indique le numéro de diapo correspondant. Si tu te perds, regarde le numéro puis reprends le texte de cette section.
+- Les mentions **[À L'ÉCRAN]** sont des repères, pas des phrases à lire.
+- Les captures et les liens sont déjà sur les diapositives : ne quitte pas le diaporama sauf si une question le demande.
+- Tu peux lire ce texte; fais une courte pause entre les diapositives et relève les yeux quand tu peux.
 - Gardez toujours en tête la distinction entre **préparé / proposé** et **réalisé / développé**.
 - Si vous perdez le fil, revenez à cette question : « Qu'est-ce que j'ai préparé, pourquoi, et comment l'équipe pourra-t-elle s'en servir ? »
 
