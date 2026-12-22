@@ -216,6 +216,23 @@ function titleBlock(slide, eyebrow, title) {
   const s = pres.addSlide();
   bg(s);
   titleBlock(s, "02   ·   MAQUETTE", "Aperçu de la maquette");
+  s.addText(
+    [
+      {
+        text: "Ouvrir la maquette interactive →",
+        options: {
+          hyperlink: {
+            url: "https://www.figma.com/proto/Q6NEUPqwz1U3HFaCaVoF7N/Maquette-desktop---Menu-Maker-by-Qwenta?node-id=0-6&t=hkmB7hRqHDkALztg-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=0%3A658",
+          },
+          fontFace: SANS,
+          fontSize: 13,
+          color: C.teal,
+          underline: { color: C.teal },
+        },
+      },
+    ],
+    { x: 0.55, y: 1.12, w: 12.2, h: 0.24, align: "center", margin: 0 }
+  );
 
   // Landing 394×540. Creation 431×322. Bottom-aligned, pair centered.
   const landH = 4.4;
@@ -273,7 +290,7 @@ function titleBlock(slide, eyebrow, title) {
       "puis exporter et diffuser. L’aperçu du menu se met à jour à côté du formulaire.\n\n" +
       "Les pastilles de couleur sur la page d’accueil sont des curseurs d’autres personnes présentes dans le fichier Figma au moment de la capture. " +
       "Si je veux une capture nette pour le jour J, je peux la remplacer par un export Figma.\n\n" +
-      "Maquette : https://www.figma.com/design/Q6NEUPqwz1U3HFaCaVoF7N/Maquette-desktop---Menu-Maker-by-Qwenta"
+      "Maquette : https://www.figma.com/proto/Q6NEUPqwz1U3HFaCaVoF7N/Maquette-desktop---Menu-Maker-by-Qwenta?node-id=0-6&t=hkmB7hRqHDkALztg-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=0%3A658"
   );
 }
 
@@ -627,9 +644,11 @@ function titleBlock(slide, eyebrow, title) {
   s.addText(
     [
       {
-        text: "trello.com/b/Dm4hK2bs",
+        text: "Ouvrir le tableau Trello →",
         options: {
-          hyperlink: { url: "https://trello.com/b/Dm4hK2bs/projet-9-menu-maker-by-qwenta" },
+          hyperlink: {
+            url: "https://trello.com/invite/b/6b0ea33862f2dc7d495f318a/ATTI5ee50175f0b41e01488367e35cf95ce1B4FC2E3C/projet-9-menu-maker-by-qwenta",
+          },
           fontFace: SANS,
           fontSize: 13,
           color: C.teal,
@@ -843,7 +862,7 @@ function titleBlock(slide, eyebrow, title) {
         text: "Voir le tableau Feedly",
         options: {
           hyperlink: {
-            url: "https://feedly.com/i/board/content/user/b20eefd1-8207-46b6-81a9-19d86073d8f1/tag/846b6c70-21b8-4da6-b152-c5851e95b44d",
+            url: "https://feedly.com/i/my/me",
           },
           fontFace: SANS,
           fontSize: 14,
